@@ -1,5 +1,7 @@
 // WHAT IF WORLD — server-side Gemini scenario generator
-// The API key is stored only in Vercel as GEMINI_API_KEY.
+// The API key is stored only in Vercel as GEMINI_API_KEY.\nconst LANGUAGE_NAMES = { en: "English", ru: "Russian", es: "Spanish", zh: "Simplified Chinese", de: "German", fr: "French" };
+function getLanguage(value) { return LANGUAGE_NAMES[value] ? value : "en"; }
+
 const MODEL = "gemini-3.8-flash";
 
 module.exports = async function handler(req, res) {
@@ -16,13 +18,13 @@ module.exports = async function handler(req, res) {
   }
 
   const question = typeof req.body?.question === "string" ? req.body.question.trim() : "";
-  const mode = ["REALISTIC", "CREATIVE", "HYBRID"].includes(req.body?.mode) ? req.body.mode : "HYBRID";
+  const mode = ["REALISTIC", "CREATIVE", "HYBRID"].includes(req.body?.mode) ? req.body.mode : "HYBRID";\n  const language = getLanguage(req.body?.language);
 
   if (!question || question.length > 240) {
     return res.status(400).json({ error: "Enter a question of 1–240 characters." });
   }
 
-  const system = `You are WHAT IF WORLD, an imaginative but careful scenario simulator.
+  const system = `You are WHAT IF WORLD, an imaginative but careful scenario simulator.\nWrite every user-facing JSON value in ${LANGUAGE_NAMES[language]}. Keep JSON keys exactly as specified in English; translate all values, including confidence labels.
 Create exactly three genuinely distinct alternative scenarios for the user's What If question.
 Mode: ${mode}.
 REALISTIC: grounded in plausible mechanisms and clearly state assumptions.
