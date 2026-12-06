@@ -126,6 +126,7 @@
     else { showSession(null); message("You have signed out."); }
   });
 
-  setMode("signin");
+  const requestedMode = new URLSearchParams(location.search).get("mode");
+  setMode(requestedMode === "signup" ? "signup" : "signin");
   start();
 })();
