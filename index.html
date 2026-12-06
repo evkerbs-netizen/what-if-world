@@ -31,7 +31,7 @@ $('#generate').onclick=async()=>{
  if(generating)return;
  generating=true;$('#generate').disabled=true;$('#generate').textContent='…';$('#result').classList.add('show');$('#resultTitle').textContent='Exploring: '+q;$('#resultGrid').innerHTML='<div class="panel" style="grid-column:1/-1"><p>✦ Exploring three possible realities…</p></div>';$('#result').scrollIntoView({behavior:'smooth',block:'start'});
  try{
-  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,mode})});
+  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,mode,language:localStorage.getItem("wiw_language_v1")||"en"})});
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||'The simulation could not be generated.');
   $('#resultGrid').innerHTML=data.scenarios.map(scenarioCard).join('');
