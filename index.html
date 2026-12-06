@@ -21,8 +21,23 @@ header{height:72px;position:sticky;top:0;z-index:10;display:flex;align-items:cen
 const $=s=>document.querySelector(s);let mode='HYBRID';function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode});
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('#prompt').value=b.textContent;$('#prompt').focus()});
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('#generate').onclick=()=>{const q=$('#prompt').value.trim();if(!q){toast('Enter a “What if” question first.');$('#prompt').focus();return}const topics=q.toLowerCase().includes('china')?['Build a new life','Launch a small business','Work remotely']:q.toLowerCase().includes('dinosaur')?['Intelligent dinosaurs evolve','Mammals adapt to giants','A different ecosystem emerges']:q.toLowerCase().includes('ai')?['Human–AI partnership','Automation reshapes work','A human-centered economy']:['The bold path','The balanced path','The unexpected path'];const desc=['A fast-moving reality with new opportunities and meaningful trade-offs.','A steady path shaped by deliberate choices and adaptation.','An unexpected outcome that changes the rules of the game.'];$('#resultTitle').textContent=escapeHtml(q);$('#resultGrid').innerHTML=topics.map((t,i)=>'<article class="result-card"><div class="tag">WORLD '+String.fromCharCode(65+i)+' · '+mode+'</div><h4>'+escapeHtml(t)+'</h4><p>'+desc[i]+'</p><button class="btn primary branch" style="padding:8px 12px">Explore branch ↗</button></article>').join('');$('#result').classList.add('show');document.querySelectorAll('.branch').forEach((b,i)=>b.onclick=()=>toast('Branch '+String.fromCharCode(65+i)+' selected — deeper simulation is the next build step.'));$('#result').scrollIntoView({behavior:'smooth',block:'start'})};
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function scenarioCard(s,i){const label=String.fromCharCode(65+i);return '<article class="result-card"><div class="tag">WORLD '+label+' · '+escapeHtml(mode)+'</div><h4>'+escapeHtml(s.title)+'</h4><p>'+escapeHtml(s.summary)+'</p><div style="margin:12px 0;padding-top:10px;border-top:1px solid #30365f"><p><b>YEAR 1</b> · '+escapeHtml(s.year1)+'</p><p><b>YEAR 3</b> · '+escapeHtml(s.year3)+'</p><p><b>YEAR 5</b> · '+escapeHtml(s.year5)+'</p><p><b>YEAR 10</b> · '+escapeHtml(s.year10)+'</p><p><b>Opportunity:</b> '+escapeHtml(s.opportunity)+'</p><p><b>Risk:</b> '+escapeHtml(s.risk)+'</p><p class="tag">CONFIDENCE: '+escapeHtml(s.confidence)+'</p></div><button class="btn primary branch" style="padding:8px 12px" data-title="'+escapeHtml(s.title)+'" data-summary="'+escapeHtml(s.summary)+'">Explore this branch ↗</button></article>'}
+let generating=false;
+$('#generate').onclick=async()=>{
+ const q=$('#prompt').value.trim();
+ if(!q){toast('Enter a “What if” question first.');$('#prompt').focus();return}
+ if(generating)return;
+ generating=true;$('#generate').disabled=true;$('#generate').textContent='…';$('#result').classList.add('show');$('#resultTitle').textContent='Exploring: '+q;$('#resultGrid').innerHTML='<div class="panel" style="grid-column:1/-1"><p>✦ Exploring three possible realities…</p></div>';$('#result').scrollIntoView({behavior:'smooth',block:'start'});
+ try{
+  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,mode})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'The simulation could not be generated.');
+  $('#resultGrid').innerHTML=data.scenarios.map(scenarioCard).join('');
+  document.querySelectorAll('.branch').forEach(b=>b.onclick=()=>{$('#prompt').value='Continue the alternative reality "'+b.dataset.title+'" from this premise: '+b.dataset.summary+' What happens next?';$('#prompt').focus();window.scrollTo({top:0,behavior:'smooth'});toast('Branch selected. Ask what happens next.')});
+ }catch(err){$('#resultGrid').innerHTML='<div class="panel" style="grid-column:1/-1"><p>'+escapeHtml(err.message)+'</p><p class="sub">If this is the first setup, check that GEMINI_API_KEY is saved in the Vercel project and redeploy.</p></div>'}
+ finally{generating=false;$('#generate').disabled=false;$('#generate').textContent='➜'}
+};
 $('#prompt').onkeydown=e=>{if(e.key==='Enter')$('#generate').click()};$('#closeResult').onclick=()=>$('#result').classList.remove('show');$('#getStarted').onclick=()=>{$('#prompt').focus();window.scrollTo({top:0,behavior:'smooth'})};
 document.querySelectorAll('.side').forEach(b=>b.onclick=()=>{document.querySelectorAll('.side').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'center'})});
 </script></body></html>
