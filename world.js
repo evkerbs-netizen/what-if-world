@@ -10,7 +10,7 @@
  const eventKey="wiw_events_"+String(world.id).replace(/[^a-z0-9_-]/gi,"_");
  let events=[];try{events=JSON.parse(localStorage.getItem(eventKey)||"[]");if(!Array.isArray(events))events=[];}catch(_){events=[];}
  const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const saveEvents=()=>localStorage.setItem(eventKey,JSON.stringify(events.slice(-30)));
+ const saveEvents=()=>{localStorage.setItem(eventKey,JSON.stringify(events.slice(-30)));saveWorld(false);};
  function renderEvents(){
   $("eventEmpty").hidden=events.length>0;
   $("eventList").innerHTML=events.slice().reverse().map((e,i)=>{
@@ -25,7 +25,7 @@
  }
  renderEvents();
  $("saveWorld").addEventListener("click",saveWorld);
- function saveWorld(){try{const saved=JSON.parse(localStorage.getItem(SAVED)||"[]");const id=world.id||(world.id="world-"+Date.now());const copy={...world,events};const i=saved.findIndex(item=>item.id===id);if(i>=0)saved[i]=copy;else saved.unshift(copy);localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));sessionStorage.setItem(KEY,JSON.stringify(world));toast("World and its decisions saved on this device.");}catch(_){toast("Could not save this world on this device.");}}
+ async function saveWorld(showMessage=true){try{const saved=JSON.parse(localStorage.getItem(SAVED)||"[]");const id=world.id||(world.id="world-"+Date.now());const copy={...world,events,updatedAt:new Date().toISOString()};const i=saved.findIndex(item=>item.id===id);if(i>=0)saved[i]=copy;else saved.unshift(copy);localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));sessionStorage.setItem(KEY,JSON.stringify(world));let cloudSaved=false;if(window.WIWCloud)cloudSaved=await window.WIWCloud.saveWorld(copy);if(showMessage)toast(cloudSaved?"World saved and synced to your account.":"World saved on this device. Sign in to enable cloud sync.");return true;}catch(error){if(showMessage)toast("Saved locally; cloud sync issue: "+error.message);return false;}}
  async function resolveDecision(event,choice,button){
   if(event.decision||button.disabled)return;
   button.disabled=true;button.textContent="Analyzing your decision…";
