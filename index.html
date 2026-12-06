@@ -17,6 +17,39 @@ header{height:72px;position:sticky;top:0;z-index:10;display:flex;align-items:cen
 <section id="explore"><div class="section-head"><div><h3>Explore Worlds</h3><p>Five gateways. Endless directions.</p></div><span class="tag">05 UNIVERSES</span></div><div class="world-grid"><article class="world-card"><div class="ico">🌌</div><h4>LIFE WORLD</h4><p>Real choices. New paths.</p></article><article class="world-card"><div class="ico">🏛️</div><h4>HISTORY WORLD</h4><p>Rewrite the past.</p></article><article class="world-card"><div class="ico">🪐</div><h4>INFINITE WORLD</h4><p>Beyond all limits.</p></article><article class="world-card"><div class="ico">🚀</div><h4>FUTURE WORLD</h4><p>Tomorrow, today.</p></article><article class="world-card"><div class="ico">💠</div><h4>BUSINESS WORLD</h4><p>Explore new strategies.</p></article></div></section>
 <section class="lower"><div class="panel" id="multiverse"><div class="eyebrow">YOUR PERSONAL MAP</div><h3>My Multiverse</h3><p class="sub">A preview of connected alternative realities.</p><div class="map"><svg viewBox="0 0 600 240" preserveAspectRatio="none"><g stroke="#8270ff" stroke-width="2" fill="none" opacity=".85"><path d="M300 120 Q180 38 108 58"/><path d="M300 120 Q420 38 492 58"/><path d="M300 120 Q180 206 108 188"/><path d="M300 120 Q420 206 492 188"/></g></svg><div class="node root n0">YOUR<br>CHOICE</div><div class="node n1">WORLD<br>A</div><div class="node n2">WORLD<br>B</div><div class="node n3">WORLD<br>C</div><div class="node n4">WORLD<br>D</div></div><div class="timeline" id="timeline"><div class="point">NOW<span>Your choice</span></div><div class="point">YEAR 1<span>First changes</span></div><div class="point">YEAR 3<span>New outcomes</span></div><div class="point">YEAR 5+<span>New reality</span></div></div></div>
 <div class="panel" id="compare"><div class="eyebrow">REALITIES AT A GLANCE</div><h3>Compare Worlds</h3><p class="sub">Illustrative sample metrics — not predictions.</p><div class="metric"><div>World A · Stability<div class="bar"><i style="width:82%"></i></div></div><b>82</b></div><div class="metric"><div>World B · Opportunity<div class="bar"><i style="width:68%"></i></div></div><b>68</b></div><div class="metric"><div>World C · Freedom<div class="bar"><i style="width:91%"></i></div></div><b>91</b></div><p style="color:#7f89ad;font-size:10px;margin-top:20px">Demo values are placeholders. Real scenarios will distinguish evidence, assumptions and uncertainty.</p></div></section><footer>WHAT IF WORLD · Explore every possible reality · Prototype v0.1</footer></main></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+let wiwSupabaseClientPromise;
+async function wiwGetAccessToken(){
+ try{
+  if(!wiwSupabaseClientPromise)wiwSupabaseClientPromise=(async()=>{
+   const response=await fetch("/api/config",{cache:"no-store"});const config=await response.json();
+   if(!response.ok||!window.supabase?.createClient)return null;
+   return window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  })();
+  const client=await wiwSupabaseClientPromise;if(!client)return "";
+  const {data}=await client.auth.getSession();return data.session?.access_token||"";
+ }catch(_){return "";}
+}
+function wiwLimitDialog(code){
+ const lang=localStorage.getItem("wiw_language_v1")||"en";
+ const copy={
+  en:["You've explored 3 realities!","Create a free account to continue exploring alternative worlds.","Create free account","Maybe later"],
+  ru:["Ты исследовал 3 реальности!","Создай бесплатный аккаунт, чтобы продолжить исследовать альтернативные миры.","Создать аккаунт","Позже"],
+  es:["¡Has explorado 3 realidades!","Crea una cuenta gratuita para seguir explorando mundos alternativos.","Crear cuenta gratis","Más tarde"],
+  zh:["你已探索了 3 个现实！","创建免费账户，继续探索平行世界。","创建免费账户","稍后"],
+  de:["Du hast 3 Realitäten erkundet!","Erstelle ein kostenloses Konto, um weiter alternative Welten zu erkunden.","Kostenloses Konto erstellen","Später"],
+  fr:["Tu as exploré 3 réalités !","Crée un compte gratuit pour continuer à explorer des mondes alternatifs.","Créer un compte gratuit","Plus tard"]
+ };
+ const t=copy[lang]||copy.en;
+ const overlay=document.createElement("div");overlay.style.cssText="position:fixed;inset:0;z-index:1000;background:#030511dd;display:grid;place-items:center;padding:20px";
+ overlay.innerHTML='<section role="dialog" aria-modal="true" style="max-width:430px;width:100%;padding:28px;border:1px solid #7962d8;border-radius:22px;background:linear-gradient(145deg,#171b3b,#090d20);box-shadow:0 20px 80px #000a;text-align:center"><div style="font-size:38px;margin-bottom:12px">✦</div><h2 style="margin:0 0 12px;color:#fff">'+t[0]+'</h2><p style="color:#bdc6e5;margin:0 0 22px">'+t[1]+'</p><a id="wiwCreateAccount" href="account.html?mode=signup" style="display:block;padding:13px;border-radius:13px;background:linear-gradient(110deg,#7040f5,#a13cff);color:white;text-decoration:none;font-weight:800">'+t[2]+'</a><button id="wiwLimitClose" style="margin-top:12px;padding:10px 18px;border:1px solid #424b79;border-radius:12px;background:transparent;color:#dce2ff">'+t[3]+'</button></section>';
+ document.body.appendChild(overlay);
+ const link=overlay.querySelector("#wiwCreateAccount");link.href="account.html?mode=signup&lang="+encodeURIComponent(lang);
+ overlay.querySelector("#wiwLimitClose").onclick=()=>overlay.remove();
+ overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove();});
+}
+</script>
 <script src="i18n.js"></script>
 <script>
 const $=s=>document.querySelector(s);let mode='HYBRID';function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
@@ -31,9 +64,10 @@ $('#generate').onclick=async()=>{
  if(generating)return;
  generating=true;$('#generate').disabled=true;$('#generate').textContent='…';$('#result').classList.add('show');$('#resultTitle').textContent='Exploring: '+q;$('#resultGrid').innerHTML='<div class="panel" style="grid-column:1/-1"><p>✦ Exploring three possible realities…</p></div>';$('#result').scrollIntoView({behavior:'smooth',block:'start'});
  try{
-  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,mode,language:localStorage.getItem("wiw_language_v1")||"en"})});
+  const accessToken=await wiwGetAccessToken();
+  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json',...(accessToken?{Authorization:'Bearer '+accessToken}:{})},body:JSON.stringify({question:q,mode,language:localStorage.getItem("wiw_language_v1")||"en"})});
   const data=await response.json();
-  if(!response.ok)throw new Error(data.error||'The simulation could not be generated.');
+  if(!response.ok){if(data.code==='GUEST_LIMIT_REACHED'){wiwLimitDialog(data.code);throw new Error(data.error);}if(data.code==='DAILY_LIMIT_REACHED')throw new Error(data.error);throw new Error(data.error||'The simulation could not be generated.');}
   $('#resultGrid').innerHTML=data.scenarios.map(scenarioCard).join('');
   document.querySelectorAll('.branch').forEach((b,i)=>b.onclick=()=>{const world={id:'world-'+Date.now()+'-'+i,label:String.fromCharCode(65+i),mode,title:b.dataset.title,summary:b.dataset.summary,year1:b.dataset.year1,year3:b.dataset.year3,year5:b.dataset.year5,year10:b.dataset.year10,opportunity:b.dataset.opportunity,risk:b.dataset.risk,confidence:b.dataset.confidence,createdAt:new Date().toISOString()};try{sessionStorage.setItem('wiw_selected_world_v1',JSON.stringify(world));window.location.href='world.html'}catch(err){toast('Could not open this world. Please try again.')}});
  }catch(err){$('#resultGrid').innerHTML='<div class="panel" style="grid-column:1/-1"><p>'+escapeHtml(err.message)+'</p><p class="sub">If this is the first setup, check that GEMINI_API_KEY is saved in the Vercel project and redeploy.</p></div>'}
