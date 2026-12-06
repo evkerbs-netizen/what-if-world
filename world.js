@@ -8,7 +8,7 @@
  text("worldLabel","WORLD "+(world.label||"A")+" · "+(world.mode||"HYBRID"));text("worldTitle",world.title);text("worldSummary",world.summary);text("worldOpportunity",world.opportunity);text("worldRisk",world.risk);text("worldConfidence",world.confidence,"Not specified");text("year1",world.year1);text("year3",world.year3);text("year5",world.year5);text("year10",world.year10);text("createdLabel",world.createdAt?new Date(world.createdAt).toLocaleDateString():"NEW REALITY");
  if(!world.id){world.id="world-"+Date.now();try{sessionStorage.setItem(KEY,JSON.stringify(world));}catch(_){}}
  const eventKey="wiw_events_"+String(world.id).replace(/[^a-z0-9_-]/gi,"_");
- let events=[];try{events=JSON.parse(localStorage.getItem(eventKey)||"[]");if(!Array.isArray(events))events=[];}catch(_){events=[];}
+ let events=[];try{events=JSON.parse(localStorage.getItem(eventKey)||"null");if(!Array.isArray(events))events=Array.isArray(world.events)?world.events:[];}catch(_){events=Array.isArray(world.events)?world.events:[];}try{localStorage.setItem(eventKey,JSON.stringify(events.slice(-30)));}catch(_){}
  const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const saveEvents=()=>{localStorage.setItem(eventKey,JSON.stringify(events.slice(-30)));saveWorld(false);};
  function renderEvents(){
