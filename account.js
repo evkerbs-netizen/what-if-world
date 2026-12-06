@@ -1,0 +1,111 @@
+(function () {
+  const $ = id => document.getElementById(id);
+  const notice = $("notice");
+  let supabaseClient = null;
+  let mode = "signin";
+
+  function message(text, isError) {
+    notice.textContent = text;
+    notice.classList.toggle("error", !!isError);
+    notice.hidden = !text;
+  }
+  function setMode(next) {
+    mode = next;
+    document.querySelectorAll("[data-tab]").forEach(button => button.classList.toggle("active", button.dataset.tab === mode));
+    $("nameField").hidden = mode !== "signup";
+    $("forgotButton").hidden = mode !== "signin";
+    $("password").autocomplete = mode === "signup" ? "new-password" : "current-password";
+    $("submitButton").textContent = mode === "signup" ? "Create account ↗" : "Sign in ↗";
+    message("");
+  }
+  function showSession(session) {
+    const signedIn = !!session;
+    $("authForms").hidden = signedIn;
+    $("signedIn").hidden = !signedIn;
+    if (session) $("accountEmail").textContent = session.user.email || "Your account";
+  }
+  async function start() {
+    try {
+      if (!window.supabase || !window.supabase.createClient) throw new Error("The account library could not load. Refresh the page and try again.");
+      const response = await fetch("/api/config", { cache: "no-store" });
+      const config = await response.json();
+      if (!response.ok) throw new Error(config.error || "Account service is not configured yet.");
+      supabaseClient = window.supabase.createClient(config.url, config.publishableKey, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      showSession(data.session);
+      supabaseClient.auth.onAuthStateChange((_event, session) => showSession(session));
+      const params = new URLSearchParams(location.search);
+      if (params.get("error_description")) message(params.get("error_description"), true);
+      if (location.hash.includes("type=recovery")) message("Password recovery link accepted. Enter your new password after opening the reset flow.", false);
+    } catch (error) {
+      message(error.message || "Could not connect to the account service.", true);
+      $("submitButton").disabled = true;
+    }
+  }
+
+  document.querySelectorAll("[data-tab]").forEach(button => button.addEventListener("click", () => setMode(button.dataset.tab)));
+  $("authForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!supabaseClient) return;
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    const button = $("submitButton");
+    button.disabled = true;
+    message(mode === "signup" ? "Creating your account…" : "Signing in…");
+    try {
+      if (mode === "signup") {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email, password,
+          options: {
+            emailRedirectTo: location.origin + "/account.html",
+            data: { display_name: $("displayName").value.trim() }
+          }
+        });
+        if (error) throw error;
+        if (data.session) {
+          const user = data.user;
+          if (user) await supabaseClient.from("profiles").upsert({ id: user.id, display_name: $("displayName").value.trim() || null });
+          showSession(data.session);
+          message("Account created. You are signed in.");
+        } else {
+          message("Registration started. Check your email and confirm your address before signing in.");
+        }
+      } else {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        showSession(data.session);
+        message("You are signed in.");
+      }
+    } catch (error) {
+      message(error.message || "Something went wrong. Please try again.", true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("forgotButton").addEventListener("click", async () => {
+    if (!supabaseClient) return;
+    const email = $("email").value.trim();
+    if (!email) return message("Enter your email address first.", true);
+    try {
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/account.html" });
+      if (error) throw error;
+      message("If this email is registered, a password reset link will be sent.");
+    } catch (error) {
+      message(error.message || "Could not request a password reset.", true);
+    }
+  });
+
+  $("signOutButton").addEventListener("click", async () => {
+    if (!supabaseClient) return;
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) message(error.message, true);
+    else { showSession(null); message("You have signed out."); }
+  });
+
+  setMode("signin");
+  start();
+})();
