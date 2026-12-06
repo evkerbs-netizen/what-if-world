@@ -245,6 +245,53 @@
       "EVENT ":"ÉVÉNEMENT "
     }
   };
+  // Complete translations for labels rendered dynamically by saved-world and comparison views.
+  Object.assign(T.ru, {
+    "SAVED WORLD":"СОХРАНЁННЫЙ МИР","SAVED WORLDS":"СОХРАНЁННЫЕ МИРЫ","Open world ↗":"Открыть мир ↗","Remove":"Удалить",
+    " · Parallel":" · Параллельный","BRANCH FROM · ":"ВЕТВЬ ОТ · ","YEAR 1 · ":"ГОД 1 · ",
+    "Where the realities diverge":"Где реальности расходятся","First shared event: ":"Первое общее событие: ",
+    "Recorded outcomes: ":"Зафиксированные результаты: "," versus ":" против ",
+    "These realities are linked. The parallel branch split from ":"Эти реальности связаны. Параллельная ветвь отделилась от ",
+    " at event ":" в событии ","No shared event identifier was found. These realities may have been created independently.":"Общий идентификатор события не найден. Возможно, эти реальности созданы независимо.",
+    "No saved event history for this world yet.":"Для этого мира пока нет сохранённой истории событий."
+  });
+  Object.assign(T.es, {
+    "SAVED WORLD":"MUNDO GUARDADO","SAVED WORLDS":"MUNDOS GUARDADOS","Open world ↗":"Abrir mundo ↗","Remove":"Eliminar",
+    " · Parallel":" · Paralelo","BRANCH FROM · ":"RAMA DESDE · ","YEAR 1 · ":"AÑO 1 · ",
+    "Where the realities diverge":"Dónde divergen las realidades","First shared event: ":"Primer evento compartido: ",
+    "Recorded outcomes: ":"Resultados registrados: "," versus ":" frente a ",
+    "These realities are linked. The parallel branch split from ":"Estas realidades están conectadas. La rama paralela se separó de ",
+    " at event ":" en el evento ","No shared event identifier was found. These realities may have been created independently.":"No se encontró un identificador de evento compartido. Es posible que estas realidades se hayan creado de forma independiente.",
+    "No saved event history for this world yet.":"Todavía no hay historial de eventos guardado para este mundo."
+  });
+  Object.assign(T.zh, {
+    "SAVED WORLD":"已保存世界","SAVED WORLDS":"已保存世界","Open world ↗":"打开世界 ↗","Remove":"删除",
+    " · Parallel":" · 平行世界","BRANCH FROM · ":"分支来源 · ","YEAR 1 · ":"第 1 年 · ",
+    "Where the realities diverge":"现实分歧点","First shared event: ":"首个共同事件：",
+    "Recorded outcomes: ":"已记录结果："," versus ":" 对比 ",
+    "These realities are linked. The parallel branch split from ":"这些现实彼此关联。平行分支源自 ",
+    " at event ":"，事件：","No shared event identifier was found. These realities may have been created independently.":"未找到共同事件标识。这些现实可能是独立创建的。",
+    "No saved event history for this world yet.":"这个世界尚无已保存的事件记录。"
+  });
+  Object.assign(T.de, {
+    "SAVED WORLD":"GESPEICHERTE WELT","SAVED WORLDS":"GESPEICHERTE WELTEN","Open world ↗":"Welt öffnen ↗","Remove":"Entfernen",
+    " · Parallel":" · Parallel","BRANCH FROM · ":"ABZWEIGUNG VON · ","YEAR 1 · ":"JAHR 1 · ",
+    "Where the realities diverge":"Wo die Realitäten auseinandergehen","First shared event: ":"Erstes gemeinsames Ereignis: ",
+    "Recorded outcomes: ":"Aufgezeichnete Ergebnisse: "," versus ":" gegenüber ",
+    "These realities are linked. The parallel branch split from ":"Diese Realitäten sind verbunden. Der Parallelzweig zweigte ab von ",
+    " at event ":" beim Ereignis ","No shared event identifier was found. These realities may have been created independently.":"Es wurde keine gemeinsame Ereigniskennung gefunden. Diese Realitäten wurden möglicherweise unabhängig voneinander erstellt.",
+    "No saved event history for this world yet.":"Für diese Welt ist noch kein Ereignisverlauf gespeichert."
+  });
+  Object.assign(T.fr, {
+    "SAVED WORLD":"MONDE ENREGISTRÉ","SAVED WORLDS":"MONDES ENREGISTRÉS","Open world ↗":"Ouvrir le monde ↗","Remove":"Supprimer",
+    " · Parallel":" · Parallèle","BRANCH FROM · ":"BRANCHE ISSUE DE · ","YEAR 1 · ":"ANNÉE 1 · ",
+    "Where the realities diverge":"Où les réalités divergent","First shared event: ":"Premier événement commun : ",
+    "Recorded outcomes: ":"Résultats enregistrés : "," versus ":" contre ",
+    "These realities are linked. The parallel branch split from ":"Ces réalités sont liées. La branche parallèle s’est séparée de ",
+    " at event ":" lors de l’événement ","No shared event identifier was found. These realities may have been created independently.":"Aucun identifiant d’événement commun n’a été trouvé. Ces réalités ont peut-être été créées indépendamment.",
+    "No saved event history for this world yet.":"Aucun historique d’événements n’est encore enregistré pour ce monde."
+  });
+
   const current = () => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (LANGS.includes(saved)) return saved;
