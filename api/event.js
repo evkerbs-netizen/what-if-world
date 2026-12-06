@@ -1,5 +1,7 @@
 // WHAT IF WORLD — significant event generator
-// Uses the server-side Gemini key stored in Vercel as GEMINI_API_KEY.
+// Uses the server-side Gemini key stored in Vercel as GEMINI_API_KEY.\nconst LANGUAGE_NAMES = { en: "English", ru: "Russian", es: "Spanish", zh: "Simplified Chinese", de: "German", fr: "French" };
+function getLanguage(value) { return LANGUAGE_NAMES[value] ? value : "en"; }
+
 const MODEL = "gemini-3.8-flash";
 module.exports = async function handler(req,res){
  res.setHeader("Cache-Control","no-store");
@@ -8,9 +10,9 @@ module.exports = async function handler(req,res){
  if(!apiKey)return res.status(503).json({error:"AI is not configured. Check the Vercel environment variable."});
  const world=req.body?.world;
  if(!world||typeof world!=="object"||typeof world.title!=="string"||typeof world.summary!=="string")return res.status(400).json({error:"A valid selected world is required."});
- const history=Array.isArray(req.body?.history)?req.body.history.slice(-8):[];
+ const history=Array.isArray(req.body?.history)?req.body.history.slice(-8):[];\n const language=getLanguage(req.body?.language);
  const context=JSON.stringify({title:world.title,summary:world.summary,mode:world.mode,year1:world.year1,year3:world.year3,year5:world.year5,year10:world.year10,opportunity:world.opportunity,risk:world.risk});
- const system=`You are the Event Engine inside WHAT IF WORLD, an interactive alternative-reality simulator.
+ const system=`You are the Event Engine inside WHAT IF WORLD, an interactive alternative-reality simulator.\nWrite every user-facing JSON value in ${LANGUAGE_NAMES[language]}. Keep JSON keys exactly as specified in English.
 Generate ONE significant, coherent event that could happen next in the selected scenario. It should create a meaningful dilemma or turning point, not random filler.
 The world is a simulation, not a factual prediction. Respect its tone and internal logic. Do not decide what the user does.
 Return ONLY valid JSON with exactly this shape:
