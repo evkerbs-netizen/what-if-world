@@ -75,4 +75,5 @@ $('#generate').onclick=async()=>{
 };
 $('#prompt').onkeydown=e=>{if(e.key==='Enter')$('#generate').click()};$('#closeResult').onclick=()=>$('#result').classList.remove('show');document.querySelectorAll('a[href^="account.html"]').forEach(a=>a.addEventListener('click',()=>{const lang=localStorage.getItem('wiw_language_v1')||'en';a.href='account.html?mode=signup&lang='+encodeURIComponent(lang)}));$('#getStarted').onclick=()=>{const lang=localStorage.getItem('wiw_language_v1')||'en';window.location.href='account.html?mode=signup&lang='+encodeURIComponent(lang)};
 document.querySelectorAll('.side').forEach(b=>b.onclick=()=>{if(b.dataset.go==='multiverse'){window.location.href='my-worlds.html';return}document.querySelectorAll('.side').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'center'})});
-</script></body></html>
+</script><script src="analytics.js"></script>
+</body></html>
