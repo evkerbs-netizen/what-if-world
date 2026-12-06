@@ -139,7 +139,7 @@ Create exactly three scenarios with distinct central paths. Keep fields concise.
     if (!raw) return res.status(502).json({ error: "The AI returned an empty response. Please try again." });
     let result;
     try { result = JSON.parse(raw); }
-    catch { result = JSON.parse(raw.replace(/^\`\`\`json\\s*/i, "").replace(/\\s*\`\`\`$/, "")); }
+    catch { return res.status(502).json({ error: "The AI returned invalid JSON. Please try again." }); }
     if (!Array.isArray(result.scenarios) || result.scenarios.length !== 3) {
       return res.status(502).json({ error: "The AI response had an unexpected format. Please try again." });
     }
