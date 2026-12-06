@@ -39,5 +39,5 @@ $('#generate').onclick=async()=>{
  finally{generating=false;$('#generate').disabled=false;$('#generate').textContent='➜'}
 };
 $('#prompt').onkeydown=e=>{if(e.key==='Enter')$('#generate').click()};$('#closeResult').onclick=()=>$('#result').classList.remove('show');$('#getStarted').onclick=()=>{$('#prompt').focus();window.scrollTo({top:0,behavior:'smooth'})};
-document.querySelectorAll('.side').forEach(b=>b.onclick=()=>{document.querySelectorAll('.side').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'center'})});
+document.querySelectorAll('.side').forEach(b=>b.onclick=()=>{if(b.dataset.go==='multiverse'){window.location.href='my-worlds.html';return}document.querySelectorAll('.side').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'center'})});
 </script></body></html>
