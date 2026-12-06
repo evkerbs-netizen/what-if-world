@@ -17,7 +17,8 @@
     }
   }
   const id = visitorId();
-  const languageValue = localStorage.getItem(LANG_KEY) || document.documentElement.lang || "en";
+  let languageValue = document.documentElement.lang || "en";
+  try { languageValue = localStorage.getItem(LANG_KEY) || languageValue; } catch (_) {}
   const language = LANGS.has(languageValue) ? languageValue : "en";
   const page = location.pathname.slice(0, 120) || "/";
   let lastSent = 0;
