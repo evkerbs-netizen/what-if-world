@@ -19,6 +19,12 @@
     $("submitButton").textContent = recoveryMode ? "Update password ↗" : (mode === "signup" ? "Create account ↗" : "Sign in ↗");
     message("");
   }
+  async function ensureProfile(session) {
+    if (!session?.user?.id || !supabaseClient) return;
+    const displayName = session.user.user_metadata?.display_name || null;
+    const { error } = await supabaseClient.from("profiles").upsert({ id: session.user.id, display_name: displayName }, { onConflict: "id" });
+    if (error) console.warn("Profile sync deferred:", error.message);
+  }
   function showSession(session) {
     const signedIn = !!session;
     $("authForms").hidden = signedIn;
@@ -37,7 +43,8 @@
       const { data, error } = await supabaseClient.auth.getSession();
       if (error) throw error;
       showSession(data.session);
-      supabaseClient.auth.onAuthStateChange((_event, session) => showSession(session));
+      if (data.session) ensureProfile(data.session);
+      supabaseClient.auth.onAuthStateChange((_event, session) => { showSession(session); if (session) setTimeout(() => ensureProfile(session), 0); });
       const params = new URLSearchParams(location.search);
       if (params.get("error_description")) message(params.get("error_description"), true);
       if (location.hash.includes("type=recovery")) { recoveryMode = true; $("authForms").hidden = false; $("signedIn").hidden = true; $("password").value = ""; $("password").autocomplete = "new-password"; $("password").placeholder = "Enter your new password"; $("forgotButton").hidden = true; document.querySelector(".tabs").hidden = true; $("nameField").hidden = true; $("submitButton").textContent = "Update password ↗"; message("Enter a new password to finish account recovery."); }
@@ -80,6 +87,7 @@
           const user = data.user;
           if (user) await supabaseClient.from("profiles").upsert({ id: user.id, display_name: $("displayName").value.trim() || null });
           showSession(data.session);
+          await ensureProfile(data.session);
           message("Account created. You are signed in.");
         } else {
           message("Registration started. Check your email and confirm your address before signing in.");
@@ -88,6 +96,7 @@
         const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
         showSession(data.session);
+        await ensureProfile(data.session);
         message("You are signed in.");
       }
     } catch (error) {
