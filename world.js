@@ -30,7 +30,7 @@
   if(event.decision||button.disabled)return;
   button.disabled=true;button.textContent="Analyzing your decision…";
   try{
-   const response=await fetch("/api/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({world,event,choice,history:events.filter(e=>e.decision).map(e=>({event:e.title,decision:e.decision.decisionTitle,worldUpdate:e.decision.worldUpdate}))})});
+   const response=await fetch("/api/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({world,event,choice,language:localStorage.getItem('wiw_language_v1')||'en',history:events.filter(e=>e.decision).map(e=>({event:e.title,decision:e.decision.decisionTitle,worldUpdate:e.decision.worldUpdate}))})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not resolve this decision.");
    event.decision={choice,optionIndex:Number.isInteger(event._pendingOptionIndex)?event._pendingOptionIndex:null,result:data.result,decisionTitle:data.result.decisionTitle,immediateOutcome:data.result.immediateOutcome,longTermConsequences:data.result.longTermConsequences,benefits:data.result.benefits,costs:data.result.costs,nextDevelopment:data.result.nextDevelopment,worldUpdate:data.result.worldUpdate,createdAt:data.result.createdAt};delete event._pendingOptionIndex;
    world.currentState=data.result.worldUpdate;saveEvents();sessionStorage.setItem(KEY,JSON.stringify(world));renderEvents();saveWorld();toast("Your decision has shaped this world.");
@@ -48,7 +48,7 @@
    const forkEvent=branchEvents[branchEvents.length-1];delete forkEvent.decision;
    const choice=option.label+": "+option.description+" Trade-off accepted: "+option.tradeoff;
    const history=branchEvents.slice(0,-1).filter(e=>e.decision).map(e=>({event:e.title,decision:e.decision.decisionTitle,worldUpdate:e.decision.worldUpdate}));
-   const response=await fetch("/api/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({world,event:forkEvent,choice,history})});
+   const response=await fetch("/api/decision",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({world,event:forkEvent,choice,language:localStorage.getItem('wiw_language_v1')||'en',history})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not create the parallel reality.");
    forkEvent.decision={choice,optionIndex,result:data.result,decisionTitle:data.result.decisionTitle,immediateOutcome:data.result.immediateOutcome,longTermConsequences:data.result.longTermConsequences,benefits:data.result.benefits,costs:data.result.costs,nextDevelopment:data.result.nextDevelopment,worldUpdate:data.result.worldUpdate,createdAt:data.result.createdAt};
    const child={...world,id:branchId,title:world.title+" — "+option.label,label:(world.label||"A")+"′",createdAt:new Date().toISOString(),parentWorldId:world.id,branchFromEventId:sourceEvent.id,branchChoice:option.label,branchCreatedAt:new Date().toISOString(),currentState:data.result.worldUpdate};
@@ -69,7 +69,7 @@
  $("generateEvent").addEventListener("click",async function(){
   const button=this;if(button.disabled)return;button.disabled=true;button.textContent="Generating…";$("eventError").hidden=true;$("eventLoading").hidden=false;
   try{
-   const response=await fetch("/api/event",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({world,history:events.map(e=>({title:e.title,situation:e.situation,decision:e.decision?.decisionTitle,worldUpdate:e.decision?.worldUpdate}))})});
+   const response=await fetch("/api/event",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({world,language:localStorage.getItem('wiw_language_v1')||'en',history:events.map(e=>({title:e.title,situation:e.situation,decision:e.decision?.decisionTitle,worldUpdate:e.decision?.worldUpdate}))})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not generate an event.");
    events.push(data.event);saveEvents();renderEvents();$("eventList").lastElementChild?.scrollIntoView({behavior:"smooth",block:"center"});
   }catch(error){$("eventError").textContent=error.message;$("eventError").hidden=false;}
