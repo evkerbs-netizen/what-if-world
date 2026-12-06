@@ -86,14 +86,14 @@ begin
     ), '[]'::jsonb),
     'daily', (
       select coalesce(jsonb_agg(jsonb_build_object(
-        'date', d.day::text,
+        'date', d.day::date::text,
         'visitors', (select count(distinct e.visitor_id) from public.analytics_events e
                     where e.event_name = 'page_view'
-                      and e.created_at >= (d.day::timestamp at time zone 'utc')
-                      and e.created_at < ((d.day + 1)::timestamp at time zone 'utc')),
+                      and e.created_at >= (d.day::date::timestamp at time zone 'utc')
+                      and e.created_at < ((d.day::date + 1)::timestamp at time zone 'utc')),
         'registrations', (select count(*) from auth.users u
-                          where u.created_at >= (d.day::timestamp at time zone 'utc')
-                            and u.created_at < ((d.day + 1)::timestamp at time zone 'utc')),
+                          where u.created_at >= (d.day::date::timestamp at time zone 'utc')
+                            and u.created_at < ((d.day::date + 1)::timestamp at time zone 'utc')),
         'generations', (select coalesce(sum(g.used), 0) from public.generation_usage g
                         where g.usage_date = d.day)
       ) order by d.day), '[]'::jsonb)
