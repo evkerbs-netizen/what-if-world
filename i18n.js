@@ -1,0 +1,143 @@
+/* WHAT IF WORLD — lightweight interface localization */
+(function () {
+  const STORAGE_KEY = "wiw_language_v1";
+  const LANGS = ["en", "ru", "es", "zh", "de", "fr"];
+  const LABELS = { en: "English", ru: "Русский", es: "Español", zh: "中文", de: "Deutsch", fr: "Français" };
+  const T = {
+    ru: {
+      "Explore Worlds":"Исследовать миры","My Worlds":"Мои миры","Compare":"Сравнить","Get Started ↗":"Начать ↗",
+      "Home":"Главная","Timeline":"Хронология","Explore":"Исследовать","YOUR MULTIVERSE STARTS HERE":"ТВОЯ МУЛЬТИВСЕЛЕННАЯ НАЧИНАЕТСЯ ЗДЕСЬ",
+      "One question.":"Один вопрос.","Infinite possibilities.":"Бесконечность возможностей.","Explore alternative realities, discover unexpected outcomes, and create a universe of your own.":"Исследуй альтернативные реальности, открывай неожиданные последствия и создавай собственную вселенную.",
+      "What if...":"Что, если...","Enter a what if question":"Введите вопрос «Что, если…»","REALISTIC":"РЕАЛИСТИЧНЫЙ","CREATIVE":"ТВОРЧЕСКИЙ","HYBRID":"ГИБРИДНЫЙ",
+      "Explore beyond the possible":"За пределами возможного","MULTIVERSE GENERATED":"МУЛЬТИВСЕЛЕННАЯ СОЗДАНА","Your alternate realities":"Твои альтернативные реальности","Choose a path to branch into another reality.":"Выбери путь, чтобы перейти в другую реальность.","Close ✕":"Закрыть ✕",
+      "Explore Worlds":"Исследовать миры","Five gateways. Endless directions.":"Пять путей. Бесконечность направлений.","LIFE WORLD":"МИР ЖИЗНИ","Real choices. New paths.":"Настоящий выбор. Новые пути.",
+      "HISTORY WORLD":"МИР ИСТОРИИ","Rewrite the past.":"Перепиши прошлое.","INFINITE WORLD":"БЕСКОНЕЧНЫЙ МИР","Beyond all limits.":"Без границ.","FUTURE WORLD":"МИР БУДУЩЕГО","Tomorrow, today.":"Завтра начинается сегодня.","BUSINESS WORLD":"МИР БИЗНЕСА","Explore new strategies.":"Исследуй новые стратегии.",
+      "YOUR PERSONAL MAP":"ТВОЯ ЛИЧНАЯ КАРТА","My Multiverse":"Моя мультивселенная","A preview of connected alternative realities.":"Карта связанных альтернативных реальностей.","YOUR CHOICE":"ТВОЙ ВЫБОР","Your choice":"Твой выбор","First changes":"Первые перемены","New outcomes":"Новые результаты","New reality":"Новая реальность",
+      "REALITIES AT A GLANCE":"ОБЗОР РЕАЛЬНОСТЕЙ","Compare Worlds":"Сравнить миры","Illustrative sample metrics — not predictions.":"Примерные показатели — не прогнозы.","Demo values are placeholders. Real scenarios will distinguish evidence, assumptions and uncertainty.":"Демонстрационные значения условны. В реальных сценариях будут разделяться факты, предположения и неопределённость.",
+      "Choose this world ↗":"Выбрать этот мир ↗","Explore this world ↗":"Исследовать этот мир ↗","Enter a “What if” question first.":"Сначала введи вопрос «Что, если…».","Exploring three possible realities…":"Исследуем три возможные реальности…",
+      "YOUR PERSONAL MULTIVERSE":"ТВОЯ ЛИЧНАЯ МУЛЬТИВСЕЛЕННАЯ","Return to a reality you saved and continue exploring its possibilities.":"Вернись к сохранённой реальности и продолжи исследовать её возможности.",
+      "Your multiverse is waiting.":"Твоя мультивселенная ждёт.","Save your first world from its World Experience page and it will appear here.":"Сохрани первый мир на его странице — и он появится здесь.","Create a world ↗":"Создать мир ↗","Compare worlds ↗":"Сравнить миры ↗","← Explore":"← Исследовать",
+      "WORLD EXPERIENCE":"ИССЛЕДОВАНИЕ МИРА","My Worlds":"Мои миры","← Multiverse":"← Мультивселенная","NO WORLD SELECTED":"МИР НЕ ВЫБРАН","Your next reality starts with a question.":"Следующая реальность начинается с вопроса.",
+      "Return to the multiverse and choose one of your generated scenarios to explore it here.":"Вернись в мультивселенную и выбери сценарий, чтобы исследовать его здесь.","Explore the multiverse ↗":"Исследовать мультивселенную ↗",
+      "YOUR WORLD AT A GLANCE":"ОБЗОР ТВОЕГО МИРА","Reality overview":"Обзор реальности","＋ Save world":"＋ Сохранить мир","Opportunity":"Возможность","Risk to watch":"Риск","Scenario confidence":"Уверенность сценария","Qualitative assessment, not a statistical probability.":"Качественная оценка, а не статистическая вероятность.",
+      "POSSIBLE DEVELOPMENT":"ВОЗМОЖНОЕ РАЗВИТИЕ","Your timeline":"Твоя хронология","These are scenario milestones, not guaranteed future events.":"Это этапы сценария, а не гарантированные события будущего.",
+      "WORLD EVENT ENGINE":"ГЕНЕРАТОР СОБЫТИЙ МИРА","What happens next?":"Что произойдёт дальше?","Generate a meaningful turning point in this simulated reality.":"Создай важный поворотный момент в этой смоделированной реальности.","✧ Generate event":"✧ Создать событие",
+      "✦ The Event Engine is exploring what could happen next…":"✦ Генератор событий исследует возможное развитие…","Your world is waiting for its first turning point.":"Твой мир ждёт первого поворотного события.","Events are generated from this world's scenario and its previous events.":"События создаются на основе сценария мира и его предыдущих событий.",
+      "Events and response options are AI-generated simulations, not predictions or instructions. You remain in control of every decision.":"События и варианты ответов созданы ИИ как симуляции, а не прогнозы или инструкции. Все решения остаются за тобой.",
+      "THE NEXT CHAPTER":"СЛЕДУЮЩАЯ ГЛАВА","Your world is ready to explore":"Твой мир готов к исследованию","Your choices now shape this world's next chapter. Generate events, choose a response or write your own decision, then explore the simulated consequences.":"Теперь твой выбор формирует следующую главу мира. Создавай события, выбирай ответ или принимай собственное решение, а затем изучай смоделированные последствия.",
+      "Explore another world ↗":"Исследовать другой мир ↗","MULTIVERSE ANALYTICS":"АНАЛИТИКА МУЛЬТИВСЕЛЕННОЙ","World Comparison":"Сравнение миров","Compare two saved realities, trace the decisions that separate them, and explore how their stories diverge.":"Сравни две сохранённые реальности, проследи решения, разделившие их, и изучи различия их историй.",
+      "FIRST REALITY":"ПЕРВАЯ РЕАЛЬНОСТЬ","SECOND REALITY":"ВТОРАЯ РЕАЛЬНОСТЬ","Two saved worlds are needed":"Нужны два сохранённых мира","Save at least two realities in My Worlds to compare their timelines and decisions.":"Сохрани хотя бы две реальности в разделе «Мои миры», чтобы сравнить их хронологию и решения.","Create another world ↗":"Создать ещё один мир ↗",
+      "Where the realities diverge":"Где реальности расходятся","OPPORTUNITY":"ВОЗМОЖНОСТЬ","RISK":"РИСК","DECISIONS":"РЕШЕНИЯ","EVENTS":"СОБЫТИЯ","BRANCH ORIGIN":"НАЧАЛО ВЕТВИ","EVENT & DECISION TIMELINE":"ХРОНОЛОГИЯ СОБЫТИЙ И РЕШЕНИЙ",
+      "This comparison summarizes saved AI-generated simulations. It is not a factual forecast; differences depend on each world's recorded decisions and generated events.":"Это сравнение суммирует сохранённые симуляции ИИ. Это не фактический прогноз: различия зависят от решений и событий каждого мира.",
+      "Choose this response":"Выбрать этот вариант","Or write your own decision":"Или напиши своё решение","I decide to…":"Я решаю…","Submit my decision ↗":"Отправить решение ↗","YOUR DECISION":"ТВОЁ РЕШЕНИЕ","Immediate outcome":"Ближайший результат","Long-term consequences":"Долгосрочные последствия","BENEFITS":"ПРЕИМУЩЕСТВА","COSTS & RISKS":"ЗАТРАТЫ И РИСКИ","Next possible development":"Возможное развитие","WORLD STATE UPDATE":"ОБНОВЛЕНИЕ СОСТОЯНИЯ МИРА","WHAT IF YOU HAD CHOSEN DIFFERENTLY?":"ЧТО, ЕСЛИ БЫ ТЫ ВЫБРАЛ ИНАЧЕ?","Create a separate reality from another response. This world will remain unchanged.":"Создай отдельную реальность из другого варианта. Этот мир останется без изменений.",
+      "Save world":"Сохранить мир","Open world ↗":"Открыть мир ↗","Remove":"Удалить","Explore every possible reality":"Исследуй все возможные реальности",
+      "Language":"Язык"
+    },
+    es: {
+      "Explore Worlds":"Explorar mundos","My Worlds":"Mis mundos","Compare":"Comparar","Get Started ↗":"Comenzar ↗","Home":"Inicio","Timeline":"Cronología","Explore":"Explorar",
+      "YOUR MULTIVERSE STARTS HERE":"TU MULTIVERSO COMIENZA AQUÍ","One question.":"Una pregunta.","Infinite possibilities.":"Posibilidades infinitas.","Explore alternative realities, discover unexpected outcomes, and create a universe of your own.":"Explora realidades alternativas, descubre resultados inesperados y crea tu propio universo.",
+      "What if...":"¿Y si...?","REALISTIC":"REALISTA","CREATIVE":"CREATIVO","HYBRID":"HÍBRIDO","Explore beyond the possible":"Más allá de lo posible","MULTIVERSE GENERATED":"MULTIVERSO GENERADO","Your alternate realities":"Tus realidades alternativas","Choose a path to branch into another reality.":"Elige un camino para entrar en otra realidad.","Close ✕":"Cerrar ✕",
+      "Five gateways. Endless directions.":"Cinco puertas. Caminos infinitos.","LIFE WORLD":"MUNDO DE VIDA","Real choices. New paths.":"Decisiones reales. Nuevos caminos.","HISTORY WORLD":"MUNDO HISTÓRICO","Rewrite the past.":"Reescribe el pasado.","INFINITE WORLD":"MUNDO INFINITO","Beyond all limits.":"Más allá de todos los límites.","FUTURE WORLD":"MUNDO FUTURO","Tomorrow, today.":"El mañana, hoy.","BUSINESS WORLD":"MUNDO EMPRESARIAL","Explore new strategies.":"Explora nuevas estrategias.",
+      "YOUR PERSONAL MAP":"TU MAPA PERSONAL","My Multiverse":"Mi multiverso","A preview of connected alternative realities.":"Una vista previa de realidades alternativas conectadas.","REALITIES AT A GLANCE":"REALIDADES DE UN VISTAZO","Compare Worlds":"Comparar mundos","Illustrative sample metrics — not predictions.":"Métricas ilustrativas, no predicciones.","YOUR PERSONAL MULTIVERSE":"TU MULTIVERSO PERSONAL","Return to a reality you saved and continue exploring its possibilities.":"Vuelve a una realidad guardada y sigue explorando sus posibilidades.",
+      "Your multiverse is waiting.":"Tu multiverso te espera.","Save your first world from its World Experience page and it will appear here.":"Guarda tu primer mundo desde su página de experiencia y aparecerá aquí.","Create a world ↗":"Crear un mundo ↗","Compare worlds ↗":"Comparar mundos ↗","← Explore":"← Explorar",
+      "WORLD EXPERIENCE":"EXPERIENCIA DEL MUNDO","← Multiverse":"← Multiverso","NO WORLD SELECTED":"NINGÚN MUNDO SELECCIONADO","Your next reality starts with a question.":"Tu próxima realidad comienza con una pregunta.","Return to the multiverse and choose one of your generated scenarios to explore it here.":"Vuelve al multiverso y elige un escenario generado para explorarlo aquí.","Explore the multiverse ↗":"Explorar el multiverso ↗",
+      "YOUR WORLD AT A GLANCE":"TU MUNDO DE UN VISTAZO","Reality overview":"Resumen de la realidad","＋ Save world":"＋ Guardar mundo","Opportunity":"Oportunidad","Risk to watch":"Riesgo a vigilar","Scenario confidence":"Confianza del escenario","Qualitative assessment, not a statistical probability.":"Evaluación cualitativa, no una probabilidad estadística.",
+      "POSSIBLE DEVELOPMENT":"DESARROLLO POSIBLE","Your timeline":"Tu cronología","These are scenario milestones, not guaranteed future events.":"Son hitos del escenario, no eventos futuros garantizados.","WORLD EVENT ENGINE":"MOTOR DE EVENTOS","What happens next?":"¿Qué sucede después?","Generate a meaningful turning point in this simulated reality.":"Genera un punto de inflexión significativo en esta realidad simulada.","✧ Generate event":"✧ Generar evento",
+      "Your world is waiting for its first turning point.":"Tu mundo espera su primer punto de inflexión.","Events are generated from this world's scenario and its previous events.":"Los eventos se generan a partir del escenario y sus eventos anteriores.",
+      "THE NEXT CHAPTER":"EL SIGUIENTE CAPÍTULO","Your world is ready to explore":"Tu mundo está listo para explorar","MULTIVERSE ANALYTICS":"ANALÍTICA DEL MULTIVERSO","World Comparison":"Comparación de mundos","Compare two saved realities, trace the decisions that separate them, and explore how their stories diverge.":"Compara dos realidades guardadas, sigue las decisiones que las separan y explora cómo divergen sus historias.",
+      "FIRST REALITY":"PRIMERA REALIDAD","SECOND REALITY":"SEGUNDA REALIDAD","Two saved worlds are needed":"Se necesitan dos mundos guardados","Save at least two realities in My Worlds to compare their timelines and decisions.":"Guarda al menos dos realidades en Mis mundos para comparar sus cronologías y decisiones.","Create another world ↗":"Crear otro mundo ↗",
+      "Where the realities diverge":"Dónde divergen las realidades","OPPORTUNITY":"OPORTUNIDAD","RISK":"RIESGO","DECISIONS":"DECISIONES","EVENTS":"EVENTOS","BRANCH ORIGIN":"ORIGEN DE LA RAMA","EVENT & DECISION TIMELINE":"CRONOLOGÍA DE EVENTOS Y DECISIONES","Language":"Idioma"
+    },
+    zh: {
+      "Explore Worlds":"探索世界","My Worlds":"我的世界","Compare":"比较","Get Started ↗":"开始 ↗","Home":"首页","Timeline":"时间线","Explore":"探索",
+      "YOUR MULTIVERSE STARTS HERE":"你的多元宇宙由此开始","One question.":"一个问题。","Infinite possibilities.":"无限可能。","Explore alternative realities, discover unexpected outcomes, and create a universe of your own.":"探索平行现实，发现意想不到的结果，创造属于自己的宇宙。",
+      "What if...":"如果……","REALISTIC":"现实","CREATIVE":"创意","HYBRID":"混合","Explore beyond the possible":"探索可能之外","MULTIVERSE GENERATED":"多元宇宙已生成","Your alternate realities":"你的平行现实","Choose a path to branch into another reality.":"选择一条道路，进入另一个现实。","Close ✕":"关闭 ✕",
+      "Five gateways. Endless directions.":"五个入口，无限方向。","LIFE WORLD":"生活世界","Real choices. New paths.":"真实选择，全新道路。","HISTORY WORLD":"历史世界","Rewrite the past.":"改写过去。","INFINITE WORLD":"无限世界","Beyond all limits.":"超越一切限制。","FUTURE WORLD":"未来世界","Tomorrow, today.":"今天预见明天。","BUSINESS WORLD":"商业世界","Explore new strategies.":"探索新策略。",
+      "YOUR PERSONAL MAP":"你的个人地图","My Multiverse":"我的多元宇宙","A preview of connected alternative realities.":"关联平行现实预览。","REALITIES AT A GLANCE":"现实概览","Compare Worlds":"比较世界","Illustrative sample metrics — not predictions.":"示例指标，仅供说明，并非预测。","YOUR PERSONAL MULTIVERSE":"你的个人多元宇宙",
+      "Return to a reality you saved and continue exploring its possibilities.":"返回已保存的现实，继续探索其中的可能性。","Your multiverse is waiting.":"你的多元宇宙正在等待。","Create a world ↗":"创建世界 ↗","Compare worlds ↗":"比较世界 ↗","← Explore":"← 探索",
+      "WORLD EXPERIENCE":"世界体验","← Multiverse":"← 多元宇宙","NO WORLD SELECTED":"未选择世界","Your next reality starts with a question.":"下一个现实始于一个问题。","Explore the multiverse ↗":"探索多元宇宙 ↗",
+      "YOUR WORLD AT A GLANCE":"你的世界概览","Reality overview":"现实概览","＋ Save world":"＋ 保存世界","Opportunity":"机遇","Risk to watch":"风险提示","Scenario confidence":"情景可信度","POSSIBLE DEVELOPMENT":"可能的发展","Your timeline":"你的时间线","WORLD EVENT ENGINE":"世界事件引擎","What happens next?":"接下来会发生什么？","✧ Generate event":"✧ 生成事件",
+      "THE NEXT CHAPTER":"下一篇章","Your world is ready to explore":"你的世界已准备好探索","MULTIVERSE ANALYTICS":"多元宇宙分析","World Comparison":"世界比较","FIRST REALITY":"第一个现实","SECOND REALITY":"第二个现实","Two saved worlds are needed":"需要两个已保存的世界","Create another world ↗":"创建另一个世界 ↗","Where the realities diverge":"现实分歧点","OPPORTUNITY":"机遇","RISK":"风险","DECISIONS":"决策","EVENTS":"事件","BRANCH ORIGIN":"分支起点","EVENT & DECISION TIMELINE":"事件与决策时间线","Language":"语言"
+    },
+    de: {
+      "Explore Worlds":"Welten entdecken","My Worlds":"Meine Welten","Compare":"Vergleichen","Get Started ↗":"Loslegen ↗","Home":"Startseite","Timeline":"Zeitstrahl","Explore":"Entdecken",
+      "YOUR MULTIVERSE STARTS HERE":"DEIN MULTIVERSUM BEGINNT HIER","One question.":"Eine Frage.","Infinite possibilities.":"Unendliche Möglichkeiten.","Explore alternative realities, discover unexpected outcomes, and create a universe of your own.":"Entdecke alternative Realitäten, unerwartete Folgen und erschaffe dein eigenes Universum.",
+      "What if...":"Was wäre, wenn …","REALISTIC":"REALISTISCH","CREATIVE":"KREATIV","HYBRID":"HYBRID","Explore beyond the possible":"Jenseits des Möglichen","MULTIVERSE GENERATED":"MULTIVERSUM ERSTELLT","Your alternate realities":"Deine alternativen Realitäten","Choose a path to branch into another reality.":"Wähle einen Weg in eine andere Realität.","Close ✕":"Schließen ✕",
+      "Five gateways. Endless directions.":"Fünf Tore. Unendliche Wege.","LIFE WORLD":"LEBENSWELT","Real choices. New paths.":"Echte Entscheidungen. Neue Wege.","HISTORY WORLD":"GESCHICHTSWELT","Rewrite the past.":"Schreibe die Vergangenheit neu.","INFINITE WORLD":"UNENDLICHE WELT","Beyond all limits.":"Jenseits aller Grenzen.","FUTURE WORLD":"ZUKUNFTSWELT","Tomorrow, today.":"Morgen schon heute.","BUSINESS WORLD":"BUSINESSWELT","Explore new strategies.":"Entdecke neue Strategien.",
+      "YOUR PERSONAL MAP":"DEINE PERSÖNLICHE KARTE","My Multiverse":"Mein Multiversum","A preview of connected alternative realities.":"Eine Vorschau verbundener alternativer Realitäten.","REALITIES AT A GLANCE":"REALITÄTEN IM ÜBERBLICK","Compare Worlds":"Welten vergleichen","Illustrative sample metrics — not predictions.":"Beispielwerte zur Veranschaulichung, keine Vorhersagen.","YOUR PERSONAL MULTIVERSE":"DEIN PERSÖNLICHES MULTIVERSUM",
+      "Return to a reality you saved and continue exploring its possibilities.":"Kehre zu einer gespeicherten Realität zurück und erkunde ihre Möglichkeiten weiter.","Your multiverse is waiting.":"Dein Multiversum wartet.","Create a world ↗":"Welt erstellen ↗","Compare worlds ↗":"Welten vergleichen ↗","← Explore":"← Entdecken",
+      "WORLD EXPERIENCE":"WELT ERLEBEN","← Multiverse":"← Multiversum","NO WORLD SELECTED":"KEINE WELT AUSGEWÄHLT","Your next reality starts with a question.":"Deine nächste Realität beginnt mit einer Frage.","Explore the multiverse ↗":"Multiversum entdecken ↗",
+      "YOUR WORLD AT A GLANCE":"DEINE WELT IM ÜBERBLICK","Reality overview":"Realitätsübersicht","＋ Save world":"＋ Welt speichern","Opportunity":"Chance","Risk to watch":"Zu beachtendes Risiko","Scenario confidence":"Szenarioeinschätzung","POSSIBLE DEVELOPMENT":"MÖGLICHE ENTWICKLUNG","Your timeline":"Dein Zeitstrahl","WORLD EVENT ENGINE":"WELTEREIGNIS-ENGINE","What happens next?":"Was passiert als Nächstes?","✧ Generate event":"✧ Ereignis erzeugen",
+      "THE NEXT CHAPTER":"DAS NÄCHSTE KAPITEL","Your world is ready to explore":"Deine Welt kann erkundet werden","MULTIVERSE ANALYTICS":"MULTIVERSUM-ANALYSE","World Comparison":"Weltenvergleich","FIRST REALITY":"ERSTE REALITÄT","SECOND REALITY":"ZWEITE REALITÄT","Two saved worlds are needed":"Zwei gespeicherte Welten erforderlich","Create another world ↗":"Weitere Welt erstellen ↗","Where the realities diverge":"Wo sich die Realitäten trennen","OPPORTUNITY":"CHANCE","RISK":"RISIKO","DECISIONS":"ENTSCHEIDUNGEN","EVENTS":"EREIGNISSE","BRANCH ORIGIN":"URSPRUNG DES ZWEIGS","EVENT & DECISION TIMELINE":"EREIGNIS- UND ENTSCHEIDUNGSZEITSTRAHL","Language":"Sprache"
+    },
+    fr: {
+      "Explore Worlds":"Explorer les mondes","My Worlds":"Mes mondes","Compare":"Comparer","Get Started ↗":"Commencer ↗","Home":"Accueil","Timeline":"Chronologie","Explore":"Explorer",
+      "YOUR MULTIVERSE STARTS HERE":"TON MULTIVERS COMMENCE ICI","One question.":"Une question.","Infinite possibilities.":"Des possibilités infinies.","Explore alternative realities, discover unexpected outcomes, and create a universe of your own.":"Explore des réalités alternatives, découvre des résultats inattendus et crée ton propre univers.",
+      "What if...":"Et si…","REALISTIC":"RÉALISTE","CREATIVE":"CRÉATIF","HYBRID":"HYBRIDE","Explore beyond the possible":"Au-delà du possible","MULTIVERSE GENERATED":"MULTIVERS GÉNÉRÉ","Your alternate realities":"Tes réalités alternatives","Choose a path to branch into another reality.":"Choisis une voie pour accéder à une autre réalité.","Close ✕":"Fermer ✕",
+      "Five gateways. Endless directions.":"Cinq portes. Des possibilités infinies.","LIFE WORLD":"MONDE DE LA VIE","Real choices. New paths.":"De vrais choix. De nouvelles voies.","HISTORY WORLD":"MONDE DE L’HISTOIRE","Rewrite the past.":"Réécris le passé.","INFINITE WORLD":"MONDE INFINI","Beyond all limits.":"Sans aucune limite.","FUTURE WORLD":"MONDE DU FUTUR","Tomorrow, today.":"Demain, dès aujourd’hui.","BUSINESS WORLD":"MONDE DES AFFAIRES","Explore new strategies.":"Explore de nouvelles stratégies.",
+      "YOUR PERSONAL MAP":"TA CARTE PERSONNELLE","My Multiverse":"Mon multivers","A preview of connected alternative realities.":"Un aperçu de réalités alternatives connectées.","REALITIES AT A GLANCE":"APERÇU DES RÉALITÉS","Compare Worlds":"Comparer les mondes","Illustrative sample metrics — not predictions.":"Indicateurs illustratifs, pas des prédictions.","YOUR PERSONAL MULTIVERSE":"TON MULTIVERS PERSONNEL",
+      "Return to a reality you saved and continue exploring its possibilities.":"Retourne à une réalité enregistrée et continue d’explorer ses possibilités.","Your multiverse is waiting.":"Ton multivers t’attend.","Create a world ↗":"Créer un monde ↗","Compare worlds ↗":"Comparer les mondes ↗","← Explore":"← Explorer",
+      "WORLD EXPERIENCE":"EXPÉRIENCE DU MONDE","← Multiverse":"← Multivers","NO WORLD SELECTED":"AUCUN MONDE SÉLECTIONNÉ","Your next reality starts with a question.":"Ta prochaine réalité commence par une question.","Explore the multiverse ↗":"Explorer le multivers ↗",
+      "YOUR WORLD AT A GLANCE":"TON MONDE EN UN COUP D’ŒIL","Reality overview":"Aperçu de la réalité","＋ Save world":"＋ Enregistrer le monde","Opportunity":"Opportunité","Risk to watch":"Risque à surveiller","Scenario confidence":"Fiabilité du scénario","POSSIBLE DEVELOPMENT":"ÉVOLUTION POSSIBLE","Your timeline":"Ta chronologie","WORLD EVENT ENGINE":"MOTEUR D’ÉVÉNEMENTS","What happens next?":"Que se passe-t-il ensuite ?","✧ Generate event":"✧ Générer un événement",
+      "THE NEXT CHAPTER":"LE PROCHAIN CHAPITRE","Your world is ready to explore":"Ton monde est prêt à être exploré","MULTIVERSE ANALYTICS":"ANALYSE DU MULTIVERS","World Comparison":"Comparaison des mondes","FIRST REALITY":"PREMIÈRE RÉALITÉ","SECOND REALITY":"DEUXIÈME RÉALITÉ","Two saved worlds are needed":"Deux mondes enregistrés sont nécessaires","Create another world ↗":"Créer un autre monde ↗","Where the realities diverge":"Où les réalités divergent","OPPORTUNITY":"OPPORTUNITÉ","RISK":"RISQUE","DECISIONS":"DÉCISIONS","EVENTS":"ÉVÉNEMENTS","BRANCH ORIGIN":"ORIGINE DE LA BRANCHE","EVENT & DECISION TIMELINE":"CHRONOLOGIE DES ÉVÉNEMENTS ET DÉCISIONS","Language":"Langue"
+    }
+  };
+  const current = () => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (LANGS.includes(saved)) return saved;
+    const browser = (navigator.language || "en").slice(0,2).toLowerCase();
+    return "en"; // English remains the first-visit default.
+  };
+  let language = current();
+  const normalize = s => String(s || "").replace(/\s+/g, " ").trim();
+  function translateText(node) {
+    if (!node || !node.nodeValue) return;
+    const parent = node.parentElement;
+    if (!parent || parent.closest("script,style,textarea,pre,code,[data-no-translate]")) return;
+    const original = normalize(node.nodeValue);
+    const translated = T[language] && T[language][original];
+    if (translated) {
+      const leading = node.nodeValue.match(/^\s*/)?.[0] || "";
+      const trailing = node.nodeValue.match(/\s*$/)?.[0] || "";
+      node.nodeValue = leading + translated + trailing;
+    }
+  }
+  function walk(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node; while ((node = walker.nextNode())) translateText(node);
+    if (root.nodeType === 1) {
+      ["placeholder","aria-label","title"].forEach(attr => {
+        if (root.hasAttribute(attr)) {
+          const val = normalize(root.getAttribute(attr));
+          if (T[language]?.[val]) root.setAttribute(attr, T[language][val]);
+        }
+      });
+    }
+  }
+  function apply() {
+    document.documentElement.lang = language;
+    walk(document.body);
+    const title = normalize(document.title);
+    if (T[language]?.[title]) document.title = T[language][title];
+    const selector = document.getElementById("wiw-language");
+    if (selector) selector.value = language;
+  }
+  function addSelector() {
+    const header = document.querySelector("header");
+    if (!header || document.getElementById("wiw-language")) return;
+    const select = document.createElement("select");
+    select.id = "wiw-language"; select.setAttribute("aria-label", "Language"); select.title = "Language";
+    select.style.cssText = "margin-left:12px;max-width:122px;padding:8px 10px;border:1px solid #51477f;border-radius:12px;background:#11152e;color:#f7f8ff;font:600 12px system-ui;cursor:pointer";
+    LANGS.forEach(code => { const option = document.createElement("option"); option.value = code; option.textContent = LABELS[code]; select.appendChild(option); });
+    select.value = language;
+    select.addEventListener("change", () => { language = select.value; localStorage.setItem(STORAGE_KEY, language); apply(); });
+    header.appendChild(select);
+  }
+  function boot() { addSelector(); apply(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  const observer = new MutationObserver(records => records.forEach(record => {
+    record.addedNodes.forEach(node => { if (node.nodeType === 3) translateText(node); else if (node.nodeType === 1) walk(node); });
+  }));
+  observer.observe(document.documentElement, { childList:true, subtree:true });
+  window.WIW_I18N = { getLanguage: () => language, setLanguage: code => { if (LANGS.includes(code)) { language=code; localStorage.setItem(STORAGE_KEY,code); apply(); } } };
+})();
