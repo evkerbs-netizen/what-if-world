@@ -1,15 +1,17 @@
 // WHAT IF WORLD — user-controlled decision resolution
-// The AI analyzes the user's choice; it never chooses for them.
+// The AI analyzes the user's choice; it never chooses for them.\nconst LANGUAGE_NAMES = { en: "English", ru: "Russian", es: "Spanish", zh: "Simplified Chinese", de: "German", fr: "French" };
+function getLanguage(value) { return LANGUAGE_NAMES[value] ? value : "en"; }
+
 const MODEL = "gemini-3.8-flash";
 module.exports = async function handler(req,res){
  res.setHeader("Cache-Control","no-store");
  if(req.method!=="POST"){res.setHeader("Allow","POST");return res.status(405).json({error:"Method not allowed"});}
  const apiKey=process.env.GEMINI_API_KEY;
  if(!apiKey)return res.status(503).json({error:"AI is not configured. Check the Vercel environment variable."});
- const {world,event,choice,history}=req.body||{};
+ const {world,event,choice,history}=req.body||{};\n const language=getLanguage(req.body?.language);
  if(!world||typeof world.title!=="string"||!event||typeof event.title!=="string"||typeof choice!=="string"||!choice.trim()||choice.length>1200)return res.status(400).json({error:"A world, event and decision (up to 1,200 characters) are required."});
  const clean=s=>typeof s==="string"?s.slice(0,1400):"";
- const system=`You are the Decision Engine of WHAT IF WORLD. The user has already made a decision in an alternative-reality simulation.
+ const system=`You are the Decision Engine of WHAT IF WORLD.\nWrite every user-facing JSON value in ${LANGUAGE_NAMES[language]}. Keep JSON keys exactly as specified in English. Preserve the user's exact choice; write the analysis and outcomes in ${LANGUAGE_NAMES[language]}. The user has already made a decision in an alternative-reality simulation.
 Your task is to model plausible consequences of THAT exact decision and advance the story. Never change, reject, replace, or make the user's decision for them. Do not present outcomes as certain facts or predictions.
 Return ONLY valid JSON with exactly this shape:
 {"decisionTitle":"short title for the user's action","immediateOutcome":"2-3 sentences describing what happens soon after the decision","longTermConsequences":"2-4 sentences describing plausible wider effects and second-order consequences","benefits":["benefit 1","benefit 2"],"costs":["cost 1","cost 2"],"nextDevelopment":"one meaningful development that could follow from this outcome","worldUpdate":"2-3 sentences summarizing the world state after this decision"}
