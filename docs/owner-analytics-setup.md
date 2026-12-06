@@ -14,7 +14,7 @@ The dashboard is private and is not active on the public site until the SQL migr
 No raw IP address, name, email, or page query string is stored in analytics_events. The browser ID is pseudonymous, not a verified human identity; clearing browser storage or using another browser creates a new ID. Country is approximate. “Online” is an estimate based on recent page pings, not a live socket connection.
 
 ## One-time setup
-1. In the WHAT IF WORLD Supabase project, open SQL Editor and run `supabase/migrations/202612060002_owner_analytics.sql`.
+1. In the WHAT IF WORLD Supabase project, open SQL Editor. First run `supabase/migrations/202612060001_generation_quotas.sql` if it has not been applied yet; then run `supabase/migrations/202612060002_owner_analytics.sql`.
 2. In Vercel → Project → Settings → Environment Variables, add `ADMIN_EMAILS` as a server-only variable. Its value must be the email address used by the owner's Supabase account. Multiple emails may be comma-separated. Do not use a `NEXT_PUBLIC_` prefix.
 3. Confirm `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are configured server-side. The service-role key must never be exposed in browser code.
 4. Redeploy once the SQL and environment variables are ready.
