@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08091a">
+  <meta name="description" content="Explore an alternative reality in WHAT IF WORLD.">
+  <title>World Experience — WHAT IF WORLD</title>
+  <link rel="stylesheet" href="world.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="WHAT IF WORLD home"><span class="brand-mark">∞</span><span>WHAT IF<br>WORLD</span></a>
+    <div class="top-actions"><span class="status"><i></i> WORLD EXPERIENCE</span><a class="back-link" href="index.html">← Multiverse</a></div>
+  </header>
+  <main class="page">
+    <div id="emptyState" class="empty-state" hidden>
+      <div class="eyebrow">NO WORLD SELECTED</div>
+      <h1>Your next reality starts with a question.</h1>
+      <p>Return to the multiverse and choose one of your generated scenarios to explore it here.</p>
+      <a class="primary-link" href="index.html">Explore the multiverse ↗</a>
+    </div>
+    <div id="worldContent" hidden>
+      <section class="world-hero">
+        <div class="world-copy">
+          <div class="eyebrow" id="worldLabel">WORLD A · HYBRID</div>
+          <h1 id="worldTitle">Your alternate reality</h1>
+          <p class="premise" id="worldSummary"></p>
+          <div class="hero-meta"><span class="live-dot"></span><span>SCENARIO LOADED</span><span class="meta-separator">·</span><span id="createdLabel"></span></div>
+        </div>
+        <div class="world-orb" aria-hidden="true"><div class="orb-core"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><span class="orb-caption">YOUR<br>WORLD</span></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><div class="eyebrow">YOUR WORLD AT A GLANCE</div><h2>Reality overview</h2></div><button class="quiet-button" id="saveWorld">＋ Save world</button></div>
+        <div class="overview-grid">
+          <article class="info-card"><span class="card-icon">✦</span><h3>Opportunity</h3><p id="worldOpportunity"></p></article>
+          <article class="info-card"><span class="card-icon risk-icon">◇</span><h3>Risk to watch</h3><p id="worldRisk"></p></article>
+          <article class="info-card"><span class="card-icon">◎</span><h3>Scenario confidence</h3><p id="worldConfidence"></p><small>Qualitative assessment, not a statistical probability.</small></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><div class="eyebrow">POSSIBLE DEVELOPMENT</div><h2>Your timeline</h2><p class="section-note">These are scenario milestones, not guaranteed future events.</p></div></div>
+        <div class="timeline" id="timeline">
+          <article class="timeline-item"><span class="timeline-node">01</span><div class="timeline-content"><span class="year">YEAR 1</span><p id="year1"></p></div></article>
+          <article class="timeline-item"><span class="timeline-node">03</span><div class="timeline-content"><span class="year">YEAR 3</span><p id="year3"></p></div></article>
+          <article class="timeline-item"><span class="timeline-node">05</span><div class="timeline-content"><span class="year">YEAR 5</span><p id="year5"></p></div></article>
+          <article class="timeline-item"><span class="timeline-node">10</span><div class="timeline-content"><span class="year">YEAR 10</span><p id="year10"></p></div></article>
+        </div>
+      </section>
+
+      <section class="next-step">
+        <div class="next-icon">✧</div>
+        <div><div class="eyebrow">THE NEXT CHAPTER</div><h2>Your world is ready to explore</h2><p>This first release opens the selected AI scenario as its own world. Interactive events, decisions and parallel branches are the next development stage.</p></div>
+        <a class="primary-link" href="index.html">Explore another world ↗</a>
+      </section>
+      <footer>WHAT IF WORLD · Explore Every Possibility</footer>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="world.js"></script>
+</body>
+</html>
