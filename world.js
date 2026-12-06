@@ -54,7 +54,9 @@
    const child={...world,id:branchId,title:world.title+" — "+option.label,label:(world.label||"A")+"′",createdAt:new Date().toISOString(),parentWorldId:world.id,branchFromEventId:sourceEvent.id,branchChoice:option.label,branchCreatedAt:new Date().toISOString(),currentState:data.result.worldUpdate};
    localStorage.setItem("wiw_events_"+branchId.replace(/[^a-z0-9_-]/gi,"_"),JSON.stringify(branchEvents.slice(-30)));
    const saved=JSON.parse(localStorage.getItem(SAVED)||"[]");const existing=saved.findIndex(w=>w.id===branchId);if(existing>=0)saved[existing]={...child,events:branchEvents};else saved.unshift({...child,events:branchEvents});localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));
-   sessionStorage.setItem(KEY,JSON.stringify(child));toast("Parallel world created. Opening its timeline…");location.href="world.html";
+   let branchCloudSaved=false;
+   try{if(window.WIWCloud)branchCloudSaved=await window.WIWCloud.saveWorld({...child,events:branchEvents,updatedAt:new Date().toISOString()});}catch(cloudError){console.warn("Parallel world cloud save deferred:",cloudError.message);}
+   sessionStorage.setItem(KEY,JSON.stringify(child));toast(branchCloudSaved?"Parallel world created and synced. Opening its timeline…":"Parallel world created on this device. Opening its timeline…");location.href="world.html";
   }catch(error){button.disabled=false;button.textContent="Try again";toast(error.message||"Could not create parallel world.");}
  }
  $("eventList").addEventListener("click",function(e){
