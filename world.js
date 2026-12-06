@@ -63,7 +63,7 @@
   if(button.classList.contains("branch-button")){createParallelWorld(event,Number(button.dataset.option),button);return;}
   let choice="";
   if(button.classList.contains("custom-submit")){const field=$("custom-"+button.dataset.event);choice=field?.value.trim()||"";if(!choice){toast("Write your decision first.");return;}}
-  else{const option=event.responses?.[Number(button.dataset.option)];if(!option)return;choice=option.label+": "+option.description+" Trade-off accepted: "+option.tradeoff;}
+  else{const option=event.responses?.[Number(button.dataset.option)];if(!option)return;event._pendingOptionIndex=Number(button.dataset.option);choice=option.label+": "+option.description+" Trade-off accepted: "+option.tradeoff;}
   resolveDecision(event,choice,button);
  });
  $("generateEvent").addEventListener("click",async function(){
