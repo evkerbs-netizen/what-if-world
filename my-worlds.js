@@ -24,7 +24,7 @@
     if(remoteTime>localTime)Object.assign(local,remote);
    }
    const remoteIds=new Set(cloud.map(w=>String(w.id)));
-   for(const local of worlds){if(!remoteIds.has(String(local.id))){try{await window.WIWCloud.saveWorld(local);}catch(error){console.warn("Cloud migration deferred:",error.message);}}}
+   for(const local of worlds){if(!remoteIds.has(String(local.id))){try{const eventKey="wiw_events_"+String(local.id).replace(/[^a-z0-9_-]/gi,"_");try{const history=JSON.parse(localStorage.getItem(eventKey)||"[]");if(Array.isArray(history)&&history.length)local.events=history;}catch(_){}local.updatedAt=local.updatedAt||local.createdAt||new Date().toISOString();await window.WIWCloud.saveWorld(local);}catch(error){console.warn("Cloud migration deferred:",error.message);}}}
    worlds=worlds.slice(0,50);persist();render();
   }catch(error){console.warn("Cloud sync unavailable:",error.message);}
  }
