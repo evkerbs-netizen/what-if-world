@@ -3,6 +3,7 @@
   const notice = $("notice");
   let supabaseClient = null;
   let mode = "signin";
+  let recoveryMode = false;
 
   function message(text, isError) {
     notice.textContent = text;
@@ -15,7 +16,7 @@
     $("nameField").hidden = mode !== "signup";
     $("forgotButton").hidden = mode !== "signin";
     $("password").autocomplete = mode === "signup" ? "new-password" : "current-password";
-    $("submitButton").textContent = mode === "signup" ? "Create account ↗" : "Sign in ↗";
+    $("submitButton").textContent = recoveryMode ? "Update password ↗" : (mode === "signup" ? "Create account ↗" : "Sign in ↗");
     message("");
   }
   function showSession(session) {
@@ -39,7 +40,7 @@
       supabaseClient.auth.onAuthStateChange((_event, session) => showSession(session));
       const params = new URLSearchParams(location.search);
       if (params.get("error_description")) message(params.get("error_description"), true);
-      if (location.hash.includes("type=recovery")) message("Password recovery link accepted. Enter your new password after opening the reset flow.", false);
+      if (location.hash.includes("type=recovery")) { recoveryMode = true; $("authForms").hidden = false; $("signedIn").hidden = true; $("password").value = ""; $("password").autocomplete = "new-password"; $("password").placeholder = "Enter your new password"; $("forgotButton").hidden = true; document.querySelector(".tabs").hidden = true; $("nameField").hidden = true; $("submitButton").textContent = "Update password ↗"; message("Enter a new password to finish account recovery."); }
     } catch (error) {
       message(error.message || "Could not connect to the account service.", true);
       $("submitButton").disabled = true;
@@ -52,6 +53,16 @@
     if (!supabaseClient) return;
     const email = $("email").value.trim();
     const password = $("password").value;
+    if (recoveryMode) {
+      const { error } = await supabaseClient.auth.updateUser({ password });
+      if (error) { message(error.message, true); return; }
+      recoveryMode = false;
+      history.replaceState(null, "", location.pathname);
+      message("Password updated. You can now sign in with your new password.");
+      $("password").value = "";
+      setMode("signin");
+      return;
+    }
     const button = $("submitButton");
     button.disabled = true;
     message(mode === "signup" ? "Creating your account…" : "Signing in…");
