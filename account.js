@@ -54,20 +54,27 @@
       const config = await response.json();
       if (!response.ok) throw new Error(config.error || tr("Account service is not configured yet."));
       supabaseClient = window.supabase.createClient(config.url, config.publishableKey, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
       });
-      const { data, error } = await supabaseClient.auth.getSession();
-      if (error) throw error;
-      showSession(data.session);
-      if (data.session) ensureProfile(data.session);
+
+      // Register the recovery listener BEFORE reading the session. Supabase may
+      // emit PASSWORD_RECOVERY while processing the email callback during init.
       supabaseClient.auth.onAuthStateChange((event, session) => {
         if (event === "PASSWORD_RECOVERY") enterRecoveryMode();
         else if (!recoveryMode) showSession(session);
         if (session) setTimeout(() => ensureProfile(session), 0);
       });
+
       const params = new URLSearchParams(location.search);
       if (params.get("error_description")) message(params.get("error_description"), true);
-      if (location.hash.includes("type=recovery") || new URLSearchParams(location.search).has("code")) enterRecoveryMode();
+      const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+      if (hashParams.get("type") === "recovery" || params.get("type") === "recovery") enterRecoveryMode();
+
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) throw error;
+      // Do not replace the password form if the recovery callback is being handled.
+      if (!recoveryMode) showSession(data.session);
+      if (data.session && !recoveryMode) ensureProfile(data.session);
     } catch (error) {
       message(error.message || tr("Could not connect to the account service."), true);
       $("submitButton").disabled = true;
