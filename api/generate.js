@@ -116,6 +116,7 @@ Create exactly three scenarios with distinct central paths. Keep fields concise.
 
   try {
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+      signal: AbortSignal.timeout(55000),
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
@@ -153,6 +154,9 @@ Create exactly three scenarios with distinct central paths. Keep fields concise.
     });
   } catch (error) {
     console.error("Scenario generation failed", error?.name || "Error");
-    return res.status(500).json({ error: "Could not connect to the AI service. Please try again." });
+    if (error?.name === "TimeoutError" || error?.name === "AbortError") {
+      return res.status(504).json({ error: "The AI is taking too long to respond. Please try again in a moment." });
+    }
+    return res.status(502).json({ error: "Could not connect to the AI service. Please try again." });
   }
 };
