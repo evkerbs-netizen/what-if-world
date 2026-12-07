@@ -24,7 +24,8 @@ async function refundQuota(quota) {
       },
       body: JSON.stringify({
         p_subject_type: quota.subjectType,
-        p_subject_id: quota.subjectId
+        p_subject_id: quota.subjectId,
+        p_usage_date: quota.usageDate
       }),
       signal: AbortSignal.timeout(8000)
     });
@@ -90,7 +91,7 @@ async function consumeQuota(req) {
     error.statusCode = 503;
     throw error;
   }
-  return { ...payload[0], subjectType, dailyLimit };
+  return { ...payload[0], subjectType, subjectId, dailyLimit, usageDate: new Date().toISOString().slice(0, 10) };
 }
 
 module.exports = async function handler(req, res) {
