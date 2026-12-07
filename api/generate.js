@@ -145,7 +145,7 @@ Create exactly three scenarios with distinct central paths. Keep fields concise.
 
   try {
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      signal: AbortSignal.timeout(55000),
+      signal: AbortSignal.timeout(120000),
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
