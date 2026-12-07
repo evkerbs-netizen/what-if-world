@@ -97,7 +97,7 @@ $('#generate').onclick=async()=>{
  generating=true;$('#generate').disabled=true;$('#generate').textContent='…';$('#result').classList.add('show');$('#resultTitle').textContent='Exploring: '+q;$('#resultGrid').innerHTML='<div class="panel" style="grid-column:1/-1"><p>✦ Exploring three possible realities…</p></div>';$('#result').scrollIntoView({behavior:'smooth',block:'start'});
  try{
   const accessToken=await wiwGetAccessToken();
-  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json',...(accessToken?{Authorization:'Bearer '+accessToken}:{})},body:JSON.stringify({question:q,mode,language:localStorage.getItem("wiw_language_v1")||"en"}),signal:AbortSignal.timeout(65000)});
+  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json',...(accessToken?{Authorization:'Bearer '+accessToken}:{})},body:JSON.stringify({question:q,mode,language:localStorage.getItem("wiw_language_v1")||"en"}),signal:AbortSignal.timeout(130000)});
   const data=await response.json();
   if(!response.ok){if(data.code==='GUEST_LIMIT_REACHED'){wiwLimitDialog(data.code);throw new Error(data.error);}if(data.code==='DAILY_LIMIT_REACHED')throw new Error(data.error);throw new Error(data.error||'The simulation could not be generated.');}
   $('#resultGrid').innerHTML=data.scenarios.map(scenarioCard).join('');if(data.quota)wiwQuotaText(data.quota);
