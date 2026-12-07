@@ -24,6 +24,32 @@
   }).join("");
  }
  renderEvents();
+
+ const shareButton=$("shareWorld");
+ if(shareButton){
+  shareButton.addEventListener("click",()=>{
+   const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;
+   const ctx=canvas.getContext("2d");
+   const gradient=ctx.createLinearGradient(0,0,1080,1350);gradient.addColorStop(0,"#11183a");gradient.addColorStop(.55,"#21164c");gradient.addColorStop(1,"#070a1b");ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,1350);
+   const glow=ctx.createRadialGradient(810,260,20,810,260,520);glow.addColorStop(0,"rgba(105,227,255,.28)");glow.addColorStop(1,"rgba(105,227,255,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,1080,900);
+   ctx.strokeStyle="rgba(157,133,255,.24)";ctx.lineWidth=2;for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(850,230,100+i*62,0,Math.PI*2);ctx.stroke();}
+   ctx.fillStyle="#9ceaff";ctx.font="800 28px Arial";ctx.letterSpacing="8px";ctx.fillText("WHAT IF WORLD",76,105);
+   ctx.fillStyle="#a58bff";ctx.font="700 22px Arial";ctx.fillText(String("ALTERNATIVE REALITY · "+(world.mode||"HYBRID")).toUpperCase(),76,190);
+   const wrap=(value,maxWidth,font)=>{ctx.font=font;const words=String(value||"").split(/\s+/);const lines=[];let line="";for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);return lines;};
+   let titleLines=wrap(world.title||"A new reality",900,"700 64px Arial").slice(0,4);ctx.fillStyle="#fff";ctx.font="700 64px Arial";let y=330;for(const line of titleLines){ctx.fillText(line,76,y);y+=78;}
+   ctx.fillStyle="#bfc9e9";ctx.font="32px Arial";const summary=world.summary||world.opportunity||"Explore every possibility.";const quoteLines=wrap("“"+summary+"”",880,"32px Arial").slice(0,7);y=Math.max(y+55,650);for(const line of quoteLines){ctx.fillText(line,76,y);y+=49;}
+   ctx.strokeStyle="rgba(156,234,255,.55)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(76,1120);ctx.lineTo(1004,1120);ctx.stroke();
+   ctx.fillStyle="#9ceaff";ctx.font="700 25px Arial";ctx.fillText("ONE QUESTION. INFINITE POSSIBILITIES.",76,1185);
+   ctx.fillStyle="#8995bb";ctx.font="22px Arial";ctx.fillText("Explore Every Possibility · what-if-world-eight.vercel.app",76,1250);
+   const overlay=document.createElement("div");overlay.className="share-overlay";
+   const dialog=document.createElement("section");dialog.className="share-dialog";dialog.innerHTML='<h2>Share your reality</h2><p>Your world is ready as a shareable image.</p><img class="share-preview" alt="WHAT IF WORLD share card preview"><div class="share-controls"><button type="button" class="share-primary" data-download>Download PNG</button><button type="button" data-share>Share</button><button type="button" data-close>Close</button></div>';
+   dialog.querySelector("img").src=canvas.toDataURL("image/png");
+   dialog.querySelector("[data-download]").onclick=()=>{const a=document.createElement("a");a.download="what-if-world-"+String(world.title||"reality").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)+".png";a.href=canvas.toDataURL("image/png");a.click();};
+   dialog.querySelector("[data-share]").onclick=async()=>{try{const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));const file=new File([blob],"what-if-world.png",{type:"image/png"});if(navigator.canShare?.({files:[file]}))await navigator.share({title:world.title||"WHAT IF WORLD",text:"Explore this alternative reality.",files:[file]});else{const a=document.createElement("a");a.download="what-if-world.png";a.href=canvas.toDataURL("image/png");a.click();}}catch(error){if(error.name!=="AbortError")toast("Sharing is unavailable. Download the image instead.");}};
+   dialog.querySelector("[data-close]").onclick=()=>overlay.remove();overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove();});overlay.appendChild(dialog);document.body.appendChild(overlay);
+  });
+ }
+
  $("saveWorld").addEventListener("click",saveWorld);
  async function saveWorld(showMessage=true){try{const saved=JSON.parse(localStorage.getItem(SAVED)||"[]");const id=world.id||(world.id="world-"+Date.now());const copy={...world,events,updatedAt:new Date().toISOString()};const i=saved.findIndex(item=>item.id===id);if(i>=0)saved[i]=copy;else saved.unshift(copy);localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));sessionStorage.setItem(KEY,JSON.stringify(world));let cloudSaved=false;if(window.WIWCloud)cloudSaved=await window.WIWCloud.saveWorld(copy);if(showMessage)toast(cloudSaved?"World saved and synced to your account.":"World saved on this device. Sign in to enable cloud sync.");return true;}catch(error){if(showMessage)toast("Saved locally; cloud sync issue: "+error.message);return false;}}
  async function resolveDecision(event,choice,button){
