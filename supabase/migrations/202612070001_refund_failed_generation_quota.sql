@@ -11,7 +11,6 @@ language plpgsql
 security definer
 set search_path = public
 as $$
-declare
 begin
   if p_subject_type not in ('guest', 'user')
      or p_subject_id is null
@@ -31,4 +30,4 @@ end;
 $$;
 
 revoke all on function public.refund_generation_quota(text, text, date) from public, anon, authenticated;
-grant execute on function public.refund_generation_quota(text, text) to service_role;
+grant execute on function public.refund_generation_quota(text, text, date) to service_role;
