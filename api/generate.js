@@ -6,6 +6,34 @@ const LANGUAGE_NAMES = { en: "English", ru: "Russian", es: "Spanish", zh: "Simpl
 const MODEL = "gemini-3.8-flash";
 const getLanguage = value => LANGUAGE_NAMES[value] ? value : "en";
 
+async function refundQuota(quota) {
+  if (!quota?.subjectType || !quota?.subjectId) return;
+  const supabaseUrl = (process.env.SUPABASE_URL || "").replace(/\\/+$/, "");
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceKey) {
+    console.error("Quota refund skipped: service configuration missing");
+    return;
+  }
+  try {
+    const response = await fetch(supabaseUrl + "/rest/v1/rpc/refund_generation_quota", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: serviceKey,
+        Authorization: "Bearer " + serviceKey
+      },
+      body: JSON.stringify({
+        p_subject_type: quota.subjectType,
+        p_subject_id: quota.subjectId
+      }),
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) console.error("Quota refund failed", response.status);
+  } catch (error) {
+    console.error("Quota refund failed", error?.name || "Error");
+  }
+}
+
 async function consumeQuota(req) {
   const supabaseUrl = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -144,14 +172,22 @@ Create exactly three scenarios with distinct central paths. Keep fields concise.
       else if (response.status === 401 || response.status === 403) publicMessage = "The AI service rejected its API credentials or access. The site administrator needs to check the Gemini API key and project access.";
       else if (response.status === 404) publicMessage = "The selected AI model or API endpoint was not found. The site administrator needs to check the model configuration.";
       else if (response.status >= 500) publicMessage = "The AI provider is temporarily unavailable. Please try again later.";
+      await refundQuota(quota);
       return res.status(response.status === 429 ? 429 : 502).json({ error: publicMessage });
     }
     const raw = payload?.candidates?.[0]?.content?.parts?.map(part => part.text || "").join("").trim();
-    if (!raw) return res.status(502).json({ error: "The AI returned an empty response. Please try again." });
+    if (!raw) {
+      await refundQuota(quota);
+      return res.status(502).json({ error: "The AI returned an empty response. Please try again." });
+    }
     let result;
     try { result = JSON.parse(raw); }
-    catch { return res.status(502).json({ error: "The AI returned invalid JSON. Please try again." }); }
+    catch {
+      await refundQuota(quota);
+      return res.status(502).json({ error: "The AI returned invalid JSON. Please try again." });
+    }
     if (!Array.isArray(result.scenarios) || result.scenarios.length !== 3) {
+      await refundQuota(quota);
       return res.status(502).json({ error: "The AI response had an unexpected format. Please try again." });
     }
     const fields = ["title", "summary", "year1", "year3", "year5", "year10", "opportunity", "risk", "confidence"];
@@ -164,6 +200,7 @@ Create exactly three scenarios with distinct central paths. Keep fields concise.
     });
   } catch (error) {
     console.error("Scenario generation failed", error?.name || "Error");
+    await refundQuota(quota);
     if (error?.name === "TimeoutError" || error?.name === "AbortError") {
       return res.status(504).json({ error: "The AI is taking too long to respond. Please try again in a moment." });
     }
