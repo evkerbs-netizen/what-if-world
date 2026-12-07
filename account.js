@@ -11,7 +11,22 @@
     notice.classList.toggle("error", !!isError);
     notice.hidden = !text;
   }
-  function enterRecoveryMode() {\n    recoveryMode = true;\n    $("authForms").hidden = false;\n    $("signedIn").hidden = true;\n    $("emailField").hidden = true;\n    $("email").required = false;\n    $("password").value = "";\n    $("password").autocomplete = "new-password";\n    $("password").placeholder = tr("Enter your new password");\n    $("forgotButton").hidden = true;\n    document.querySelector(".tabs").hidden = true;\n    $("nameField").hidden = true;\n    $("submitButton").textContent = tr("Update password ↗");\n    message(tr("Email confirmed. Enter a new password to finish account recovery."));\n  }\n  function setMode(next) {
+  function enterRecoveryMode() {
+    recoveryMode = true;
+    $("authForms").hidden = false;
+    $("signedIn").hidden = true;
+    $("emailField").hidden = true;
+    $("email").required = false;
+    $("password").value = "";
+    $("password").autocomplete = "new-password";
+    $("password").placeholder = tr("Enter your new password");
+    $("forgotButton").hidden = true;
+    document.querySelector(".tabs").hidden = true;
+    $("nameField").hidden = true;
+    $("submitButton").textContent = tr("Update password ↗");
+    message(tr("Email confirmed. Enter a new password to finish account recovery."));
+  }
+  function setMode(next) {
     mode = next;
     document.querySelectorAll("[data-tab]").forEach(button => button.classList.toggle("active", button.dataset.tab === mode));
     $("nameField").hidden = mode !== "signup";
@@ -45,7 +60,11 @@
       if (error) throw error;
       showSession(data.session);
       if (data.session) ensureProfile(data.session);
-      supabaseClient.auth.onAuthStateChange((event, session) => {\n        if (event === "PASSWORD_RECOVERY") enterRecoveryMode();\n        else if (!recoveryMode) showSession(session);\n        if (session) setTimeout(() => ensureProfile(session), 0);\n      });
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === "PASSWORD_RECOVERY") enterRecoveryMode();
+        else if (!recoveryMode) showSession(session);
+        if (session) setTimeout(() => ensureProfile(session), 0);
+      });
       const params = new URLSearchParams(location.search);
       if (params.get("error_description")) message(params.get("error_description"), true);
       if (location.hash.includes("type=recovery") || new URLSearchParams(location.search).has("code")) enterRecoveryMode();
