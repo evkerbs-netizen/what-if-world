@@ -131,10 +131,20 @@ Create exactly three scenarios with distinct central paths. Keep fields concise.
     });
     const payload = await response.json();
     if (!response.ok) {
-      console.error("Gemini API error", response.status, payload?.error?.status || "unknown");
-      return res.status(response.status === 429 ? 429 : 502).json({
-        error: response.status === 429 ? "The AI request limit has been reached. Please try again later." : "The AI provider could not complete this simulation. Please try again."
-      });
+      // Log provider diagnostics on the server only. Never log the API key or request headers.
+      console.error("Gemini API error", JSON.stringify({
+        httpStatus: response.status,
+        status: payload?.error?.status || null,
+        code: payload?.error?.code || null,
+        message: payload?.error?.message || "No provider error message returned",
+        model: MODEL
+      }));
+      let publicMessage = "The AI provider could not complete this simulation. Please try again.";
+      if (response.status === 429) publicMessage = "The AI request limit has been reached. Please try again later.";
+      else if (response.status === 401 || response.status === 403) publicMessage = "The AI service rejected its API credentials or access. The site administrator needs to check the Gemini API key and project access.";
+      else if (response.status === 404) publicMessage = "The selected AI model or API endpoint was not found. The site administrator needs to check the model configuration.";
+      else if (response.status >= 500) publicMessage = "The AI provider is temporarily unavailable. Please try again later.";
+      return res.status(response.status === 429 ? 429 : 502).json({ error: publicMessage });
     }
     const raw = payload?.candidates?.[0]?.content?.parts?.map(part => part.text || "").join("").trim();
     if (!raw) return res.status(502).json({ error: "The AI returned an empty response. Please try again." });
