@@ -11,7 +11,7 @@
     notice.classList.toggle("error", !!isError);
     notice.hidden = !text;
   }
-  function setMode(next) {
+  function enterRecoveryMode() {\n    recoveryMode = true;\n    $("authForms").hidden = false;\n    $("signedIn").hidden = true;\n    $("emailField").hidden = true;\n    $("email").required = false;\n    $("password").value = "";\n    $("password").autocomplete = "new-password";\n    $("password").placeholder = tr("Enter your new password");\n    $("forgotButton").hidden = true;\n    document.querySelector(".tabs").hidden = true;\n    $("nameField").hidden = true;\n    $("submitButton").textContent = tr("Update password ↗");\n    message(tr("Email confirmed. Enter a new password to finish account recovery."));\n  }\n  function setMode(next) {
     mode = next;
     document.querySelectorAll("[data-tab]").forEach(button => button.classList.toggle("active", button.dataset.tab === mode));
     $("nameField").hidden = mode !== "signup";
@@ -45,10 +45,10 @@
       if (error) throw error;
       showSession(data.session);
       if (data.session) ensureProfile(data.session);
-      supabaseClient.auth.onAuthStateChange((_event, session) => { showSession(session); if (session) setTimeout(() => ensureProfile(session), 0); });
+      supabaseClient.auth.onAuthStateChange((event, session) => {\n        if (event === "PASSWORD_RECOVERY") enterRecoveryMode();\n        else if (!recoveryMode) showSession(session);\n        if (session) setTimeout(() => ensureProfile(session), 0);\n      });
       const params = new URLSearchParams(location.search);
       if (params.get("error_description")) message(params.get("error_description"), true);
-      if (location.hash.includes("type=recovery")) { recoveryMode = true; $("authForms").hidden = false; $("signedIn").hidden = true; $("password").value = ""; $("password").autocomplete = "new-password"; $("password").placeholder = tr("Enter your new password"); $("forgotButton").hidden = true; document.querySelector(".tabs").hidden = true; $("nameField").hidden = true; $("submitButton").textContent = tr("Update password ↗"); message(tr("Enter a new password to finish account recovery.")); }
+      if (location.hash.includes("type=recovery") || new URLSearchParams(location.search).has("code")) enterRecoveryMode();
     } catch (error) {
       message(error.message || tr("Could not connect to the account service."), true);
       $("submitButton").disabled = true;
