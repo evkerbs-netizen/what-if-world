@@ -7,7 +7,9 @@
   <meta name="description" content="Explore an alternative reality in WHAT IF WORLD.">
   <title>World Experience — WHAT IF WORLD</title>
   <link rel="stylesheet" href="world.css">
-</head>
+<style>
+.world-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.share-overlay{position:fixed;inset:0;z-index:1000;background:#030511eF;display:grid;place-items:center;padding:18px;overflow:auto}.share-dialog{width:min(100%,620px);border:1px solid #494078;border-radius:20px;background:#10132b;padding:18px;box-shadow:0 24px 80px #000b}.share-dialog h2{margin:0 0 5px;font-size:20px}.share-dialog p{margin:0 0 14px;color:#a6afd0;font-size:12px}.share-preview{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #35305d;background:#08091a}.share-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.share-controls button{border:1px solid #424879;border-radius:999px;padding:10px 15px;background:#171b3b;color:#fff;font:700 12px inherit}.share-controls .share-primary{border:0;background:linear-gradient(110deg,#7040f5,#a13cff)}
+</style></head>
 <body>
   <div class="stars" aria-hidden="true"></div>
   <header class="topbar">
@@ -33,7 +35,7 @@
       </section>
 
       <section class="section">
-        <div class="section-heading"><div><div class="eyebrow">YOUR WORLD AT A GLANCE</div><h2>Reality overview</h2></div><button class="quiet-button" id="saveWorld">＋ Save world</button></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR WORLD AT A GLANCE</div><h2>Reality overview</h2></div><div class="world-actions"><button class="quiet-button" id="shareWorld">↗ Share card</button><button class="quiet-button" id="saveWorld">＋ Save world</button></div></div>
         <div class="overview-grid">
           <article class="info-card"><span class="card-icon">✦</span><h3>Opportunity</h3><p id="worldOpportunity"></p></article>
           <article class="info-card"><span class="card-icon risk-icon">◇</span><h3>Risk to watch</h3><p id="worldRisk"></p></article>
