@@ -85,9 +85,13 @@
       if (error) { message(error.message, true); return; }
       recoveryMode = false;
       history.replaceState(null, "", location.pathname);
-      message(tr("Password updated. You can now sign in with your new password."));
+      $("emailField").hidden = false;
+      $("email").required = true;
       $("password").value = "";
+      document.querySelector(".tabs").hidden = false;
       setMode("signin");
+      showSession(null);
+      message(tr("Password updated. You can now sign in with your new password."));
       return;
     }
     const button = $("submitButton");
