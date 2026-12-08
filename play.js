@@ -51,7 +51,7 @@ const scenes={
  endingProtocol:{chapter:3,label:"КОНЦОВКА III · ПРОТОКОЛ",title:"Дело закрыто",ending:true,text:"<p>Ты опускаешь рычаг «Остановить» и передаёшь записи в диспетчерскую службу. Состав замирает. Пассажиры исчезают из окон, а тоннель снова становится глухой стеной.</p><p>Через девять минут прибывает подкрепление. Камеры показывают пустую платформу и одного человека — тебя. В официальном отчёте пишут, что никакого поезда не было.</p><p>Воронцов исчезает вместе с архивом. Дело закрывают, но ты сохраняешь копию ведомости. На последней странице появляется новая строка: «Следующий состав — через год».</p><p>Ты уходишь со станции. За спиной раздаётся один короткий удар.</p>"}
 };
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function chapterFor(node){return chapters.findIndex(c=>c.nodes.includes(node));}
+function chapterFor(node){return Number.isInteger(scenes[node]?.chapter)?scenes[node].chapter:0;}
 function addItem(id){if(id&&!state.items.includes(id))state.items.push(id);}
 function save(){
  state.updatedAt=new Date().toISOString();
@@ -59,7 +59,7 @@ function save(){
  try{
   const saved=JSON.parse(localStorage.getItem(SAVED)||"[]"),index=saved.findIndex(x=>x.id===CASE_ID);
   if(!state.started){if(index>=0)saved.splice(index,1);localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));return;}
-  const entry={id:CASE_ID,kind:"case",caseId:"last-train",title:"Последний рейс",label:"№001",mode:"РАССЛЕДОВАНИЕ",summary:"Глава "+(chapterFor(state.node)+1)+" из 4 · найдено материалов: "+state.items.length,createdAt:index>=0?saved[index].createdAt:new Date().toISOString(),updatedAt:state.updatedAt,caseState:state,progress:Math.round(state.visited.length/21*100)};
+  const entry={id:CASE_ID,kind:"case",caseId:"last-train",title:"Последний рейс",label:"№001",mode:"РАССЛЕДОВАНИЕ",summary:"Глава "+(chapterFor(state.node)+1)+" из 4 · найдено материалов: "+state.items.length,createdAt:index>=0?saved[index].createdAt:new Date().toISOString(),updatedAt:state.updatedAt,caseState:state,progress:Math.min(99,Math.round(state.visited.length/28*100))};
   if(index>=0)saved[index]=entry;else saved.unshift(entry);
   localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));
   if(window.WIWCloud?.saveWorld)window.WIWCloud.saveWorld(entry).catch(e=>console.warn("Cloud save deferred",e));
