@@ -42,32 +42,51 @@
     if (error) console.warn("Profile sync deferred:", error.message);
   }
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  function withTimeout(promise, ms, label) {
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error(label + " timed out")), ms))
+    ]);
+  }
   async function loadDashboard(session) {
     if (!session?.user || !supabaseClient) return;
     const user = session.user;
     const metadataName = user.user_metadata?.display_name?.trim();
     const fallbackName = user.email ? user.email.split("@")[0] : "Следователь";
-    let displayName = metadataName || fallbackName;
-    let createdAt = user.created_at;
-    try {
-      const { data: profile, error } = await supabaseClient.from("profiles")
-        .select("display_name,created_at").eq("id", user.id).maybeSingle();
-      if (error) throw error;
-      if (profile?.display_name) displayName = profile.display_name;
-      if (profile?.created_at) createdAt = profile.created_at;
-    } catch (error) {
-      console.warn("Profile details unavailable:", error.message);
-    }
+    const displayName = metadataName || fallbackName;
+    // Paint reliable Auth data immediately; profile and cloud saves load independently.
     $("playerName").textContent = displayName;
     $("avatarInitials").textContent = (displayName.trim().split(/\\s+/).slice(0,2).map(part => part[0]).join("") || "⟡").toUpperCase();
     $("accountEmail").textContent = user.email || "";
-    $("joinedDate").textContent = createdAt ? new Date(createdAt).toLocaleDateString("ru-RU",{day:"2-digit",month:"short",year:"numeric"}) : "—";
+    $("joinedDate").textContent = user.created_at
+      ? new Date(user.created_at).toLocaleDateString("ru-RU",{day:"2-digit",month:"short",year:"numeric"})
+      : "—";
+    $("worldCount").textContent = "…";
     const recent = $("recentWorlds");
-    try {
-      const { data: worlds, error } = await supabaseClient.from("worlds")
-        .select("title,world_data,updated_at").eq("user_id", user.id)
-        .order("updated_at", { ascending: false }).limit(3);
+    recent.innerHTML = '<p class="dashboard-loading">Загружаем материалы архива…</p>';
+
+    // Profile metadata is optional: Auth provides a safe fallback for name and registration date.
+    withTimeout(
+      supabaseClient.from("profiles").select("display_name,created_at").eq("id", user.id).maybeSingle(),
+      7000, "Profile lookup"
+    ).then(({data,error}) => {
       if (error) throw error;
+      if (data?.display_name) $("playerName").textContent = data.display_name;
+      if (data?.created_at) $("joinedDate").textContent = new Date(data.created_at).toLocaleDateString("ru-RU",{day:"2-digit",month:"short",year:"numeric"});
+      if (data?.display_name) $("avatarInitials").textContent = data.display_name.trim().split(/\\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase() || "⟡";
+    }).catch(error => console.warn("Optional profile details unavailable:", error.message));
+
+    try {
+      const result = await withTimeout(
+        supabaseClient.from("worlds")
+          .select("world_id,title,world_data,updated_at")
+          .eq("user_id", user.id)
+          .order("updated_at", { ascending: false })
+          .limit(3),
+        9000, "Saved worlds lookup"
+      );
+      if (result.error) throw result.error;
+      const worlds = result.data || [];
       $("worldCount").textContent = String(worlds.length);
       if (!worlds.length) {
         recent.innerHTML = '<div class="recent-empty"><p>Пока здесь нет сохранённых миров. Открой архив и начни первое расследование.</p><a href="index.html#cases">Выбрать историю ↗</a></div>';
@@ -82,7 +101,7 @@
       }
     } catch (error) {
       $("worldCount").textContent = "—";
-      recent.innerHTML = '<div class="recent-empty"><p>Не удалось загрузить сохранённые миры. Попробуй обновить страницу.</p></div>';
+      recent.innerHTML = '<div class="recent-empty"><p>Не удалось загрузить сохранённые дела. Проверь подключение к архиву и попробуй обновить страницу.</p></div>';
       console.warn("Dashboard worlds unavailable:", error.message);
     }
   }
