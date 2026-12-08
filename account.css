@@ -1,1 +1,49 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080b12;color:#edf3f7;font:15px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background-image:radial-gradient(ellipse at 50% 0%,#253747 0,transparent 48%)}.stars{position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#d8b477 1px,transparent 1px);background-size:59px 59px}header{position:relative;z-index:1;max-width:1100px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.12em;font-size:12px;line-height:1.2}.brand small{font-size:9px;letter-spacing:.22em;color:#96a7b4}.mark{font-size:36px;color:#d8b477}.back{color:#c4b18d;text-decoration:none;font-size:12px}main{position:relative;z-index:1;min-height:calc(100vh - 130px);display:grid;place-items:center;padding:36px 18px}.account-card{width:min(100%,480px);padding:34px;border:1px solid #d8b47755;border-radius:5px;background:linear-gradient(145deg,#17232eF2,#0b121af5);box-shadow:0 24px 90px #0008}.eyebrow{color:#d8b477;font-size:10px;font-weight:800;letter-spacing:.2em}.account-card h1{font:400 40px/1.1 Georgia,serif;margin:12px 0}.account-card h1 span{color:#d8b477;font-style:italic}.intro,.security-note{color:#aebbc5}.tabs{display:flex;gap:8px;margin:26px 0 22px;padding:5px;background:#080f16;border:1px solid #293b49}.tab{flex:1;border:1px solid transparent;padding:11px;background:transparent;color:#9cabb7;font-weight:700}.tab.active{background:#d8b477;color:#111820}label{display:block;margin:15px 0 6px;color:#dfe6eb;font-size:13px}input{width:100%;border:1px solid #344653;border-radius:3px;background:#090f16;color:#fff;padding:13px;font:inherit;outline:none}input:focus{border-color:#d8b477}.primary{display:block;width:100%;margin-top:22px;padding:14px;border:1px solid #d8b477;background:#d8b477;color:#101820;font-weight:800;font-size:14px;letter-spacing:.06em}.primary:disabled{opacity:.6}.text-button{display:block;margin:15px auto 0;padding:7px;border:0;background:none;color:#d8b477;text-align:center;text-decoration:none}.notice{margin:16px 0;padding:12px;border:1px solid #8d784f;background:#211e17;color:#e7dcc7;font-size:13px}.notice.error{border-color:#a65c76;background:#351a2b}.account-icon{font-size:48px;color:#d8b477;text-align:center}#signedIn{text-align:center}#signedIn h2{overflow-wrap:anywhere;font-size:18px}.security-note{border-top:1px solid #ffffff18;margin-top:28px;padding-top:18px;font-size:12px;text-align:center}footer{position:relative;z-index:1;text-align:center;color:#738391;font-size:10px;padding:24px}@media(max-width:520px){.account-card{padding:25px 20px}.account-card h1{font-size:33px}header{padding:16px 18px}}
+
+/* Signed-in player dashboard */
+.account-card:has(#signedIn:not([hidden])){width:min(100%,920px);padding:clamp(22px,4vw,38px)}
+.dashboard-head{display:flex;align-items:center;gap:18px;padding-bottom:24px;border-bottom:1px solid #d8b4772b}
+.avatar{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border:1px solid #d8b477;border-radius:50%;color:#e3c184;font:28px Georgia,serif;background:radial-gradient(circle,#263b49,#0b121a)}
+.dashboard-identity{min-width:0;flex:1}
+.dashboard-identity h2{margin:5px 0 0;font:32px/1.1 Georgia,serif;color:#f4eee4;overflow-wrap:anywhere}
+.dashboard-identity p{margin:5px 0 0;color:#9eabb5;font-size:12px;overflow-wrap:anywhere}
+.signout{border:1px solid #7e6947;background:#141a20;color:#d9bd87;padding:10px 15px;font:inherit;font-size:12px;cursor:pointer}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 30px}
+.stat-card{min-width:0;padding:17px;border:1px solid #d8b47736;background:linear-gradient(145deg,#17232e,#0b121a)}
+.stat-card span{display:block;color:#c6a66e;font-size:9px;letter-spacing:.16em;font-weight:800}
+.stat-card strong{display:block;margin:10px 0 4px;color:#f3eee5;font:26px/1.1 Georgia,serif;overflow-wrap:anywhere}
+.stat-card small{color:#94a2ad;font-size:11px}
+.dashboard-section{margin:0 0 26px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:12px}
+.section-heading h3{margin:6px 0 0;font:25px/1.2 Georgia,serif}
+.section-heading>a{color:#d8b477;text-decoration:none;font-size:11px;white-space:nowrap}
+.recent-worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.recent-item,.recent-empty{min-width:0;padding:15px;border:1px solid #344653;background:#0b131b}
+.recent-item small{display:block;color:#c6a66e;font-size:9px;letter-spacing:.12em}
+.recent-item h4{margin:8px 0;color:#f0ece5;font:19px/1.2 Georgia,serif;overflow-wrap:anywhere}
+.recent-item p,.recent-empty p{margin:0;color:#9eabb5;font-size:11px}
+.recent-empty{grid-column:1/-1;padding:22px}
+.recent-empty a{display:inline-block;margin-top:10px;color:#d8b477;text-decoration:none;font-size:12px}
+.dashboard-loading{grid-column:1/-1;color:#9eabb5;font-size:12px}
+.dashboard-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.action-card{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid #d8b4774a;background:linear-gradient(145deg,#17232e,#0b121a);text-decoration:none;color:#eee8dc}
+.action-card>span{color:#d8b477;font-size:23px}
+.action-card b{font:17px Georgia,serif}
+.action-card small{color:#9eabb5;font-size:10px}
+.dashboard-footnote{margin:18px 0 0;color:#7f8d98;text-align:center;font-size:10px}
+@media(max-width:650px){
+ .account-card:has(#signedIn:not([hidden])){padding:22px 16px}
+ .dashboard-head{gap:11px;flex-wrap:wrap}
+ .avatar{width:48px;height:48px;flex-basis:48px;font-size:22px}
+ .dashboard-identity h2{font-size:24px}
+ .signout{padding:8px 10px}
+ .dashboard-stats{gap:7px;margin:17px 0 24px}
+ .stat-card{padding:11px 9px}
+ .stat-card strong{font-size:19px}
+ .stat-card small{font-size:9px}
+ .stat-card span{font-size:8px;letter-spacing:.08em}
+ .recent-worlds{grid-template-columns:1fr}
+ .section-heading h3{font-size:21px}
+ .dashboard-actions{grid-template-columns:1fr 1fr}
+ .action-card:last-child{grid-column:1/-1}
+}
