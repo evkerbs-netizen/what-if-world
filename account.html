@@ -30,9 +30,26 @@
 <button class="text-button" id="forgotButton" type="button">Забыли пароль?</button>
 </div>
 <div id="signedIn" hidden>
-<div class="account-icon">⟡</div><h2 id="accountEmail"></h2><p>Профиль активен. Синхронизация прохождений и командные комнаты появятся в следующих обновлениях.</p>
-<button class="primary" id="signOutButton" type="button">Выйти</button>
-<a class="text-button" href="index.html#cases">Вернуться к делам ↗</a>
+<section class="dashboard-head">
+  <div class="avatar" id="avatarInitials">⟡</div>
+  <div class="dashboard-identity"><div class="eyebrow">ЛИЧНОЕ ДЕЛО ИГРОКА</div><h2 id="playerName">Следователь</h2><p id="accountEmail"></p></div>
+  <button class="signout" id="signOutButton" type="button">Выйти ↗</button>
+</section>
+<section class="dashboard-stats" aria-label="Статистика профиля">
+  <article class="stat-card"><span>СОХРАНЁННЫЕ МИРЫ</span><strong id="worldCount">—</strong><small>Твои истории и прохождения</small></article>
+  <article class="stat-card"><span>СТАТУС</span><strong>Следователь</strong><small>Профиль активен</small></article>
+  <article class="stat-card"><span>В АРХИВЕ С</span><strong id="joinedDate">—</strong><small>Дата создания аккаунта</small></article>
+</section>
+<section class="dashboard-section">
+  <div class="section-heading"><div><div class="eyebrow">ТВОЯ ИСТОРИЯ</div><h3>Недавно сохранённые миры</h3></div><a href="my-worlds.html">Все мои дела ↗</a></div>
+  <div id="recentWorlds" class="recent-worlds"><p class="dashboard-loading">Загружаем материалы архива…</p></div>
+</section>
+<section class="dashboard-actions">
+  <a class="action-card" href="index.html#cases"><span>⌕</span><b>Открыть архив</b><small>Выбрать новую историю</small></a>
+  <a class="action-card" href="my-worlds.html"><span>▤</span><b>Мои дела</b><small>Вернуться к сохранённым мирам</small></a>
+  <a class="action-card" href="account.html"><span>◉</span><b>Профиль</b><small>Данные твоего аккаунта</small></a>
+</section>
+<p class="dashboard-footnote">Уровни, опыт и достижения появятся после запуска системы прогресса.</p>
 </div>
 <p class="security-note">Твои данные профиля защищены. Не передавай пароль и секретные ключи другим людям.</p>
 </section>
