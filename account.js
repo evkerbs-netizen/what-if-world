@@ -41,11 +41,59 @@
     const { error } = await supabaseClient.from("profiles").upsert({ id: session.user.id, display_name: displayName }, { onConflict: "id" });
     if (error) console.warn("Profile sync deferred:", error.message);
   }
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  async function loadDashboard(session) {
+    if (!session?.user || !supabaseClient) return;
+    const user = session.user;
+    const metadataName = user.user_metadata?.display_name?.trim();
+    const fallbackName = user.email ? user.email.split("@")[0] : "Следователь";
+    let displayName = metadataName || fallbackName;
+    let createdAt = user.created_at;
+    try {
+      const { data: profile, error } = await supabaseClient.from("profiles")
+        .select("display_name,created_at").eq("id", user.id).maybeSingle();
+      if (error) throw error;
+      if (profile?.display_name) displayName = profile.display_name;
+      if (profile?.created_at) createdAt = profile.created_at;
+    } catch (error) {
+      console.warn("Profile details unavailable:", error.message);
+    }
+    $("playerName").textContent = displayName;
+    $("avatarInitials").textContent = (displayName.trim().split(/\\s+/).slice(0,2).map(part => part[0]).join("") || "⟡").toUpperCase();
+    $("accountEmail").textContent = user.email || "";
+    $("joinedDate").textContent = createdAt ? new Date(createdAt).toLocaleDateString("ru-RU",{day:"2-digit",month:"short",year:"numeric"}) : "—";
+    const recent = $("recentWorlds");
+    try {
+      const { data: worlds, error } = await supabaseClient.from("worlds")
+        .select("title,world_data,updated_at").eq("user_id", user.id)
+        .order("updated_at", { ascending: false }).limit(3);
+      if (error) throw error;
+      $("worldCount").textContent = String(worlds.length);
+      if (!worlds.length) {
+        recent.innerHTML = '<div class="recent-empty"><p>Пока здесь нет сохранённых миров. Открой архив и начни первое расследование.</p><a href="index.html#cases">Выбрать историю ↗</a></div>';
+      } else {
+        recent.innerHTML = worlds.map(row => {
+          const world = row.world_data || {};
+          const title = row.title || world.title || "Без названия";
+          const summary = world.summary || world.description || "Сохранённый мир из твоего архива.";
+          const date = row.updated_at ? new Date(row.updated_at).toLocaleDateString("ru-RU",{day:"2-digit",month:"short"}) : "";
+          return '<article class="recent-item"><small>СОХРАНЁННОЕ ДЕЛО · '+escapeHtml(date)+'</small><h4>'+escapeHtml(title)+'</h4><p>'+escapeHtml(summary)+'</p></article>';
+        }).join("");
+      }
+    } catch (error) {
+      $("worldCount").textContent = "—";
+      recent.innerHTML = '<div class="recent-empty"><p>Не удалось загрузить сохранённые миры. Попробуй обновить страницу.</p></div>';
+      console.warn("Dashboard worlds unavailable:", error.message);
+    }
+  }
   function showSession(session) {
     const signedIn = !!session;
     $("authForms").hidden = signedIn;
     $("signedIn").hidden = !signedIn;
-    if (session) $("accountEmail").textContent = session.user.email || tr("Your account");
+    if (session) {
+      $("accountEmail").textContent = session.user.email || tr("Your account");
+      loadDashboard(session);
+    }
   }
   async function start() {
     try {
