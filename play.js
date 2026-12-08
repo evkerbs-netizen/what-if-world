@@ -73,6 +73,20 @@ function load(){
 }
 function render(){
  const scene=scenes[state.node]||scenes.intro,chapter=chapterFor(state.node);
+ const visual=$("sceneVisual"),visualImage=$("sceneImage"),visualCaption=$("sceneCaption");
+ const visualMap={
+  intro:"station.svg",dispatch:"station.svg",log:"archive.svg",radio:"archive.svg",radioReverse:"archive.svg",
+  platform:"station.svg",platformDetail:"station.svg",platformBoard:"station.svg",signalPuzzle:"station.svg",signalFail:"station.svg",
+  switchroom:"tunnel.svg",photo:"archive.svg",locker:"archive.svg",tunnel:"tunnel.svg",gatePuzzle:"tunnel.svg",gateWrong:"tunnel.svg",archiveEntry:"archive.svg",
+  manifest:"archive.svg",visitor:"train.svg",visitorAnswer:"train.svg",carriage:"train.svg",conductor:"train.svg",passengers:"train.svg",sixthDoor:"train.svg",controlRoom:"train.svg",truth:"train.svg",finalChoice:"train.svg",
+  endingPassenger:"train.svg",endingTunnel:"tunnel.svg",endingProtocol:"station.svg"
+ };
+ const visualNames={"station.svg":"СТАНЦИЯ «СЕВЕРНАЯ»","archive.svg":"АРХИВ ПРИБЫТИЯ","tunnel.svg":"ТЕХНИЧЕСКИЙ ТОННЕЛЬ","train.svg":"СОСТАВ № 0"};
+ const imageFile=visualMap[state.node]||"station.svg";
+ visualImage.src="assets/last-train/"+imageFile;
+ visualImage.alt=visualNames[imageFile]+" · сцена расследования";
+ visualCaption.textContent=visualNames[imageFile]+" · ДЕЛО №001";
+ visual.hidden=false;
  $("sceneLabel").textContent=scene.label;$("sceneTitle").textContent=scene.title;$("sceneText").innerHTML=scene.text;
  $("sceneActions").innerHTML=(scene.ending?'<div class="eyebrow">КОНЕЦ РАССЛЕДОВАНИЯ</div><p>Ты можешь вернуться к развилке и увидеть другие варианты финала.</p><button class="choice" data-action="replayEnding">Посмотреть другую концовку ↗</button><a class="btn btn-primary" href="index.html">Вернуться в архив</a>':(scene.choices||[]).map((c,i)=>{
   const locked=c.requires&&!c.requires.every(x=>state.items.includes(x));
