@@ -418,3 +418,21 @@
 .home-world-card.thriller{background-image:url("./assets/images/genre-thriller.webp")}
 @media(max-width:1100px){.home-world-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-world-card{min-height:154px}}
 @media(max-width:700px){.home-world-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-world-card{min-height:148px;padding:12px;background-position:center}.home-world-card .world-symbol{width:26px;height:26px;font-size:22px}.home-world-card h3{font-size:15px}.home-world-card p{margin-left:36px;font-size:9px;line-height:1.35}}
+
+/* AUTHENTICATED HOME HEADER */
+.home-topbar .nav-cta[hidden]{display:none!important}
+.home-topbar .nav[aria-hidden="true"]{visibility:hidden}
+@media(max-width:1100px){
+ body.is-authenticated .home-topbar{height:auto;min-height:66px;padding:8px 0}
+ body.is-authenticated .home-topbar .topbar-inner{flex-wrap:wrap;gap:8px 14px}
+ body.is-authenticated .home-topbar .nav{
+   order:3;display:flex;visibility:visible;width:100%;flex:0 0 100%;
+   gap:0;overflow-x:auto;overflow-y:hidden;padding:5px 0 7px;
+   scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid #c5a36b25
+ }
+ body.is-authenticated .home-topbar .nav::-webkit-scrollbar{display:none}
+ body.is-authenticated .home-topbar .nav a{flex:0 0 auto;white-space:nowrap;padding:7px 11px;font-size:11px;letter-spacing:.01em;border-radius:3px}
+ body.is-authenticated .home-topbar .nav a span{margin-left:4px}
+ body.is-authenticated .home-topbar .nav a.active{background:#d8b4771c}
+}
+@media(max-width:420px){body.is-authenticated .home-topbar .nav a{padding:7px 9px;font-size:10px}}
