@@ -33,12 +33,15 @@ const endings={
  tunnel:{title:"КОНЦОВКА II · ОБРАТНЫЙ ПУТЬ",body:"За стеной обнаруживается проход. На его стенах — десятки отметок роста и имена пропавших пассажиров. Последняя надпись сделана свежей краской: «Ты наконец вернулся». В глубине тоннеля загорается свет приближающегося поезда."},
  report:{title:"КОНЦОВКА III · ПРОТОКОЛ",body:"Подкрепление прибывает через девять минут. На записях камер платформа всё это время пуста. В журнале появляется новая строка: «02:17 — прибыл состав № 0. Дежурный: [ТВОЁ ИМЯ]». Дело закрывают. Но утром на столе находят билет на следующий рейс."}
 };
-function finish(k){finished=true;endingKey=k;const e=endings[k];$("sceneLabel").textContent="ДЕЛО ЗАВЕРШЕНО";$("sceneTitle").textContent="Расследование окончено";$("sceneText").innerHTML="<p>Ты выбрал свою версию событий. Но архив не подтверждает, что это конец истории.</p>";$("sceneActions").innerHTML="";$("ending").classList.remove("hidden");$("ending").innerHTML="<div class='eyebrow'>"+e.title+"</div><h3>"+e.title.split("·")[1]+"</h3><p>"+e.body+"</p><div class='game-buttons'><a class='btn btn-primary' href='index.html'>Вернуться в архив</a><button class='btn' id='again'>Пройти другую концовку</button></div>";$("progressBar").style.width="100%";save();$("again").onclick=()=>{finished=false;endingKey=null;renderDeduction();$("ending").classList.add("hidden");$("progressBar").style.width="75%";save();};}
+function finish(k){finished=true;endingKey=k;const e=endings[k];$("sceneLabel").textContent="ДЕЛО ЗАВЕРШЕНО";$("sceneTitle").textContent="Расследование окончено";$("sceneText").innerHTML="<p>Ты выбрал свою версию событий. Но архив не подтверждает, что это конец истории.</p>";$("sceneActions").innerHTML="";$("ending").classList.remove("hidden");$("ending").innerHTML="<div class='eyebrow'>"+e.title+"</div><h3>"+e.title.split("·")[1]+"</h3><p>"+e.body+"</p><div class='game-buttons'><a class='btn btn-primary' href='index.html'>Вернуться в архив</a><button class='btn' id='again'>Посмотреть другую концовку ↗</button></div>";$("progressBar").style.width="100%";save();$("again").onclick=()=>{finished=false;endingKey=null;renderDeduction();$("ending").classList.add("hidden");$("progressBar").style.width="75%";save();};}
 function reset(){found.clear();started=false;finished=false;endingKey=null;localStorage.removeItem(KEY);renderIntro();progress();save();}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.action==="begin"){started=true;renderHub();save();}else if(b.dataset.action==="hub"){renderHub();}else if(b.dataset.action==="deduce"){renderDeduction();}else if(b.dataset.clue){showClue(b.dataset.clue);}else if(b.dataset.ending){finish(b.dataset.ending);}});
 $("resetCase").addEventListener("click",reset);
 load();if(finished){renderHub();renderDeduction();if(endingKey&&endings[endingKey])finish(endingKey);}else if(started){renderHub();}else{renderIntro();}progress();
-const resumeRequested=new URLSearchParams(location.search).get("resume")==="last-train";
-if(resumeRequested&&started&&!finished){renderHub();progress();}
+const params=new URLSearchParams(location.search);
+const resumeRequested=params.get("resume")==="last-train";
+const reviewRequested=params.get("view")==="ending";
+if(reviewRequested&&finished&&endingKey&&endings[endingKey]){renderHub();progress();finish(endingKey);}
+else if(resumeRequested&&started&&!finished){renderHub();progress();}
 if(started)save();
 })();
