@@ -154,3 +154,13 @@
     margin-top:22px;
   }
 }
+
+
+/* Keep the uploaded artwork clean: remove the duplicate CSS-drawn archive props */
+@media(max-width:600px){
+  .archive-door,
+  .scene-caption,
+  .scene-file{
+    display:none !important;
+  }
+}
