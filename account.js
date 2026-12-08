@@ -106,7 +106,7 @@
         error?.code ? "Код: " + error.code : "",
         error?.details ? "Детали: " + error.details : "",
         error?.hint ? "Подсказка: " + error.hint : ""
-      ].filter(Boolean).join("\\n");
+      ].filter(Boolean).join("\n");
       console.error("Dashboard worlds unavailable:", {
         message: error?.message,
         code: error?.code,
