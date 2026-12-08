@@ -40,4 +40,5 @@ $("resetCase").addEventListener("click",reset);
 load();if(finished){renderHub();renderDeduction();if(endingKey&&endings[endingKey])finish(endingKey);}else if(started){renderHub();}else{renderIntro();}progress();
 const resumeRequested=new URLSearchParams(location.search).get("resume")==="last-train";
 if(resumeRequested&&started&&!finished){renderHub();progress();}
+if(started)save();
 })();
