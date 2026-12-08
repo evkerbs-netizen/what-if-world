@@ -218,3 +218,95 @@
   .home-case-image{min-height:160px}
   .home-world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* HERO POLISH — preserve the midnight-blue and muted-gold identity */
+.home-hero{
+  background:#070b10;
+}
+.home-scene{
+  background-image:
+    linear-gradient(180deg,#05090d22 0%,#06101a22 42%,#070b10 100%),
+    url("./a_cinematic_highly_detailed_dark_moody_archive_i.png");
+  background-size:cover;
+  background-position:center center;
+}
+.home-copy h1{
+  text-wrap:balance;
+  text-shadow:0 4px 28px #000b;
+}
+.home-copy .hero-lead{
+  text-shadow:0 2px 14px #000b;
+}
+.home-main-cta{
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 8px 28px #d8b47722, inset 0 1px #fff5;
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.home-main-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 34px #d8b47735,inset 0 1px #fff7;
+}
+.home-main-cta:active{transform:translateY(0) scale(.99)}
+.home-case{
+  border-color:#c5a36b88;
+  box-shadow:0 18px 58px #000b,0 0 28px #6ca9bd0d;
+}
+.home-case-image{
+  background:
+    linear-gradient(180deg,#06101a22,#050b12aa),
+    radial-gradient(ellipse at 65% 32%,#9bc8d788,transparent 23%),
+    linear-gradient(130deg,#172d3b,#060b11 70%);
+}
+.home-world-card{
+  border-color:#b6a07855;
+  box-shadow:inset 0 1px #ffffff0a;
+}
+@media(max-width:1100px){
+  .home-scene{
+    height:620px;
+    background-position:center top;
+  }
+  .home-hero-content{
+    padding-top:clamp(300px,54vw,390px);
+  }
+  .home-copy{
+    border:0;
+    border-radius:0;
+    padding:22px 16px 18px;
+    margin:0 -2px;
+    background:linear-gradient(180deg,#070b10b8 0%,#070b10e8 72%,#070b10f5 100%);
+    box-shadow:none;
+    backdrop-filter:blur(2px);
+  }
+}
+@media(max-width:700px){
+  .home-scene{
+    height:590px;
+    background-position:center top;
+  }
+  .home-hero-content{
+    padding-top:clamp(285px,52vw,350px);
+  }
+  .home-copy{
+    padding:20px 4px 16px;
+    margin:0;
+  }
+  .home-copy h1{
+    font-size:clamp(36px,9.4vw,46px);
+    line-height:1.02;
+    margin:13px 0 14px;
+  }
+  .home-copy .hero-lead{
+    font-size:13px;
+    line-height:1.62;
+    max-width:36rem;
+  }
+  .home-copy .hero-actions{margin:20px 0 12px}
+  .home-main-cta{min-height:58px}
+  .home-case{margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-main-cta{transition:none}
+}
