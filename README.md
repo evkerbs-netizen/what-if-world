@@ -1,18 +1,30 @@
-# WHAT IF WORLD
+# ЗА ГРАНЬЮ
 
-A global hybrid platform for exploring alternative realities.
+Интерактивная веб-платформа авторских квестов и приключений.
 
-## Prototype
+## Направление продукта
+- Одиночные и командные истории.
+- Жанры: детектив, мистика, фантастика, приключения, история и триллер.
+- Сценарии, загадки и развилки создаются авторами заранее; генерация через ИИ не используется.
+- Игровые материалы: документы, изображения, аудио, шифры, карты и выборы с последствиями.
 
-This repository currently contains a responsive static landing-page prototype. The scenario cards are illustrative demo interactions, not an AI-powered prediction engine yet.
+## Текущий прототип
+- `index.html` — русскоязычная главная страница.
+- `play.html` — первая интерактивная история «Последний рейс».
+- `game.css` — адаптивный визуальный стиль.
+- `site.js`, `play.js` — клиентская логика прототипа.
+- `account.html` — регистрация и вход через существующий Supabase Auth.
+- `legacy.html` — уведомление о сохранении старых материалов WHAT IF WORLD.
 
-## Run locally
+Первое дело сохраняет прогресс локально в браузере. Авторизация Supabase из прежнего проекта сохранена; подключение аккаунтов к игровому прогрессу и командных комнат будет следующим этапом.
 
-Open `index.html` in a browser.
+## Сохранность прежних данных
+Таблицы Supabase `profiles` и `worlds` не удалялись. Старые сохранённые сценарии остаются в базе. Их перенос в новый архив будет отдельной задачей после создания новой модели прогресса.
 
-## Roadmap
+Старые AI API-маршруты генерации сценариев, событий и решений удалены из этой ветки. Существующие аналитика, конфигурация Supabase и авторизация сохранены.
 
-- Scenario generation API
-- Structured multiverse branches
-- Persistent worlds and user accounts
-- Evidence, assumptions, and uncertainty for realistic scenarios
+## Запуск локально
+Откройте `index.html` в браузере или запустите статический сервер в корне проекта.
+
+## Текущий статус
+Работа ведётся в ветке `rebrand/za-granyu`. Основная ветка и production-сайт не изменялись.
