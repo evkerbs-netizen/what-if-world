@@ -9,13 +9,13 @@ const chapters=[
  {name:"Глава IV · Обратный путь",nodes:["truth","finalChoice","endingPassenger","endingTunnel","endingProtocol"]}
 ];
 const items={
- dutyLog:{name:"Журнал дежурного",desc:"Запись о составе № 0 и пометка о шестом вагоне.",detail:"На странице две одинаковые записи: одна восемнадцатилетней давности, вторая сегодняшняя. Чернила второй записи ещё не высохли.",image:"archive.svg",symbol:"▤"},
- radioTape:{name:"Запись радиопереговоров",desc:"Голос из шестого вагона произносит имя следователя.",detail:"В паузе между фразами слышен ритм: три коротких удара, один длинный, два коротких. На обратной стороне кассеты спрятано сообщение.",image:"archive.svg",symbol:"◖"},
- wetTicket:{name:"Мокрый билет",desc:"Билет на поезд № 0. На обороте — число 217.",detail:"Пункт назначения отсутствует. Под косым светом проявляется водяной знак с шестью силуэтами в окнах.",image:"station.svg",symbol:"▱"},
- brassKey:{name:"Латунный ключ",desc:"Ключ с биркой «Технический тоннель».",detail:"На бородке ключа заметны свежие царапины. Он подходит к старому шкафу на техническом уровне.",image:"tunnel.svg",symbol:"⚿"},
- staffPhoto:{name:"Фотография смены",desc:"На снимке шестеро сотрудников. Лицо одного вырезано.",detail:"Пятеро работников смотрят в объектив. У шестого вырезано лицо, а металлическая бирка с номером сорвана.",image:"archive.svg",symbol:"▧"},
- sealedManifest:{name:"Пассажирская ведомость",desc:"Ведомость с шестью фамилиями и одной пустой строкой.",detail:"В списке шесть пассажиров, но седьмая строка заполнена данными следователя. Время посадки — 02:17.",image:"archive.svg",symbol:"▤"},
- conductorBadge:{name:"Значок проводника",desc:"Старый значок с выгравированной датой исчезновения.",detail:"Металл потемнел от времени. На обороте выбита дата исчезновения последнего состава и едва заметная цифра 6.",image:"train.svg",symbol:"✥"}
+ dutyLog:{name:"Журнал дежурного",desc:"Запись о составе № 0 и пометка о шестом вагоне.",detail:"На странице две одинаковые записи: одна восемнадцатилетней давности, вторая сегодняшняя. Чернила второй записи ещё не высохли.",image:"last-train/photos/10_duty_log.jpg",symbol:"▤"},
+ radioTape:{name:"Запись радиопереговоров",desc:"Голос из шестого вагона произносит имя следователя.",detail:"В паузе между фразами слышен ритм: три коротких удара, один длинный, два коротких. На обратной стороне кассеты спрятано сообщение.",image:"last-train/photos/09_radio_recorder.jpg",symbol:"◖"},
+ wetTicket:{name:"Мокрый билет",desc:"Билет на поезд № 0. На обороте — число 217.",detail:"Пункт назначения отсутствует. Под косым светом проявляется водяной знак с шестью силуэтами в окнах.",image:"last-train/photos/07_wet_ticket.jpg",symbol:"▱"},
+ brassKey:{name:"Латунный ключ",desc:"Ключ с биркой «Технический тоннель».",detail:"На бородке ключа заметны свежие царапины. Он подходит к старому шкафу на техническом уровне.",image:"last-train/photos/08_brass_key.jpg",symbol:"⚿"},
+ staffPhoto:{name:"Фотография смены",desc:"На снимке шестеро сотрудников. Лицо одного вырезано.",detail:"Пятеро работников смотрят в объектив. У шестого вырезано лицо, а металлическая бирка с номером сорвана.",image:"last-train/photos/11_staff_photo.jpg",symbol:"▧"},
+ sealedManifest:{name:"Пассажирская ведомость",desc:"Ведомость с шестью фамилиями и одной пустой строкой.",detail:"В списке шесть пассажиров, но седьмая строка заполнена данными следователя. Время посадки — 02:17.",image:"last-train/photos/12_passenger_manifest.jpg",symbol:"▤"},
+ conductorBadge:{name:"Значок проводника",desc:"Старый значок с выгравированной датой исчезновения.",detail:"Металл потемнел от времени. На обороте выбита дата исчезновения последнего состава и едва заметная цифра 6.",image:"last-train/photos/13_conductor_badge.jpg",symbol:"✥"}
 };
 let state={node:"intro",visited:[],items:[],flags:{},choices:{},started:false,finished:false,endingKey:null,updatedAt:null};
 const scenes={
@@ -75,14 +75,14 @@ function render(){
  const scene=scenes[state.node]||scenes.intro,chapter=chapterFor(state.node);
  const visual=$("sceneVisual"),visualImage=$("sceneImage"),visualCaption=$("sceneCaption");
  const visualMap={
-  intro:"station.svg",dispatch:"station.svg",log:"archive.svg",radio:"archive.svg",radioReverse:"archive.svg",
-  platform:"station.svg",platformDetail:"station.svg",platformBoard:"station.svg",signalPuzzle:"station.svg",signalFail:"station.svg",
-  switchroom:"tunnel.svg",photo:"archive.svg",locker:"archive.svg",tunnel:"tunnel.svg",gatePuzzle:"tunnel.svg",gateWrong:"tunnel.svg",archiveEntry:"archive.svg",
-  manifest:"archive.svg",visitor:"train.svg",visitorAnswer:"train.svg",carriage:"train.svg",conductor:"train.svg",passengers:"train.svg",sixthDoor:"train.svg",controlRoom:"train.svg",truth:"train.svg",finalChoice:"train.svg",
-  endingPassenger:"train.svg",endingTunnel:"tunnel.svg",endingProtocol:"station.svg"
+  intro:"last-train/photos/02_station_exterior.jpg",dispatch:"last-train/photos/03_dispatch_room.jpg",log:"last-train/photos/04_archive_room.jpg",radio:"last-train/photos/03_dispatch_room.jpg",radioReverse:"last-train/photos/03_dispatch_room.jpg",
+  platform:"last-train/photos/01_train_platform.jpg",platformDetail:"last-train/photos/02_station_exterior.jpg",platformBoard:"last-train/photos/01_train_platform.jpg",signalPuzzle:"last-train/photos/03_dispatch_room.jpg",signalFail:"last-train/photos/03_dispatch_room.jpg",
+  switchroom:"last-train/photos/05_underground_tunnel.jpg",photo:"last-train/photos/04_archive_room.jpg",locker:"last-train/photos/05_underground_tunnel.jpg",tunnel:"last-train/photos/05_underground_tunnel.jpg",gatePuzzle:"last-train/photos/05_underground_tunnel.jpg",gateWrong:"last-train/photos/05_underground_tunnel.jpg",archiveEntry:"last-train/photos/04_archive_room.jpg",
+  manifest:"last-train/photos/12_passenger_manifest.jpg",visitor:"last-train/photos/06_passenger_carriage.jpg",visitorAnswer:"last-train/photos/06_passenger_carriage.jpg",carriage:"last-train/photos/06_passenger_carriage.jpg",conductor:"last-train/photos/06_passenger_carriage.jpg",passengers:"last-train/photos/06_passenger_carriage.jpg",sixthDoor:"last-train/photos/06_passenger_carriage.jpg",controlRoom:"last-train/photos/03_dispatch_room.jpg",truth:"last-train/photos/06_passenger_carriage.jpg",finalChoice:"last-train/photos/01_train_platform.jpg",
+  endingPassenger:"last-train/photos/06_passenger_carriage.jpg",endingTunnel:"last-train/photos/05_underground_tunnel.jpg",endingProtocol:"last-train/photos/02_station_exterior.jpg"
  };
- const visualNames={"station.svg":"СТАНЦИЯ «СЕВЕРНАЯ»","archive.svg":"АРХИВ ПРИБЫТИЯ","tunnel.svg":"ТЕХНИЧЕСКИЙ ТОННЕЛЬ","train.svg":"СОСТАВ № 0"};
- const imageFile=visualMap[state.node]||"station.svg";
+ const visualNames={"last-train/photos/01_train_platform.jpg":"СОСТАВ № 0 · ПЛАТФОРМА","last-train/photos/02_station_exterior.jpg":"СТАНЦИЯ «СЕВЕРНАЯ»","last-train/photos/03_dispatch_room.jpg":"ДИСПЕТЧЕРСКАЯ","last-train/photos/04_archive_room.jpg":"АРХИВ ПРИБЫТИЯ","last-train/photos/05_underground_tunnel.jpg":"ТЕХНИЧЕСКИЙ ТОННЕЛЬ","last-train/photos/06_passenger_carriage.jpg":"ВАГОН № 0","last-train/photos/12_passenger_manifest.jpg":"ПАССАЖИРСКАЯ ВЕДОМОСТЬ"};
+ const imageFile=visualMap[state.node]||"last-train/photos/02_station_exterior.jpg";
  visualImage.src="assets/last-train/"+imageFile;
  visualImage.alt=visualNames[imageFile]+" · сцена расследования";
  visualCaption.textContent=visualNames[imageFile]+" · ДЕЛО №001";
