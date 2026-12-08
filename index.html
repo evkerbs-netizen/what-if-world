@@ -2,56 +2,43 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b12"><meta name="description" content="ЗА ГРАНЬЮ — интерактивные истории, тайны и квесты. Проходи один или объединяйся с друзьями.">
-<title>ЗА ГРАНЬЮ — стань частью истории</title>
-<link rel="stylesheet" href="game.css">
+<meta name="theme-color" content="#070b10"><meta name="description" content="ЗА ГРАНЬЮ — архив интерактивных историй, расследований и приключений.">
+<title>ЗА ГРАНЬЮ — архив неизвестного</title><link rel="stylesheet" href="game.css">
 </head>
-<body><div class="noise"></div>
-<header class="topbar"><div class="wrap topbar-inner">
-<a class="brand" href="index.html"><span class="brand-mark">⟡</span><span>ЗА ГРАНЬЮ<small>АРХИВ НЕИЗВЕСТНОГО</small></span></a>
-<nav class="nav"><a href="#cases">Дела</a><a href="#worlds">Миры</a><a href="#how">Как играть</a><a href="account.html?mode=signin">Войти</a></nav>
-<a class="nav-cta" href="account.html?mode=signup">Создать профиль ↗</a>
+<body class="home-page"><div class="noise"></div>
+<header class="topbar home-topbar"><div class="wrap topbar-inner">
+<a class="brand home-brand" href="index.html"><span class="brand-mark">⟡</span><span>ЗА ГРАНЬЮ<small>ИНТЕРАКТИВНЫЕ ИСТОРИИ</small></span></a>
+<nav class="nav"><a class="active" href="index.html">Главная</a><a href="#cases">Архив</a><a href="my-worlds.html">Мои дела</a><a href="#how">Команда</a><a href="account.html">Профиль</a></nav>
+<a class="nav-cta" href="account.html?mode=signup">Войти в архив ↗</a>
 </div></header>
 <main>
-<section class="wrap hero" id="top">
-<div class="hero-copy">
-<div class="eyebrow">АРХИВ ОТКРЫТ · ДОСТУП УРОВЕНЬ 01</div>
-<h1>ЗА <span>ГРАНЬЮ</span></h1>
-<p class="hero-lead">Не наблюдай за историей. Стань её частью. Исследуй неизвестное, находи скрытые связи и принимай решения, которые меняют финал.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="play.html?case=last-train">Открыть первое дело ↗</a><a class="btn" href="#cases">Изучить архив</a></div>
-<div class="micro">ОДИНОЧНЫЕ И КОМАНДНЫЕ КВЕСТЫ · АВТОРСКИЕ ИСТОРИИ</div>
+<section class="home-hero">
+<div class="home-scene">
+<div class="home-scene-glow"></div><div class="archive-door"><div class="door-inner"><span>АРХИВ</span><small>ДЕЛА А—Я</small><div class="door-light"></div></div></div>
+<div class="scene-file file-one">ДОСЬЕ №001<br><b>СЕКРЕТНО</b></div><div class="scene-file file-two">02:17<br><b>ПОСЛЕДНИЙ СИГНАЛ</b></div>
+<div class="scene-caption">АРХИВ НЕИЗВЕСТНОГО <span>·</span> ДОСТУП ОТКРЫТ</div>
 </div>
-<div class="hero-art" aria-label="Абстрактный портал в неизвестный мир"><div class="portal"><div class="portal-core"></div><div class="portal-line"></div></div><div class="art-note"><b>СИГНАЛ ОБНАРУЖЕН</b>Источник неизвестен · 02:17</div></div>
-</section>
-<div class="ticker wrap"><span>НЕИЗВЕСТНОЕ ЖДЁТ</span><span>ИССЛЕДУЙ · СОПОСТАВЛЯЙ · РЕШАЙ</span><span>КАЖДОЕ ДЕЛО ИМЕЕТ СВОЮ ПРАВДУ</span></div>
-<section class="section wrap" id="cases">
-<div class="section-head"><div><div class="eyebrow">РЕКОМЕНДУЕМ К ПРОХОЖДЕНИЮ</div><h2>Первое открытое дело</h2></div><p>Начни с истории, в которой ни одна улика не кажется случайной. Решение зависит от того, что ты заметишь.</p></div>
-<article class="case-feature">
-<div class="case-visual" aria-hidden="true"><div class="train"></div><div class="rail r1"></div><div class="rail r2"></div></div>
-<div class="case-meta"><div class="eyebrow">ДЕЛО №001 · ДЕТЕКТИВ / ТРИЛЛЕР</div><h3>Последний рейс</h3><p>В 02:17 на заброшенную станцию прибывает поезд, которого нет ни в одном расписании. Дежурный утверждает, что видел пассажиров. Архив говорит обратное.</p><div class="tags"><span class="tag">1 игрок</span><span class="tag">45–60 минут</span><span class="tag">3 концовки</span><span class="tag">Бесплатно</span></div><div><a class="btn btn-primary" href="play.html?case=last-train">Начать расследование ↗</a></div></div>
-</article>
-</section>
-<section class="section wrap" id="worlds">
-<div class="section-head"><div><div class="eyebrow">РАЗНЫЕ МИРЫ · РАЗНЫЕ ПРАВИЛА</div><h2>Выбери, куда отправиться</h2></div><p>Каждый жанр — отдельная атмосфера, свои механики и типы загадок. Новые истории будут открываться постепенно.</p></div>
-<div class="genres">
-<a class="genre" href="#cases"><div class="genre-icon">⌕</div><h3>Детектив</h3><p>Улики, архивы, версии и тайны.</p></a>
-<a class="genre" href="#cases"><div class="genre-icon">◒</div><h3>Мистика</h3><p>Необъяснимое и скрытые знаки.</p></a>
-<a class="genre" href="#cases"><div class="genre-icon">⌁</div><h3>Фантастика</h3><p>Неизвестные сигналы и миры.</p></a>
-<a class="genre" href="#cases"><div class="genre-icon">◇</div><h3>Приключения</h3><p>Маршруты, тайники и открытия.</p></a>
-<a class="genre" href="#cases"><div class="genre-icon">▤</div><h3>История</h3><p>Архивы, шифры и забытые события.</p></a>
-<a class="genre" href="#cases"><div class="genre-icon">◉</div><h3>Триллер</h3><p>Выборы, напряжение и последствия.</p></a>
+<div class="wrap home-hero-content">
+<div class="home-copy"><div class="eyebrow">ПРОЕКТ «ЗА ГРАНЬЮ»</div>
+<h1>Некоторые истории<br>лучше не открывать</h1>
+<p class="hero-lead">Интерактивные расследования, загадки и приключения на грани реальности. Одиночные и командные дела, разные миры и судьбоносные решения.</p>
+<div class="hero-actions"><a class="btn btn-primary home-main-cta" href="play.html?case=last-train"><span>◎</span> Начать приключение <b>→</b></a></div>
+<div class="micro">АВТОРСКИЕ ИСТОРИИ · ТВОИ РЕШЕНИЯ · НЕСКОЛЬКО ФИНАЛОВ</div></div>
+<article class="home-case"><a href="play.html?case=last-train" class="home-case-image" aria-label="Открыть дело Последний рейс"><div class="case-train-light"></div><div class="case-train-shape"></div><span>02:17</span></a>
+<div class="home-case-info"><div class="eyebrow">АКТИВНОЕ ДЕЛО</div><div class="case-number">ДЕЛО №001</div><h2>Последний рейс</h2><div class="home-tags"><span>Детектив</span><span>Триллер</span><span>Мистика</span></div><p>Поезд прибыл на станцию в 02:17. Но согласно архиву, этот рейс не существовал уже 18 лет.</p><div class="home-case-meta"><span>♙ 1 игрок</span><span>◷ 45–60 мин</span><span>◇ 3 концовки</span></div><a class="case-play" href="play.html?case=last-train" aria-label="Играть">▶</a></div></article>
 </div>
 </section>
-<section class="section wrap" id="how">
-<div class="section-head"><div><div class="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div><h2>Как это работает</h2></div></div>
-<div class="steps">
-<div class="step"><div class="step-num">01</div><h3>Получи доступ</h3><p>Открой дело и погрузись в историю через документы, записи, изображения и сообщения.</p></div>
-<div class="step"><div class="step-num">02</div><h3>Найди связь</h3><p>Собирай улики, проверяй версии, расшифровывай послания и замечай детали.</p></div>
-<div class="step"><div class="step-num">03</div><h3>Измени финал</h3><p>Принимай решения. В командных делах объединяй находки с друзьями.</p></div>
-</div>
-</section>
-<section class="wrap section"><div class="final-cta"><div class="eyebrow">ДОСТУП К ДЕЛУ №001 ОТКРЫТ</div><h2>Ты готов узнать правду?</h2><p>Первое расследование уже ждёт. Не торопись с выводами: иногда самая важная улика находится на виду.</p><a class="btn btn-primary" href="play.html?case=last-train">Войти в архив ↗</a></div></section>
+<section class="wrap home-worlds" id="cases"><div class="home-section-head"><h2>Выбери свой мир</h2><a href="#worlds">Все истории →</a></div>
+<div class="home-world-grid" id="worlds">
+<a class="home-world-card investigation" href="play.html?case=last-train"><span class="world-symbol">⌕</span><h3>Расследования</h3><p>Преступления, улики, факты</p></a>
+<a class="home-world-card mystery" href="#cases"><span class="world-symbol">♧</span><h3>Мистика</h3><p>Необъяснимое и потустороннее</p></a>
+<a class="home-world-card scifi" href="#cases"><span class="world-symbol">◎</span><h3>Фантастика</h3><p>Технологии, другие миры, эксперименты</p></a>
+<a class="home-world-card adventure" href="#cases"><span class="world-symbol">◇</span><h3>Приключения</h3><p>Поиск сокровищ и древних тайн</p></a>
+<a class="home-world-card thriller" href="#cases"><span class="world-symbol">▣</span><h3>Триллеры</h3><p>Напряжение, выбор и последствия</p></a>
+</div></section>
+<section class="wrap section home-how" id="how"><div class="section-head"><div><div class="eyebrow">ТВОЁ РАССЛЕДОВАНИЕ</div><h2>История зависит от тебя</h2></div><p>Изучай документы, соединяй факты и принимай решения. У каждой истории есть несколько путей и финалов.</p></div>
+<div class="steps"><div class="step"><div class="step-num">01</div><h3>Открой дело</h3><p>Получи доступ к материалам и погрузись в атмосферу истории.</p></div><div class="step"><div class="step-num">02</div><h3>Собери улики</h3><p>Замечай детали, проверяй версии и находи скрытые связи.</p></div><div class="step"><div class="step-num">03</div><h3>Реши, чем всё закончится</h3><p>Твои действия определяют развитие событий и финал.</p></div></div></section>
+<section class="wrap section"><div class="final-cta"><div class="eyebrow">ДЕЛО №001 УЖЕ ОТКРЫТО</div><h2>Некоторые тайны ждут именно тебя</h2><p>Сделай первый шаг за грань привычного. Архив помнит больше, чем кажется.</p><a class="btn btn-primary" href="play.html?case=last-train">Начать расследование ↗</a></div></section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><span>ЗА ГРАНЬЮ · АРХИВ НЕИЗВЕСТНОГО</span><span>Авторские интерактивные истории · Версия 0.1</span></div></footer>
-<script src="site.js"></script>
-</body></html>
+<footer class="footer"><div class="wrap footer-inner"><span>ЗА ГРАНЬЮ · АРХИВ НЕИЗВЕСТНОГО</span><span>Авторские интерактивные истории · Версия 0.2</span></div></footer>
+<script src="site.js"></script></body></html>
