@@ -457,3 +457,24 @@
 .scene-visual:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,#080b12aa);pointer-events:none}
 .scene-visual figcaption{position:absolute;z-index:1;left:18px;bottom:14px;color:#e0c18c;font-size:9px;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 2px 8px #000}
 @media(max-width:640px){.scene-visual{aspect-ratio:4/3;margin:16px 0 20px}.scene-visual img{min-height:190px}}
+
+
+/* EVIDENCE INSPECTION — interactive dossier cards and artifact viewer */
+.evidence-button{width:100%;display:block;text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.evidence-button:hover{border-color:#d8b477aa;background:#d8b47712;transform:translateY(-1px)}
+.evidence-button i{display:block;margin-top:8px;color:#d8b477;font-size:8px;font-style:normal;letter-spacing:.18em}
+.evidence-button:focus-visible,.evidence-close:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.evidence-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:#02060bdc;backdrop-filter:blur(12px)}
+.evidence-modal.open{display:flex}
+.modal-open{overflow:hidden}
+.evidence-dialog{position:relative;width:min(560px,100%);max-height:min(90vh,820px);overflow:auto;padding:28px;border:1px solid #d8b47777;background:linear-gradient(145deg,#17232d,#0a1119 72%);box-shadow:0 25px 90px #000c}
+.evidence-close{position:absolute;z-index:2;right:13px;top:10px;width:38px;height:38px;border:1px solid #d8b47755;background:#0a1119;color:#e5c78f;font-size:25px;line-height:1}
+.evidence-art{height:190px;position:relative;overflow:hidden;margin:0 0 24px;border:1px solid #d8b47744;background:#0a1119}
+.evidence-art img{width:100%;height:100%;object-fit:cover;opacity:.62;filter:saturate(.7)}
+.evidence-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07101988,transparent 65%),linear-gradient(0deg,#07101999,transparent 65%)}
+.evidence-art span{position:absolute;z-index:1;left:24px;bottom:10px;color:#e3c58f;font:72px Georgia,serif;text-shadow:0 4px 24px #000}
+.evidence-dialog h2{font:400 32px/1.15 Georgia,serif;margin:10px 0}
+.evidence-dialog p{color:#aebbc5;font-size:13px;line-height:1.75}
+.evidence-detail{margin:20px 0;padding:16px 18px;border-left:2px solid var(--gold);background:#d8b4770d;color:#d6c9b0;font-size:13px;line-height:1.8}
+.evidence-close-action{width:100%}
+@media(max-width:600px){.evidence-modal{padding:12px}.evidence-dialog{padding:20px;max-height:92vh}.evidence-art{height:155px}.evidence-dialog h2{font-size:27px}}
