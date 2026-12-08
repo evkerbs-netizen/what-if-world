@@ -106,3 +106,15 @@
  .home-world-card p{font-size:9px}
  .home-how{padding-top:40px}
 }
+
+
+/* ORIGINAL ARCHIVE BACKGROUND — image file kept unchanged */
+.home-scene{
+  background-image:url("./a_cinematic_highly_detailed_dark_moody_archive_i.png");
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+@media(max-width:600px){
+  .home-scene{background-position:center top;}
+}
