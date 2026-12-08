@@ -56,7 +56,7 @@
     const displayName = metadataName || fallbackName;
     // Paint reliable Auth data immediately; profile and cloud saves load independently.
     $("playerName").textContent = displayName;
-    $("avatarInitials").textContent = (displayName.trim().split(/\\s+/).slice(0,2).map(part => part[0]).join("") || "⟡").toUpperCase();
+    $("avatarInitials").textContent = (displayName.trim().split(/\s+/).slice(0,2).map(part => part[0]).join("") || "⟡").toUpperCase();
     $("accountEmail").textContent = user.email || "";
     $("joinedDate").textContent = user.created_at
       ? new Date(user.created_at).toLocaleDateString("ru-RU",{day:"2-digit",month:"short",year:"numeric"})
@@ -73,7 +73,7 @@
       if (error) throw error;
       if (data?.display_name) $("playerName").textContent = data.display_name;
       if (data?.created_at) $("joinedDate").textContent = new Date(data.created_at).toLocaleDateString("ru-RU",{day:"2-digit",month:"short",year:"numeric"});
-      if (data?.display_name) $("avatarInitials").textContent = data.display_name.trim().split(/\\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase() || "⟡";
+      if (data?.display_name) $("avatarInitials").textContent = data.display_name.trim().split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase() || "⟡";
     }).catch(error => console.warn("Optional profile details unavailable:", error.message));
 
     try {
