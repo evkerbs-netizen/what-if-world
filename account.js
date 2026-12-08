@@ -101,8 +101,22 @@
       }
     } catch (error) {
       $("worldCount").textContent = "—";
-      recent.innerHTML = '<div class="recent-empty"><p>Не удалось загрузить сохранённые дела. Проверь подключение к архиву и попробуй обновить страницу.</p></div>';
-      console.warn("Dashboard worlds unavailable:", error.message);
+      const diagnostic = [
+        error?.message,
+        error?.code ? "Код: " + error.code : "",
+        error?.details ? "Детали: " + error.details : "",
+        error?.hint ? "Подсказка: " + error.hint : ""
+      ].filter(Boolean).join("\\n");
+      console.error("Dashboard worlds unavailable:", {
+        message: error?.message,
+        code: error?.code,
+        details: error?.details,
+        hint: error?.hint,
+        status: error?.status
+      });
+      recent.innerHTML = '<div class="recent-empty dashboard-error"><p>Не удалось загрузить сохранённые дела.</p><pre class="dashboard-error-details"></pre><p>Пришли этот текст — по нему определим точную причину.</p></div>';
+      const details = recent.querySelector(".dashboard-error-details");
+      if (details) details.textContent = diagnostic || "Неизвестная ошибка. Проверь консоль браузера.";
     }
   }
   function showSession(session) {
