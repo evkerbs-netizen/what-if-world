@@ -46,9 +46,9 @@ const scenes={
  controlRoom:{chapter:2,label:"ЗА ШЕСТОЙ ДВЕРЬЮ",title:"Комната управления составом",text:"<p>За дверью не вагон, а небольшая диспетчерская. На стене висит карта маршрута: линия начинается на станции «Северная» и заканчивается там же. В центре круга — дата сегодняшнего дня.</p><p>На столе лежит диктофон. На записи слышен твой голос: «Если я вернусь, не позволяйте мне открыть шестой вагон». Запись датирована завтрашним числом.</p><p>Рядом три рычага: «Остановить», «Отправить», «Открыть тоннель». На каждом следы пальцев — будто ими пользовались много раз.</p>",choices:[{text:"Прослушать запись до конца",next:"truth",set:{heardOwnVoice:true}},{text:"Осмотреть карту маршрута",next:"truth",set:{routeSeen:true}}]},
  truth:{chapter:3,label:"ГЛАВА IV · ПРАВДА",title:"Кто возвращается на станцию",text:"<p>На полной записи ты слышишь разговор двух людей. Один — начальник Воронцов. Второй — ты сам, но голос старше и усталей.</p><p>Восемнадцать лет назад поезд № 0 не исчез. Он прибыл, и шестой пассажир вышел на платформу. Им был молодой сотрудник станции, который пытался остановить эксперимент с маршрутом, замкнутым во времени. Воронцов закрыл дверь, чтобы состав не увёз остальных.</p><p>Но дверь не закрылась до конца. Каждый год поезд возвращался за недостающим пассажиром. Ведомость дописывала имя того, кто приближался к разгадке.</p><p>Ты находишь последнюю запись: «Если следователь дошёл сюда, значит, цикл можно разорвать. Но для этого кто-то должен остаться по ту сторону».</p>",choices:[{text:"Проверить, кто остался в шестом вагоне",next:"finalChoice"},{text:"Найти Воронцова и потребовать объяснений",next:"finalChoice"},{text:"Попытаться остановить состав",next:"finalChoice"}]},
  finalChoice:{chapter:3,label:"ПОСЛЕДНИЙ ВЫБОР",title:"Три способа закончить одну ночь",text:"<p>Ты возвращаешься к рычагам. За стеной слышны шаги пассажиров. На табло снова 02:17. У тебя есть три возможности, и каждая изменит судьбу людей внутри состава.</p><p>Ты можешь занять место шестого пассажира, открыть тоннель и выпустить всех, либо остановить поезд ценой правды, которая останется скрытой.</p><p><strong>Решение нельзя будет отменить в этом прохождении.</strong></p>",choices:[{text:"Занять место шестого пассажира",next:"endingPassenger",set:{ending:"passenger"}},{text:"Открыть тоннель и вывести пассажиров",next:"endingTunnel",set:{ending:"tunnel"}},{text:"Остановить состав и передать записи наружу",next:"endingProtocol",set:{ending:"protocol"}}]},
- endingPassenger:{chapter:3,label:"КОНЦОВКА I · ПАССАЖИР",title:"Место в шестом вагоне",ending:true,text:"<p>Ты входишь в шестой вагон. Внутри пусто, кроме одного человека у окна. Это ты — только старше на восемнадцать лет. Он не удивлён.</p><p>«Теперь я могу выйти», — говорит он. Ты понимаешь, что всё это время поезд возвращался не за пропавшими. Он возвращался за тем, кто должен был занять последнее место.</p><p>Двери закрываются. На станции часы впервые за восемнадцать лет начинают идти. В журнале появляется новая запись: «Состав № 0 отправлен. Пассажиров: 6».</p><p>Утром на пустой платформе находят твой фонарь. Он всё ещё горит.</p>"},
- endingTunnel:{chapter:3,label:"КОНЦОВКА II · ОБРАТНЫЙ ПУТЬ",title:"Тоннель открыт",ending:true,text:"<p>Ты переводишь рычаг. Стена тоннеля расходится, и холодный воздух вырывается на платформу. Пассажиры выходят один за другим — люди, пропавшие в разные годы.</p><p>Последним появляется Воронцов. Он выглядит так же, как на старой фотографии. «Ты сделал то, чего я не смог», — говорит он.</p><p>Поезд растворяется в темноте. Но в ведомости остаётся седьмая строка с твоим именем. Цикл остановлен, однако кто-то должен помнить, что произошло.</p><p>Через неделю станцию закрывают. В архиве находят кассету с новой записью: «Если услышишь поезд — не отвечай».</p>"},
- endingProtocol:{chapter:3,label:"КОНЦОВКА III · ПРОТОКОЛ",title:"Дело закрыто",ending:true,text:"<p>Ты опускаешь рычаг «Остановить» и передаёшь записи в диспетчерскую службу. Состав замирает. Пассажиры исчезают из окон, а тоннель снова становится глухой стеной.</p><p>Через девять минут прибывает подкрепление. Камеры показывают пустую платформу и одного человека — тебя. В официальном отчёте пишут, что никакого поезда не было.</p><p>Воронцов исчезает вместе с архивом. Дело закрывают, но ты сохраняешь копию ведомости. На последней странице появляется новая строка: «Следующий состав — через год».</p><p>Ты уходишь со станции. За спиной раздаётся один короткий удар.</p>"}
+ endingPassenger:{chapter:3,endingKey:"passenger",label:"КОНЦОВКА I · ПАССАЖИР",title:"Место в шестом вагоне",ending:true,text:"<p>Ты входишь в шестой вагон. Внутри пусто, кроме одного человека у окна. Это ты — только старше на восемнадцать лет. Он не удивлён.</p><p>«Теперь я могу выйти», — говорит он. Ты понимаешь, что всё это время поезд возвращался не за пропавшими. Он возвращался за тем, кто должен был занять последнее место.</p><p>Двери закрываются. На станции часы впервые за восемнадцать лет начинают идти. В журнале появляется новая запись: «Состав № 0 отправлен. Пассажиров: 6».</p><p>Утром на пустой платформе находят твой фонарь. Он всё ещё горит.</p>"},
+ endingTunnel:{chapter:3,endingKey:"tunnel",label:"КОНЦОВКА II · ОБРАТНЫЙ ПУТЬ",title:"Тоннель открыт",ending:true,text:"<p>Ты переводишь рычаг. Стена тоннеля расходится, и холодный воздух вырывается на платформу. Пассажиры выходят один за другим — люди, пропавшие в разные годы.</p><p>Последним появляется Воронцов. Он выглядит так же, как на старой фотографии. «Ты сделал то, чего я не смог», — говорит он.</p><p>Поезд растворяется в темноте. Но в ведомости остаётся седьмая строка с твоим именем. Цикл остановлен, однако кто-то должен помнить, что произошло.</p><p>Через неделю станцию закрывают. В архиве находят кассету с новой записью: «Если услышишь поезд — не отвечай».</p>"},
+ endingProtocol:{chapter:3,endingKey:"protocol",label:"КОНЦОВКА III · ПРОТОКОЛ",title:"Дело закрыто",ending:true,text:"<p>Ты опускаешь рычаг «Остановить» и передаёшь записи в диспетчерскую службу. Состав замирает. Пассажиры исчезают из окон, а тоннель снова становится глухой стеной.</p><p>Через девять минут прибывает подкрепление. Камеры показывают пустую платформу и одного человека — тебя. В официальном отчёте пишут, что никакого поезда не было.</p><p>Воронцов исчезает вместе с архивом. Дело закрывают, но ты сохраняешь копию ведомости. На последней странице появляется новая строка: «Следующий состав — через год».</p><p>Ты уходишь со станции. За спиной раздаётся один короткий удар.</p>"}
 };
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function chapterFor(node){return Number.isInteger(scenes[node]?.chapter)?scenes[node].chapter:0;}
@@ -95,7 +95,7 @@ function render(){
  $("progressBar").style.width=Math.min(100,Math.round(state.visited.length/21*100))+"%";
  $("chapterProgress").textContent="Глава "+(chapter+1)+" из 4 · посещено этапов: "+state.visited.length;
  $("caseHint").textContent=scene.ending?"Дело завершено. Все найденные материалы сохранены.":"Текущая глава: "+chapters[chapter].name;
- $("inventoryList").innerHTML=state.items.length?state.items.map(id=>'<div class="evidence-item"><b>'+esc(items[id]?.name||id)+'</b><span>'+esc(items[id]?.desc||"")+'</span></div>').join(""):'<span class="micro">Пока пусто</span>';
+ $("inventoryList").innerHTML=state.items.length?state.items.map(id=>'<button type="button" class="evidence-item evidence-button found" data-evidence="'+esc(id)+'"><b>'+esc(items[id]?.name||id)+'</b><span>'+esc(items[id]?.desc||"")+'</span><i>ОСМОТРЕТЬ ↗</i></button>').join(""):'<span class="micro">Пока пусто</span>';
  document.querySelectorAll(".evidence-item[data-evidence]").forEach(el=>el.remove());
 }
 function go(id,choice){
@@ -110,15 +110,33 @@ function go(id,choice){
  state.node=id;state.started=true;
  if(!state.visited.includes(id))state.visited.push(id);
  const scene=scenes[id];if(scene?.gain)addItem(scene.gain);
- if(scene?.ending){state.finished=true;state.endingKey=scene.label.includes("I")?"wagon":scene.label.includes("II")?"tunnel":"report";}
+ if(scene?.ending){state.finished=true;state.endingKey=scene.endingKey||state.endingKey||"protocol";}
  save();render();window.scrollTo({top:0,behavior:"smooth"});
 }
 function reset(){if(!confirm("Начать расследование заново? Текущий прогресс этого дела будет сброшен."))return;state={node:"intro",visited:[],items:[],flags:{},choices:{},started:false,finished:false,endingKey:null,updatedAt:null};try{localStorage.removeItem(KEY);}catch(e){}save();render();}
+function openEvidence(id){
+ const item=items[id];if(!item)return;
+ let modal=$("evidenceModal");
+ if(!modal){modal=document.createElement("div");modal.id="evidenceModal";modal.className="evidence-modal";modal.innerHTML='<div class="evidence-dialog" role="dialog" aria-modal="true" aria-labelledby="evidenceModalTitle"><button class="evidence-close" type="button" aria-label="Закрыть">×</button><div class="evidence-art"><img id="evidenceModalImage" alt=""><span id="evidenceModalSymbol"></span></div><div class="eyebrow">МАТЕРИАЛ ДЕЛА №001</div><h2 id="evidenceModalTitle"></h2><p id="evidenceModalDesc"></p><div class="evidence-detail" id="evidenceModalDetail"></div><button class="btn evidence-close-action" type="button">Закрыть досье</button></div>';document.body.appendChild(modal);}
+ $("evidenceModalTitle").textContent=item.name;
+ $("evidenceModalDesc").textContent=item.desc;
+ $("evidenceModalDetail").textContent=item.detail||item.desc;
+ $("evidenceModalImage").src="assets/last-train/"+(item.image||"archive.svg");
+ $("evidenceModalImage").alt=item.name;
+ $("evidenceModalSymbol").textContent=item.symbol||"◇";
+ modal.classList.add("open");document.body.classList.add("modal-open");
+ modal.querySelector(".evidence-close").focus();
+}
+function closeEvidence(){const modal=$("evidenceModal");if(modal){modal.classList.remove("open");document.body.classList.remove("modal-open");}}
 document.addEventListener("click",e=>{
+ const evidence=e.target.closest("[data-evidence]");
+ if(evidence){openEvidence(evidence.dataset.evidence);return;}
+ if(e.target.closest(".evidence-close")||e.target.classList.contains("evidence-modal")){closeEvidence();return;}
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.choice!==undefined){const scene=scenes[state.node],choice=scene?.choices?.[Number(b.dataset.choice)];if(choice)go(choice.next,Number(b.dataset.choice));}
  if(b.dataset.action==="replayEnding"){state.finished=false;state.endingKey=null;go("finalChoice");}
 });
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEvidence();});
 $("resetCase").addEventListener("click",reset);
 load();
 const params=new URLSearchParams(location.search);
