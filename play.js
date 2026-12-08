@@ -15,7 +15,7 @@ function save(){
  try{
   const saved=JSON.parse(localStorage.getItem(SAVED)||"[]");
   const index=saved.findIndex(item=>item.id===CASE_ID);
-  if(!started){if(index>=0)saved.splice(index,1);localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));return;}
+  if(!started){if(index>=0)saved.splice(index,1);localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));if(window.WIWCloud?.removeWorld)window.WIWCloud.removeWorld(CASE_ID).catch(error=>console.warn("Case cloud reset deferred:",error.message));return;}
   const entry={id:CASE_ID,kind:"case",caseId:"last-train",title:"Последний рейс",label:"№001",mode:"РАССЛЕДОВАНИЕ",summary:"Дело на станции «Северная» · изучено улик: "+found.size+" из 3",createdAt:(index>=0?saved[index].createdAt:new Date().toISOString()),updatedAt:state.updatedAt,caseState:state,progress:finished?100:Math.round(found.size/3*75)};
   if(index>=0)saved[index]=entry;else saved.unshift(entry);
   localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));
