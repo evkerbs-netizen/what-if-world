@@ -1,13 +1,27 @@
 (function(){
 const $=id=>document.getElementById(id);
 const KEY="zagranju_case_001_v1";
+const SAVED="wiw_saved_worlds_v1";
+const CASE_ID="case-last-train";
 const clues={
  log:{label:"АРХИВ / ЖУРНАЛ",title:"Запись без отправления",body:"В журнале за 02:17 есть запись о прибытии состава № 0. Но номер состава зачёркнут старой красной линией. На полях рукой дежурного написано: «Не учитывать шестой вагон». Внизу страницы стоит дата — ровно 18 лет назад."},
  radio:{label:"АРХИВ / АУДИОЗАПИСЬ",title:"Голос из шестого вагона",body:"Сначала слышен обычный шум эфира. Затем голос диспетчера: «Северная, ответьте. Сколько человек вышло?» Другой голос отвечает: «Никто. Они всё ещё внутри». После паузы тот же голос произносит твоё имя — хотя ты никому его не называл."},
  platform:{label:"ОСМОТР / ПЛАТФОРМА №4",title:"Следы, которые обрываются",body:"На мокром бетоне видны следы нескольких человек. Они идут от поезда к стене старого служебного тоннеля и внезапно обрываются. На стене — свежая табличка: «Путь закрыт 18 лет назад»."}
 };
 let found=new Set(),started=false,finished=false,endingKey=null;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({found:[...found],started,finished,endingKey}));}catch(e){}}
+function save(){
+ const state={found:[...found],started,finished,endingKey,updatedAt:new Date().toISOString()};
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+ try{
+  const saved=JSON.parse(localStorage.getItem(SAVED)||"[]");
+  const index=saved.findIndex(item=>item.id===CASE_ID);
+  if(!started){if(index>=0)saved.splice(index,1);localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));return;}
+  const entry={id:CASE_ID,kind:"case",caseId:"last-train",title:"Последний рейс",label:"№001",mode:"РАССЛЕДОВАНИЕ",summary:"Дело на станции «Северная» · изучено улик: "+found.size+" из 3",createdAt:(index>=0?saved[index].createdAt:new Date().toISOString()),updatedAt:state.updatedAt,caseState:state,progress:finished?100:Math.round(found.size/3*75)};
+  if(index>=0)saved[index]=entry;else saved.unshift(entry);
+  localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));
+  if(window.WIWCloud?.saveWorld)window.WIWCloud.saveWorld(entry).catch(error=>console.warn("Case cloud save deferred:",error.message));
+ }catch(e){console.warn("Case progress save failed:",e);}
+}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){found=new Set(s.found||[]);started=!!s.started;finished=!!s.finished;endingKey=s.endingKey||null;}}catch(e){}}
 function progress(){const count=found.size;$("progressBar").style.width=(finished?100:Math.round(count/3*75))+"%";document.querySelectorAll("[data-evidence]").forEach(el=>{const yes=found.has(el.dataset.evidence);el.classList.toggle("found",yes);el.lastChild.textContent=yes?"Материал изучен":"Пока не изучен";});$("caseHint").textContent=count===3?"Все материалы собраны. Теперь можно сформулировать версию.": "Изучено материалов: "+count+" из 3. Не делай выводов раньше времени.";}
 function renderIntro(){ $("sceneLabel").textContent="ВХОДЯЩЕЕ СООБЩЕНИЕ";$("sceneTitle").textContent="Поезд, которого не должно быть";$("sceneText").innerHTML="<p>В 02:17 дежурный станции «Северная» сообщил о прибытии пассажирского состава на четвёртый путь. Поезд остановился, двери открылись. Но в расписании нет ни одного ночного рейса.</p><p>Через семь минут дежурный исчез. На платформе не осталось ни одного пассажира.</p><p><strong>Твоя задача — восстановить события этой ночи.</strong></p>";$("sceneActions").innerHTML='<button class="choice" data-action="begin">Начать осмотр станции ↗</button>';$("ending").classList.add("hidden");}
@@ -23,5 +37,7 @@ function finish(k){finished=true;endingKey=k;const e=endings[k];$("sceneLabel").
 function reset(){found.clear();started=false;finished=false;endingKey=null;localStorage.removeItem(KEY);renderIntro();progress();save();}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.action==="begin"){started=true;renderHub();save();}else if(b.dataset.action==="hub"){renderHub();}else if(b.dataset.action==="deduce"){renderDeduction();}else if(b.dataset.clue){showClue(b.dataset.clue);}else if(b.dataset.ending){finish(b.dataset.ending);}});
 $("resetCase").addEventListener("click",reset);
-load();if(finished){renderHub();renderDeduction();}else if(started){renderHub();}else{renderIntro();}progress();
+load();if(finished){renderHub();renderDeduction();if(endingKey&&endings[endingKey])finish(endingKey);}else if(started){renderHub();}else{renderIntro();}progress();
+const resumeRequested=new URLSearchParams(location.search).get("resume")==="last-train";
+if(resumeRequested&&started&&!finished){renderHub();progress();}
 })();
