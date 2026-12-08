@@ -1,18 +1,23 @@
-# WHAT IF WORLD
+# ЗА ГРАНЬЮ
 
-A global hybrid platform for exploring alternative realities.
+Интерактивная веб-платформа авторских квестов и приключений.
 
-## Prototype
+## Направление продукта
+- Одиночные и командные истории.
+- Жанры: детектив, мистика, фантастика, приключения, история и триллер.
+- Сценарии, загадки и развилки создаются авторами заранее; генерация через ИИ не используется.
+- Игровые материалы: документы, изображения, аудио, шифры, карты и выборы с последствиями.
 
-This repository currently contains a responsive static landing-page prototype. The scenario cards are illustrative demo interactions, not an AI-powered prediction engine yet.
+## Текущий прототип
+- `index.html` — новая русскоязычная главная страница.
+- `play.html` — первая интерактивная история «Последний рейс».
+- `game.css` — адаптивный визуальный стиль.
+- `site.js`, `play.js` — клиентская логика прототипа.
 
-## Run locally
+Первое дело сохраняет прогресс локально в браузере. Авторизация Supabase из прежнего проекта пока сохранена отдельно; подключение аккаунтов к игровому прогрессу и командных комнат будет следующим этапом.
 
-Open `index.html` in a browser.
+## Запуск локально
+Откройте `index.html` в браузере или запустите статический сервер в корне проекта.
 
-## Roadmap
-
-- Scenario generation API
-- Structured multiverse branches
-- Persistent worlds and user accounts
-- Evidence, assumptions, and uncertainty for realistic scenarios
+## Важно
+Существующие таблицы профилей и старых миров не удалять. Старые AI API пока остаются в репозитории до проверки зависимостей и отдельного безопасного удаления на ветке редизайна.
