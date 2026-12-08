@@ -118,3 +118,39 @@
 @media(max-width:600px){
   .home-scene{background-position:center top;}
 }
+
+
+/* MOBILE HERO — overlay the headline and primary action on the archive scene */
+@media(max-width:600px){
+  .home-scene{
+    height:760px;
+    background-position:center top;
+  }
+  .home-hero{
+    padding-bottom:28px;
+    background:#070b10;
+  }
+  .home-hero-content{
+    padding-top:390px;
+    position:relative;
+    z-index:2;
+  }
+  .home-copy{
+    padding:18px 14px 16px;
+    margin:0 -4px;
+    border:1px solid #c5a36b35;
+    border-radius:4px;
+    background:linear-gradient(180deg,#070b10c9 0%,#070b10ef 100%);
+    box-shadow:0 12px 35px #0008;
+    backdrop-filter:blur(3px);
+  }
+  .home-copy h1{
+    text-shadow:0 3px 18px #000;
+  }
+  .home-copy .hero-lead{
+    color:#d0d7dc;
+  }
+  .home-case{
+    margin-top:22px;
+  }
+}
