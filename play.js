@@ -63,6 +63,7 @@ function save(){
   if(index>=0)saved[index]=entry;else saved.unshift(entry);
   localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));
   if(window.WIWCloud?.saveWorld)window.WIWCloud.saveWorld(entry).catch(e=>console.warn("Cloud save deferred",e));
+  if(typeof syncTeamProgress==="function")syncTeamProgress().catch(e=>console.warn("Team progress sync deferred",e));
  }catch(e){console.warn("Save failed",e);}
 }
 function load(){
