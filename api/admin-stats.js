@@ -21,6 +21,9 @@ module.exports = async function handler(req, res) {
     const user = await userResponse.json();
     const email = String(user?.email || "").toLowerCase();
     if (!email || !allowedEmails.includes(email)) return res.status(403).json({ error: "This account is not authorized to view the owner dashboard." });
+    // The account page uses this lightweight mode to reveal the private dashboard link.
+    // It confirms authorization without returning any analytics data.
+    if (req.query?.access_only === "1") return res.status(200).json({ authorized: true });
     const statsResponse = await fetch(url + "/rest/v1/rpc/get_admin_dashboard_stats", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: key, Authorization: "Bearer " + key },

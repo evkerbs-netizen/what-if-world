@@ -3,6 +3,7 @@
   const notice = $("notice");
   const tr = key => window.WIW_I18N ? window.WIW_I18N.translate(key) : key;
   let supabaseClient = null;
+  let ownerCheckUserId = null;
   let mode = "signin";
   let recoveryMode = false;
 
@@ -119,13 +120,38 @@
       if (details) details.textContent = diagnostic || "Неизвестная ошибка. Проверь консоль браузера.";
     }
   }
+  async function checkOwnerDashboardAccess(session) {
+    const link = $("ownerDashboardLink");
+    if (!link) return;
+    link.hidden = true;
+    if (!session?.access_token || !session.user?.id) {
+      ownerCheckUserId = null;
+      return;
+    }
+    if (ownerCheckUserId === session.user.id) return;
+    ownerCheckUserId = session.user.id;
+    try {
+      const response = await fetch("/api/admin-stats?access_only=1", {
+        headers: { Authorization: "Bearer " + session.access_token },
+        cache: "no-store"
+      });
+      if (response.ok && ownerCheckUserId === session.user.id) link.hidden = false;
+    } catch (error) {
+      console.warn("Owner dashboard access check unavailable:", error.message);
+    }
+  }
   function showSession(session) {
     const signedIn = !!session;
     $("authForms").hidden = signedIn;
     $("signedIn").hidden = !signedIn;
     if (session) {
       $("accountEmail").textContent = session.user.email || tr("Your account");
+      checkOwnerDashboardAccess(session);
       loadDashboard(session);
+    } else {
+      ownerCheckUserId = null;
+      const ownerLink = $("ownerDashboardLink");
+      if (ownerLink) ownerLink.hidden = true;
     }
   }
   async function start() {
