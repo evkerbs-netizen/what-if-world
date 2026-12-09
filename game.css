@@ -487,3 +487,9 @@
 /* LAST TRAIN — responsive investigation layout */
 @media(max-width:900px){.scene{grid-template-columns:minmax(0,1fr)}.scene-main,.evidence-panel{min-width:0}.evidence-panel{order:1}.evidence-list{grid-template-columns:repeat(2,minmax(0,1fr))}.game-top{align-items:flex-start;flex-wrap:wrap}}
 @media(max-width:600px){.game-shell{padding-top:26px;padding-bottom:48px}.game-top{display:block;margin:20px 0 14px}.game-top .tag{display:inline-block;margin-top:12px}.scene{gap:12px}.scene-main,.evidence-panel{padding:18px 15px}.scene-main h2{font-size:26px;line-height:1.2}.scene-main p{font-size:13px;line-height:1.75}.scene-actions{margin-top:20px}.choice{padding:14px;font-size:13px;line-height:1.5}.evidence-list{grid-template-columns:minmax(0,1fr)}.game-buttons{align-items:stretch}.game-buttons .btn{width:100%;text-align:center}.game-buttons .micro{width:100%;line-height:1.5}}
+
+
+/* LAST TRAIN — cinematic photographic cover */
+.home-case-image{background-image:linear-gradient(180deg,#07101922,#07101955),url('/assets/CB4DA414-1C85-44BC-99F4-6154AA472A31.PNG');background-size:cover;background-position:center 52%;background-repeat:no-repeat}
+.home-case-image:before{background:linear-gradient(180deg,transparent 55%,#03060966 100%)}
+.home-case-image:after,.home-case-image .case-train-light,.home-case-image .case-train-shape{display:none}
