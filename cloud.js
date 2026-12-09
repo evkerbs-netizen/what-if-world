@@ -1,6 +1,14 @@
 (function () {
   const CONFIG_URL = "/api/config";
   let clientPromise = null;
+  let mutationQueue = Promise.resolve();
+
+  // Serialize writes so a late save cannot race and undo a delete.
+  function enqueueMutation(operation) {
+    const result = mutationQueue.catch(() => undefined).then(operation);
+    mutationQueue = result.catch(() => undefined);
+    return result;
+  }
 
   async function client() {
     if (clientPromise) return clientPromise;
@@ -37,26 +45,31 @@
 
   async function saveWorld(world) {
     if (!world?.id) throw new Error("A world ID is required for cloud saving.");
-    const auth = await signedInClient();
-    if (!auth) return false;
-    const payload = {
-      user_id: auth.user.id,
-      world_id: String(world.id),
-      title: String(world.title || "Untitled world"),
-      world_data: world,
-      updated_at: new Date().toISOString()
-    };
-    const { error } = await auth.db.from("worlds").upsert(payload, { onConflict: "user_id,world_id" });
-    if (error) throw error;
-    return true;
+    return enqueueMutation(async () => {
+      const auth = await signedInClient();
+      if (!auth) return false;
+      const payload = {
+        user_id: auth.user.id,
+        world_id: String(world.id),
+        title: String(world.title || "Untitled world"),
+        world_data: world,
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await auth.db.from("worlds").upsert(payload, { onConflict: "user_id,world_id" });
+      if (error) throw error;
+      return true;
+    });
   }
 
   async function removeWorld(id) {
-    const auth = await signedInClient();
-    if (!auth) return false;
-    const { error } = await auth.db.from("worlds").delete().eq("user_id", auth.user.id).eq("world_id", String(id));
-    if (error) throw error;
-    return true;
+    if (id == null || String(id).trim() === "") throw new Error("A world ID is required for cloud deletion.");
+    return enqueueMutation(async () => {
+      const auth = await signedInClient();
+      if (!auth) return false;
+      const { error } = await auth.db.from("worlds").delete().eq("user_id", auth.user.id).eq("world_id", String(id));
+      if (error) throw error;
+      return true;
+    });
   }
 
   window.WIWCloud = { client, signedInClient, listWorlds, saveWorld, removeWorld };

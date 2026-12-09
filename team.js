@@ -23,7 +23,7 @@ async function loadRooms(){
  if(error)throw error;
  count.textContent=(rows||[]).length+" КОМНАТ";
  roomsBox.innerHTML=(rows||[]).map(r=>'<article class="team-room-card"><div class="eyebrow">'+(r.creator_id===user.id?"СОЗДАТЕЛЬ":"УЧАСТНИК")+'</div><h3>'+esc(r.game_title)+'</h3><p>Статус: '+(r.status==="open"?"Открыта":"Закрыта")+'</p><div class="room-code">'+esc(r.invite_code)+'</div><button type="button" data-open-room="'+esc(r.id)+'">Открыть комнату ↗</button></article>').join("");
- roomsBox.querySelectorAll("[data-open-room]").forEach(b=>b.addEventListener("click",()=>openRoom(b.dataset.openRoom)));
+ roomsBox.querySelectorAll("[data-open-room]").forEach(b=>b.addEventListener("click",()=>openRoom(b.dataset.openRoom).catch(e=>say(e.message||"Не удалось открыть комнату.",true))));
 }
 async function createRoom(){
  const option=$("gameChoice").selectedOptions[0];
@@ -54,7 +54,7 @@ async function openRoom(id){
  $("copyRoomCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(room.invite_code);say("Код скопирован.");}catch(e){say("Не удалось скопировать. Код: "+room.invite_code,true);}});
  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
  if(activeChannel)db.removeChannel(activeChannel);
- activeChannel=db.channel("team-room-"+id).on("postgres_changes",{event:"*",schema:"public",table:"team_progress",filter:"room_id=eq."+id},()=>openRoom(id)).subscribe();
+ activeChannel=db.channel("team-room-"+id).on("postgres_changes",{event:"*",schema:"public",table:"team_progress",filter:"room_id=eq."+id},()=>openRoom(id).catch(e=>console.warn("Team room refresh failed:",e.message))).subscribe();
 }
 $("createRoomBtn").addEventListener("click",async()=>{try{$("createRoomBtn").disabled=true;await createRoom();}catch(e){say(e.message||"Не удалось создать комнату.",true);}finally{$("createRoomBtn").disabled=false;}});
 $("joinRoomBtn").addEventListener("click",async()=>{try{$("joinRoomBtn").disabled=true;await joinRoom();}catch(e){say(e.message||"Не удалось присоединиться к комнате.",true);}finally{$("joinRoomBtn").disabled=false;}});

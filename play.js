@@ -53,12 +53,29 @@ const scenes={
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function chapterFor(node){return Number.isInteger(scenes[node]?.chapter)?scenes[node].chapter:0;}
 function addItem(id){if(id&&!state.items.includes(id))state.items.push(id);}
+function setWorldDeleteMarker(id,deleted){
+ const markerKey="wiw_deleted_world_ids_v1";
+ try{
+  const raw=JSON.parse(localStorage.getItem(markerKey)||"[]");
+  const ids=new Set(Array.isArray(raw)?raw.map(String):[]);
+  if(deleted)ids.add(String(id));else ids.delete(String(id));
+  localStorage.setItem(markerKey,JSON.stringify([...ids].slice(-100)));
+ }catch(e){console.warn("Could not update cloud-delete marker",e);}
+}
 function save(){
  state.updatedAt=new Date().toISOString();
  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
  try{
   const saved=JSON.parse(localStorage.getItem(SAVED)||"[]"),index=saved.findIndex(x=>x.id===CASE_ID);
-  if(!state.started){if(index>=0)saved.splice(index,1);localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));return;}
+  if(!state.started){
+   if(index>=0)saved.splice(index,1);
+   localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));
+   setWorldDeleteMarker(CASE_ID,true);
+   if(window.WIWCloud?.removeWorld)window.WIWCloud.removeWorld(CASE_ID).catch(e=>console.warn("Cloud delete deferred; it will be retried from My Worlds",e));
+   if(typeof syncTeamProgress==="function")syncTeamProgress().catch(e=>console.warn("Team reset sync deferred",e));
+   return;
+  }
+  setWorldDeleteMarker(CASE_ID,false);
   const entry={id:CASE_ID,kind:"case",caseId:"last-train",title:"Последний рейс",label:"№001",mode:"РАССЛЕДОВАНИЕ",summary:"Глава "+(chapterFor(state.node)+1)+" из 4 · найдено материалов: "+state.items.length,createdAt:index>=0?saved[index].createdAt:new Date().toISOString(),updatedAt:state.updatedAt,caseState:state,progress:state.finished?100:Math.min(99,Math.round(state.visited.length/Object.keys(scenes).length*100))};
   if(index>=0)saved[index]=entry;else saved.unshift(entry);
   localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));
