@@ -138,11 +138,48 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEvidence();});
 $("resetCase").addEventListener("click",reset);
-load();
 const params=new URLSearchParams(location.search);
-if(params.get("view")==="ending"&&state.finished){/* restore the saved ending below */}
-if(!scenes[state.node])state.node="intro";
-if(state.started&&!state.visited.includes(state.node))state.visited.push(state.node);
-if(state.started)save();
-render();
+let teamRoomId=params.get("room");
+let teamDb=null,teamUser=null,teamChannel=null,applyingRemote=false;
+async function syncTeamProgress(){
+ if(!teamRoomId||!teamDb||!teamUser||applyingRemote)return;
+ const payload={room_id:teamRoomId,progress:state,updated_by:teamUser.id,updated_at:new Date().toISOString()};
+ const {error}=await teamDb.from("team_progress").upsert(payload,{onConflict:"room_id"});
+ if(error)console.warn("Team progress sync failed:",error.message);
+}
+async function startTeamSync(){
+ if(!teamRoomId)return;
+ const auth=await window.WIWCloud.signedInClient();
+ if(!auth)throw new Error("Войди в аккаунт, чтобы открыть совместное расследование.");
+ teamDb=auth.db;teamUser=auth.user;
+ const {data:membership,error:mErr}=await teamDb.from("team_members").select("room_id").eq("room_id",teamRoomId).eq("user_id",teamUser.id).maybeSingle();
+ if(mErr)throw mErr;
+ if(!membership)throw new Error("У тебя нет доступа к этой комнате.");
+ const {data:shared,error}=await teamDb.from("team_progress").select("progress,updated_by").eq("room_id",teamRoomId).maybeSingle();
+ if(error)throw error;
+ if(shared?.progress&&typeof shared.progress==="object"&&Object.keys(shared.progress).length){
+  state={...state,...shared.progress,flags:shared.progress.flags||{},choices:shared.progress.choices||{},items:shared.progress.items||[],visited:shared.progress.visited||[]};
+  if(!scenes[state.node])state.node="intro";
+ }else{await syncTeamProgress();}
+ teamChannel=teamDb.channel("play-team-"+teamRoomId).on("postgres_changes",{event:"UPDATE",schema:"public",table:"team_progress",filter:"room_id=eq."+teamRoomId},payload=>{
+  const row=payload.new;
+  if(!row||row.updated_by===teamUser.id||!row.progress)return;
+  applyingRemote=true;
+  state={...state,...row.progress,flags:row.progress.flags||{},choices:row.progress.choices||{},items:row.progress.items||[],visited:row.progress.visited||[]};
+  if(!scenes[state.node])state.node="intro";
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  render();applyingRemote=false;
+ }).subscribe();
+}
+async function boot(){
+ load();
+ if(params.get("view")==="ending"&&state.finished){/* restore the saved ending below */}
+ try{await startTeamSync();}catch(e){console.warn("Team mode unavailable:",e.message);const banner=document.createElement("p");banner.className="team-sync-warning";banner.textContent=e.message;document.querySelector(".game-shell")?.prepend(banner);}
+ if(!scenes[state.node])state.node="intro";
+ if(state.started&&!state.visited.includes(state.node))state.visited.push(state.node);
+ if(state.started)save();
+ render();
+}
+boot();
+window.addEventListener("beforeunload",()=>{if(teamChannel&&teamDb)teamDb.removeChannel(teamChannel);});
 })();
