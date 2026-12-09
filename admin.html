@@ -1,41 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08091a"><meta name="robots" content="noindex,nofollow">
-<title>Owner Dashboard — WHAT IF WORLD</title>
+<title>Панель владельца — WHAT IF WORLD</title>
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<header><a class="brand" href="index.html"><span>∞</span> WHAT IF WORLD</a><span class="private">PRIVATE OWNER AREA</span></header>
+<header><a class="brand" href="index.html"><span>∞</span> WHAT IF WORLD</a><span class="private">ЗАКРЫТЫЙ РАЗДЕЛ ВЛАДЕЛЬЦА</span></header>
 <main>
 <section id="loginPanel" class="panel login-panel">
-  <div class="eyebrow">RESTRICTED ACCESS</div><h1>Owner <span>Dashboard</span></h1>
-  <p>Sign in with the owner account authorized for this dashboard.</p>
+  <div class="eyebrow">ДОСТУП ОГРАНИЧЕН</div><h1>Панель <span>владельца</span></h1>
+  <p>Войдите с аккаунтом владельца, которому разрешён доступ к этой панели.</p>
   <form id="loginForm">
-    <label for="email">Account email</label><input id="email" type="email" autocomplete="username" required>
-    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
-    <button class="primary" id="loginButton">Sign in securely ↗</button>
+    <label for="email">Электронная почта</label><input id="email" type="email" autocomplete="username" required>
+    <label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary" id="loginButton">Безопасный вход ↗</button>
   </form>
   <div id="loginNotice" class="notice" role="status" aria-live="polite"></div>
-  <a class="back" href="index.html">← Back to WHAT IF WORLD</a>
+  <a class="back" href="index.html">← Назад на главную</a>
 </section>
 <section id="dashboard" hidden>
-  <div class="dash-head"><div><div class="eyebrow">PROJECT OVERVIEW</div><h1>Owner <span>Dashboard</span></h1><p id="updatedAt">Waiting for statistics…</p></div><div class="actions"><button id="refreshButton" class="secondary">↻ Refresh</button><button id="logoutButton" class="secondary">Sign out</button></div></div>
+  <div class="dash-head"><div><div class="eyebrow">ОБЗОР ПРОЕКТА</div><h1>Owner <span>Dashboard</span></h1><p id="updatedAt">Ожидание статистики…</p></div><div class="actions"><a class="secondary back-button" href="account.html">← Назад</a><button id="refreshButton" class="secondary">↻ Обновить</button><button id="logoutButton" class="secondary">Выйти</button></div></div>
   <div id="dashNotice" class="notice" role="status" aria-live="polite"></div>
   <div class="cards">
-    <article class="stat"><span>Online now</span><strong id="onlineNow">—</strong><small>Active in the last 5 minutes</small></article>
-    <article class="stat"><span>Visitors today</span><strong id="visitorsToday">—</strong><small>Unique browsers · UTC day</small></article>
-    <article class="stat"><span>Total visitors</span><strong id="visitorsTotal">—</strong><small>Unique first-party IDs</small></article>
-    <article class="stat"><span>Registrations</span><strong id="registrationsTotal">—</strong><small><b id="registrationsToday">—</b> today</small></article>
-    <article class="stat"><span>Generations</span><strong id="generationsTotal">—</strong><small><b id="generationsToday">—</b> today · quota attempts</small></article>
+    <article class="stat"><span>Сейчас онлайн</span><strong id="onlineNow">—</strong><small>Активны за последние 5 минут</small></article>
+    <article class="stat"><span>Посетители сегодня</span><strong id="visitorsToday">—</strong><small>Уникальные браузеры · день UTC</small></article>
+    <article class="stat"><span>Всего посетителей</span><strong id="visitorsTotal">—</strong><small>Уникальные ID браузеров</small></article>
+    <article class="stat"><span>Регистрации</span><strong id="registrationsTotal">—</strong><small><b id="registrationsToday">—</b> сегодня</small></article>
+    <article class="stat"><span>Генерации</span><strong id="generationsTotal">—</strong><small><b id="generationsToday">—</b> сегодня · попытки по лимиту</small></article>
   </div>
-  <section class="panel"><div class="section-head"><div><div class="eyebrow">LAST 30 DAYS</div><h2>Growth overview</h2></div><span class="legend">Visitors · registrations · generations</span></div><div id="dailyChart" class="daily-chart"></div></section>
+  <section class="panel"><div class="section-head"><div><div class="eyebrow">ПОСЛЕДНИЕ 30 ДНЕЙ</div><h2>Динамика роста</h2></div><span class="legend">Посетители · регистрации · генерации</span></div><div id="dailyChart" class="daily-chart"></div></section>
   <div class="columns">
-    <section class="panel"><div class="eyebrow">GEOGRAPHY</div><h2>Top countries</h2><div id="countries" class="rank-list"></div></section>
-    <section class="panel"><div class="eyebrow">LANGUAGE</div><h2>Top languages</h2><div id="languages" class="rank-list"></div></section>
+    <section class="panel"><div class="eyebrow">ГЕОГРАФИЯ</div><h2>Топ стран</h2><div id="countries" class="rank-list"></div></section>
+    <section class="panel"><div class="eyebrow">ЯЗЫКИ</div><h2>Популярные языки</h2><div id="languages" class="rank-list"></div></section>
   </div>
-  <p class="footnote">Privacy note: visitor counts use a random first-party browser ID. Country is approximate and comes from the hosting network. “Online” means a page ping in the last 5 minutes. Generation totals count quota attempts, which may include AI requests that later failed. Daily boundaries are UTC.</p>
+  <p class="footnote">Конфиденциальность: для подсчёта посетителей используется случайный ID браузера. Страна определяется приблизительно по сети хостинга. Статус «Онлайн» означает, что страница отправляла сигнал в последние 5 минут. Счётчик генераций учитывает попытки расходования лимита, включая запросы ИИ, которые могли завершиться ошибкой. Границы суток рассчитываются по UTC.</p>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
