@@ -1,4 +1,30 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b10"><title>Команда — ЗА ГРАНЬЮ</title><link rel="stylesheet" href="game.css?v=5"></head><body class="home-page subpage"><div class="noise"></div><header class="topbar home-topbar"><div class="wrap topbar-inner">
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b10"><title>Команда — ЗА ГРАНЬЮ</title>
+<link rel="stylesheet" href="game.css?v=6"><link rel="stylesheet" href="team.css?v=1">
+</head>
+<body class="home-page subpage"><div class="noise"></div>
+<header class="topbar home-topbar"><div class="wrap topbar-inner">
 <a class="brand home-brand" href="index.html"><span class="brand-mark">⟡</span><span>ЗА ГРАНЬЮ<small>АРХИВ НЕИЗВЕСТНОГО</small></span></a>
 <nav class="nav" aria-label="Основная навигация"><a href="index.html">⌂ <span>Главная</span></a><a href="archive.html">▤ <span>Архив</span></a><a href="my-worlds.html">▣ <span>Мои дела</span></a><a href="team.html">♧ <span>Команда</span></a><a href="achievements.html">♜ <span>Достижения</span></a><a href="account.html">◉ <span>Профиль</span></a></nav>
-<a class="nav-cta" href="account.html">Войти в архив ↗</a></div></header><main class="wrap subpage-main"><a class="backlink" href="index.html">← На главную</a><div class="eyebrow sub-eyebrow">СОВМЕСТНЫЕ РАССЛЕДОВАНИЯ</div><h1 class="subpage-title">Команда</h1><p class="subpage-lead">Собирай команду, объединяй версии и раскрывай дела вместе.</p><section class="feature-status-panel"><div class="status-seal">♧</div><div class="eyebrow">КОМАНДНАЯ РАБОТА</div><h2>Некоторые тайны лучше раскрывать вместе</h2><p>Командные комнаты позволят приглашать друзей, совместно изучать материалы дела, делиться уликами и принимать общие решения.</p><div class="status-line"><span class="status-dot"></span> Командный режим готовится к запуску</div><a class="btn" href="archive.html">Пока открыть одиночное дело ↗</a></section><div class="info-grid"><article><span>01</span><h3>Общая комната</h3><p>Отдельное пространство для участников одного расследования.</p></article><article><span>02</span><h3>Обмен уликами</h3><p>Собирайте найденные материалы и обсуждайте версии.</p></article><article><span>03</span><h3>Совместные решения</h3><p>Выбирайте ход истории вместе с командой.</p></article></div></main><footer class="footer"><div class="wrap footer-inner"><span>ЗА ГРАНЬЮ · АРХИВ НЕИЗВЕСТНОГО</span><a href="index.html">На главную ↗</a></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="cloud.js"></script></body></html>
+<a class="nav-cta" href="account.html">Войти в архив ↗</a></div></header>
+<main class="wrap subpage-main team-main">
+<a class="backlink" href="index.html">← На главную</a><div class="eyebrow sub-eyebrow">СОВМЕСТНЫЕ РАССЛЕДОВАНИЯ</div>
+<h1 class="subpage-title">Команда</h1><p class="subpage-lead">Создавай комнаты для любых расследований архива и раскрывай дела вместе.</p>
+<div id="teamNotice" class="team-notice" role="status" hidden></div>
+<section class="team-actions">
+<article class="team-action-card"><div class="eyebrow">НОВОЕ РАССЛЕДОВАНИЕ</div><h2>Создать комнату</h2><p>Выбери дело, получи код приглашения и отправь его друзьям.</p>
+<label for="gameChoice">Доступное расследование</label><select id="gameChoice"><option value="case-last-train" data-title="Последний рейс">Последний рейс</option></select>
+<button class="btn btn-primary" id="createRoomBtn" type="button">Создать комнату ↗</button></article>
+<article class="team-action-card"><div class="eyebrow">ЕСТЬ ПРИГЛАШЕНИЕ?</div><h2>Войти в комнату</h2><p>Введи код, который прислал создатель расследования.</p>
+<label for="inviteCode">Код приглашения</label><input id="inviteCode" type="text" maxlength="20" autocomplete="off" placeholder="Например, A1B2C3D4">
+<button class="btn" id="joinRoomBtn" type="button">Присоединиться ↗</button></article>
+</section>
+<section class="team-rooms-section"><div class="subsection-head"><h2>Мои комнаты</h2><span id="roomCount">ЗАГРУЗКА…</span></div><div id="teamRooms" class="team-rooms"><p class="team-muted">Проверяем доступные комнаты…</p></div></section>
+<section id="roomDetail" class="team-room-detail" hidden></section>
+<div class="team-footnote"><span>⟡</span><p>Комнаты универсальны: каждая привязана к ключу конкретной истории, поэтому к системе можно подключать новые расследования без перестройки базы.</p></div>
+</main><footer class="footer"><div class="wrap footer-inner"><span>ЗА ГРАНЬЮ · АРХИВ НЕИЗВЕСТНОГО</span><a href="index.html">На главную ↗</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="cloud.js"></script><script src="team.js?v=1"></script>
+</body></html>
