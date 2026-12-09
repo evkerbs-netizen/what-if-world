@@ -16,5 +16,5 @@
   const skip=root.querySelector("[data-zg-intro-skip]");
   if(skip) skip.addEventListener("click",finish);
   const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.setTimeout(finish,reduced?1200:5000);
+  window.setTimeout(finish,reduced?1200:1900);
 })();
