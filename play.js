@@ -3,9 +3,9 @@
 const $=id=>document.getElementById(id);
 const KEY="zagranju_case_001_v1",SAVED="wiw_saved_worlds_v1",CASE_ID="case-last-train";
 const chapters=[
- {name:"Глава I · Станция «Северная»",nodes:["intro","dispatch","log","radio","platform","platformDetail","signalPuzzle"]},
- {name:"Глава II · Под землёй",nodes:["switchroom","locker","tunnel","gatePuzzle","archiveEntry"]},
- {name:"Глава III · Поезд № 0",nodes:["manifest","carriage","passengers","controlRoom"]},
+ {name:"Глава I · Станция «Северная»",nodes:["intro","dispatch","log","radio","radioReverse","platform","platformDetail","platformBoard","signalPuzzle","signalFail"]},
+ {name:"Глава II · Под землёй",nodes:["switchroom","photo","locker","tunnel","gatePuzzle","gateWrong","archiveEntry"]},
+ {name:"Глава III · Поезд № 0",nodes:["manifest","visitor","visitorAnswer","carriage","conductor","passengers","sixthDoor","controlRoom"]},
  {name:"Глава IV · Обратный путь",nodes:["truth","finalChoice","endingPassenger","endingTunnel","endingProtocol"]}
 ];
 const items={
