@@ -49,7 +49,11 @@
     if(!rows.length){root.textContent="Пока нет данных.";return;}
     rows.forEach(row=>{
       const line=document.createElement("div");line.className="rank";
-      const name=document.createElement("span");name.className="name";name.textContent=({country:{US:"США",DE:"Германия",GB:"Великобритания",RU:"Россия",FR:"Франция",NL:"Нидерланды",CA:"Канада",IN:"Индия",BR:"Бразилия",JP:"Япония",CN:"Китай"},language:{en:"Английский",ru:"Русский",de:"Немецкий",fr:"Французский",es:"Испанский",zh:"Китайский",pt:"Португальский",it:"Итальянский"}}[key]?.[String(row[key]||"").toUpperCase()]||({en:"Английский",ru:"Русский",de:"Немецкий",fr:"Французский",es:"Испанский",zh:"Китайский",pt:"Португальский",it:"Итальянский"}[String(row[key]||"").toLowerCase()]||row[key]||"Неизвестно");
+      const name=document.createElement("span");name.className="name";
+      const raw=String(row[key]||"");
+      const countryNames={US:"США",DE:"Германия",GB:"Великобритания",RU:"Россия",FR:"Франция",NL:"Нидерланды",CA:"Канада",IN:"Индия",BR:"Бразилия",JP:"Япония",CN:"Китай"};
+      const languageNames={en:"Английский",ru:"Русский",de:"Немецкий",fr:"Французский",es:"Испанский",zh:"Китайский",pt:"Португальский",it:"Итальянский"};
+      name.textContent=key==="country"?(countryNames[raw.toUpperCase()]||raw||"Неизвестно"):(languageNames[raw.toLowerCase()]||raw||"Неизвестно");
       const track=document.createElement("div");track.className="track";
       const fill=document.createElement("div");fill.className="fill";fill.style.width=((Number(row.visitors)||0)/max*100)+"%";track.append(fill);
       const count=document.createElement("b");count.textContent=Number(row.visitors||0).toLocaleString();
