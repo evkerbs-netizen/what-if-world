@@ -1,10 +1,11 @@
-/* Original approved ЗА ГРАНЬЮ intro GIF — artwork is used unchanged. */
-#zg-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#05080d;color:#edf3f7;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+/* Original approved intro GIF: full-screen presentation with a soft cinematic fill. */
+#zg-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#030609;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease;isolation:isolate}
 #zg-intro[hidden]{display:none}
 #zg-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.zg-intro-image{display:block;width:min(100vw,1000px);max-width:100%;height:auto;max-height:82vh;object-fit:contain}
-.zg-intro-skip{position:absolute;z-index:2;right:max(22px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));border:1px solid #d8b47766;border-radius:2px;background:#080d14dd;color:#e5d4b5;padding:10px 14px;font:10px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#zg-intro:before{content:"";position:absolute;inset:-5%;z-index:-2;background-image:url("/assets/zg-intro-exact.gif");background-position:center;background-size:cover;filter:blur(32px) brightness(.38);transform:scale(1.08)}
+#zg-intro:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 25%,#0205099c 100%)}
+.zg-intro-image{display:block;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;object-fit:contain;object-position:center}
+.zg-intro-skip{position:absolute;z-index:2;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));border:1px solid #d8b47777;border-radius:2px;background:#080d14dd;color:#e5d4b5;padding:11px 16px;font:10px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .zg-intro-skip:hover{border-color:#d8b477;color:#fff}
 body.zg-intro-active{overflow:hidden}
-@media(max-width:600px){.zg-intro-image{width:100vw;max-height:78vh}.zg-intro-skip{font-size:9px;padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){#zg-intro{transition:none}}
