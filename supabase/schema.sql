@@ -63,4 +63,37 @@ create policy "Users can delete their own worlds"
   on public.worlds for delete
   using (auth.uid() = user_id);
 
+-- The account page needs these operations; row-level policies still restrict
+-- each authenticated user to their own profile and worlds.
+grant select, insert, update on table public.profiles to authenticated;
+grant select on table public.worlds to anon;
+grant select, insert, update, delete on table public.worlds to authenticated;
+
+-- Keep profile rows in sync with Supabase Auth registrations.
+create or replace function public.wiw_handle_new_user_profile()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  insert into public.profiles (id, display_name)
+  values (
+    new.id,
+    nullif(btrim(coalesce(new.raw_user_meta_data ->> 'display_name', '')), '')
+  )
+  on conflict (id) do update
+    set display_name = coalesce(public.profiles.display_name, excluded.display_name),
+        updated_at = now();
+  return new;
+end;
+$function$;
+
+revoke all on function public.wiw_handle_new_user_profile() from public, anon, authenticated;
+
+drop trigger if exists wiw_on_auth_user_created_profile on auth.users;
+create trigger wiw_on_auth_user_created_profile
+  after insert on auth.users
+  for each row execute function public.wiw_handle_new_user_profile();
+
 -- No service-role key is needed in the browser. Never expose that secret.
