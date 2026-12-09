@@ -5,7 +5,7 @@ const KEY="zagranju_case_001_v1",SAVED="wiw_saved_worlds_v1",CASE_ID="case-last-
 const chapters=[
  {name:"Глава I · Станция «Северная»",nodes:["intro","dispatch","log","radio","platform","platformDetail","signalPuzzle"]},
  {name:"Глава II · Под землёй",nodes:["switchroom","locker","tunnel","gatePuzzle","archiveEntry"]},
- {name:"Глава III · Поезд № 0",nodes:["manifest","carriage","passenger","controlRoom"]},
+ {name:"Глава III · Поезд № 0",nodes:["manifest","carriage","passengers","controlRoom"]},
  {name:"Глава IV · Обратный путь",nodes:["truth","finalChoice","endingPassenger","endingTunnel","endingProtocol"]}
 ];
 const items={
@@ -59,7 +59,7 @@ function save(){
  try{
   const saved=JSON.parse(localStorage.getItem(SAVED)||"[]"),index=saved.findIndex(x=>x.id===CASE_ID);
   if(!state.started){if(index>=0)saved.splice(index,1);localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));return;}
-  const entry={id:CASE_ID,kind:"case",caseId:"last-train",title:"Последний рейс",label:"№001",mode:"РАССЛЕДОВАНИЕ",summary:"Глава "+(chapterFor(state.node)+1)+" из 4 · найдено материалов: "+state.items.length,createdAt:index>=0?saved[index].createdAt:new Date().toISOString(),updatedAt:state.updatedAt,caseState:state,progress:Math.min(99,Math.round(state.visited.length/28*100))};
+  const entry={id:CASE_ID,kind:"case",caseId:"last-train",title:"Последний рейс",label:"№001",mode:"РАССЛЕДОВАНИЕ",summary:"Глава "+(chapterFor(state.node)+1)+" из 4 · найдено материалов: "+state.items.length,createdAt:index>=0?saved[index].createdAt:new Date().toISOString(),updatedAt:state.updatedAt,caseState:state,progress:state.finished?100:Math.min(99,Math.round(state.visited.length/Object.keys(scenes).length*100))};
   if(index>=0)saved[index]=entry;else saved.unshift(entry);
   localStorage.setItem(SAVED,JSON.stringify(saved.slice(0,50)));
   if(window.WIWCloud?.saveWorld)window.WIWCloud.saveWorld(entry).catch(e=>console.warn("Cloud save deferred",e));
@@ -92,11 +92,11 @@ function render(){
   const locked=c.requires&&!c.requires.every(x=>state.items.includes(x));
   return '<button class="choice" data-choice="'+i+'" '+(locked?'disabled':'')+'>'+esc(c.text)+(locked?' · нет нужной улики':' ↗')+'</button>';
  }).join(""));
- $("progressBar").style.width=Math.min(100,Math.round(state.visited.length/21*100))+"%";
+ $("progressBar").style.width=(state.finished?100:Math.min(99,Math.round(state.visited.length/Object.keys(scenes).length*100)))+"%";
  $("chapterProgress").textContent="Глава "+(chapter+1)+" из 4 · посещено этапов: "+state.visited.length;
  $("caseHint").textContent=scene.ending?"Дело завершено. Все найденные материалы сохранены.":"Текущая глава: "+chapters[chapter].name;
  $("inventoryList").innerHTML=state.items.length?state.items.map(id=>'<button type="button" class="evidence-item evidence-button found" data-evidence="'+esc(id)+'"><b>'+esc(items[id]?.name||id)+'</b><span>'+esc(items[id]?.desc||"")+'</span><i>ОСМОТРЕТЬ ↗</i></button>').join(""):'<span class="micro">Пока пусто</span>';
- document.querySelectorAll(".evidence-item[data-evidence]").forEach(el=>el.remove());
+
 }
 function go(id,choice){
  const current=scenes[state.node],selected=current?.choices?.[choice];
