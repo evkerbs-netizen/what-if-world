@@ -4,15 +4,18 @@ Project: `what-if-world` (`ztxkgfzcvitzlotrkghh`).
 
 ## Recorded in the live database
 
-The current migration ledger contains these five versions:
+The current migration ledger contains these eight versions:
 
 - `20261209064210_secure_team_room_membership_and_invites`
 - `20261209065745_secure_universal_team_rooms`
 - `20261209065909_enable_team_progress_realtime`
 - `20261209165658_restore_profiles_and_harden_world_access`
 - `20261209165747_grant_authenticated_profile_access`
+- `20261209170109_fix_world_share_owner_policy_helper`
+- `20261209170159_allow_public_read_policy_helper_for_anon`
+- `20261209170359_move_world_owner_helper_out_of_public_api`
 
-The two 2026-12-09 remediation migrations are committed in this repository under the same versioned filenames.
+The five remediation SQL files are tracked in this repository under the same versioned filenames.
 
 ## Existing repository SQL not reflected in the live ledger
 
