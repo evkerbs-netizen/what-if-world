@@ -50,7 +50,7 @@ async function openRoom(id){
  ]);
  if(mErr)throw mErr;if(pErr)throw pErr;
  detail.hidden=false;
- detail.innerHTML='<div class="eyebrow">КОМНАТА РАССЛЕДОВАНИЯ</div><h2>'+esc(room.game_title)+'</h2><p>Код для приглашения</p><div class="room-code">'+esc(room.invite_code)+'</div><button type="button" id="copyRoomCode">Скопировать код</button><p>Участники: '+(members||[]).length+'</p><p>Общий прогресс: '+(progress?.updated_at?"сохранён":"пока не начат")+'</p><p class="team-muted">Игра: '+esc(room.game_key)+' · '+(room.status==="open"?"комната открыта":"комната закрыта")+'</p>';
+ detail.innerHTML='<div class="eyebrow">КОМНАТА РАССЛЕДОВАНИЯ</div><h2>'+esc(room.game_title)+'</h2><p>Код для приглашения</p><div class="room-code">'+esc(room.invite_code)+'</div><button type="button" id="copyRoomCode">Скопировать код</button><p>Участники: '+(members||[]).length+'</p><p>Общий прогресс: '+(progress?.updated_at?"сохранён":"пока не начат")+'</p><p class="team-muted">Игра: '+esc(room.game_key)+' · '+(room.status==="open"?"комната открыта":"комната закрыта")+'</p><a class="btn btn-primary" href="play.html?case=last-train&room='+encodeURIComponent(room.id)+'">Начать совместное расследование ↗</a>';
  $("copyRoomCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(room.invite_code);say("Код скопирован.");}catch(e){say("Не удалось скопировать. Код: "+room.invite_code,true);}});
  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
  if(activeChannel)db.removeChannel(activeChannel);
