@@ -478,3 +478,7 @@
 .evidence-detail{margin:20px 0;padding:16px 18px;border-left:2px solid var(--gold);background:#d8b4770d;color:#d6c9b0;font-size:13px;line-height:1.8}
 .evidence-close-action{width:100%}
 @media(max-width:600px){.evidence-modal{padding:12px}.evidence-dialog{padding:20px;max-height:92vh}.evidence-art{height:155px}.evidence-dialog h2{font-size:27px}}
+
+
+/* Hide collage seams by slightly enlarging the scene photo inside its frame */
+.scene-visual img{transform:scale(1.22);transform-origin:center center}
