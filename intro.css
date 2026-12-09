@@ -1,10 +1,10 @@
-/* Cinematic intro video: full-screen, contained, with the original archive GIF as fallback. */
+/* Cinematic intro video fills the screen; the original GIF remains a contained fallback. */
 #zg-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#030609;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease;isolation:isolate}
 #zg-intro[hidden]{display:none}
 #zg-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 #zg-intro:before{content:"";position:absolute;inset:-5%;z-index:-2;background-image:url("/assets/9010DC36-312A-4AA0-8618-2271E3E58E11.gif");background-position:center;background-size:cover;filter:blur(32px) brightness(.38);transform:scale(1.08)}
 #zg-intro:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 25%,#0205099c 100%)}
-.zg-intro-video,.zg-intro-fallback{display:block;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;object-fit:contain;object-position:center}
+.zg-intro-video{display:block;width:100vw;height:100vh;height:100dvh;min-width:100%;min-height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center}\n.zg-intro-fallback{display:block;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;object-fit:contain;object-position:center}
 .zg-intro-skip{position:absolute;z-index:2;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));border:1px solid #d8b47777;border-radius:2px;background:#080d14dd;color:#e5d4b5;padding:11px 16px;font:10px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .zg-intro-skip:hover{border-color:#d8b477;color:#fff}
 body.zg-intro-active{overflow:hidden}
