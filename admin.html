@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08091a"><meta name="robots" content="noindex,nofollow">
-<title>Панель владельца — WHAT IF WORLD</title>
-<link rel="stylesheet" href="admin.css">
+<title>Панель владельца — ЗА ГРАНЬЮ</title>
+<link rel="stylesheet" href="admin.css?v=5">
 </head>
 <body>
-<header><a class="brand" href="index.html"><span>∞</span> WHAT IF WORLD</a><span class="private">ЗАКРЫТЫЙ РАЗДЕЛ ВЛАДЕЛЬЦА</span></header>
+<header class="admin-header"><a class="brand" href="index.html"><span class="brand-mark">⟡</span><span class="brand-copy">ЗА ГРАНЬЮ<small>ИНТЕРАКТИВНЫЕ ИСТОРИИ</small></span></a><span class="private">ПАНЕЛЬ ВЛАДЕЛЬЦА</span></header>
 <main>
 <section id="loginPanel" class="panel login-panel">
   <div class="eyebrow">ДОСТУП ОГРАНИЧЕН</div><h1>Панель <span>владельца</span></h1>
@@ -21,7 +21,7 @@
   <a class="back" href="index.html">← Назад на главную</a>
 </section>
 <section id="dashboard" hidden>
-  <div class="dash-head"><div><div class="eyebrow">ОБЗОР ПРОЕКТА</div><h1>Панель <span>владельца</span></h1><p id="updatedAt">Ожидание статистики…</p></div><div class="actions"><a class="secondary back-button" href="account.html">← Назад</a><button id="refreshButton" class="secondary">↻ Обновить</button><button id="logoutButton" class="secondary">Выйти</button></div></div>
+  <div class="dash-head"><div class="dash-title"><div class="eyebrow">ЗАКРЫТЫЙ РАЗДЕЛ</div><h1>Панель <span>владельца</span></h1><p id="updatedAt">Ожидание статистики…</p></div><nav class="actions" aria-label="Действия панели"><a class="secondary back-button" href="account.html">← В кабинет</a><button id="refreshButton" class="secondary">↻ Обновить</button><button id="logoutButton" class="secondary">Выйти</button></nav></div>
   <div id="dashNotice" class="notice" role="status" aria-live="polite"></div>
   <div class="cards">
     <article class="stat"><span>Сейчас онлайн</span><strong id="onlineNow">—</strong><small>Активны за последние 5 минут</small></article>
@@ -39,5 +39,5 @@
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="admin.js?v=4"></script>
+<script src="admin.js?v=5"></script>
 </body></html>
