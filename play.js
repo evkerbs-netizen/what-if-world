@@ -210,7 +210,24 @@ async function startTeamSync(){
 }
 async function boot(){
  load();
- if(params.get("view")==="ending"&&state.finished){/* restore the saved ending below */}
+ // Restore a cloud-only save, or prefer a newer cloud copy when signed in.
+ try{
+  if(window.WIWCloud?.listWorlds){
+   const remoteWorlds=await window.WIWCloud.listWorlds();
+   const remote=Array.isArray(remoteWorlds)?remoteWorlds.find(world=>String(world.id)===CASE_ID):null;
+   const remoteState=remote?.caseState;
+   if(remoteState&&typeof remoteState==="object"&&!Array.isArray(remoteState)){
+    let localUpdated=0;
+    try{const local=JSON.parse(localStorage.getItem(KEY)||"null");localUpdated=Date.parse(local?.updatedAt||0)||0;}catch(_){}
+    const remoteUpdated=Date.parse(remote.updatedAt||remoteState.updatedAt||0)||0;
+    if(!state.started||remoteUpdated>localUpdated){
+     localStorage.setItem(KEY,JSON.stringify(remoteState));
+     state={node:"intro",visited:[],items:[],flags:{},choices:{},started:false,finished:false,endingKey:null,updatedAt:null};
+     load();
+    }
+   }
+  }
+ }catch(e){console.warn("Cloud save restore deferred; local progress remains available.",e.message);}
  try{await startTeamSync();}catch(e){console.warn("Team mode unavailable:",e.message);const banner=document.createElement("p");banner.className="team-sync-warning";banner.textContent=e.message;document.querySelector(".game-shell")?.prepend(banner);}
  if(!scenes[state.node])state.node="intro";
  if(state.started&&!state.visited.includes(state.node))state.visited.push(state.node);
