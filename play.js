@@ -84,10 +84,29 @@ function save(){
  }catch(e){console.warn("Save failed",e);}
 }
 function load(){
- try{const raw=JSON.parse(localStorage.getItem(KEY)||"null");if(!raw)return;
-  if(raw.node){state={...state,...raw,flags:raw.flags||{},choices:raw.choices||{},items:raw.items||[],visited:raw.visited||[]};}
-  else if(raw.started){state.started=true;state.node=raw.finished&&raw.endingKey?({wagon:"endingPassenger",tunnel:"endingTunnel",report:"endingProtocol"}[raw.endingKey]||"truth"):"signalPuzzle";state.items=["dutyLog","radioTape","wetTicket"];state.flags={logRead:true,radioRead:true};state.finished=!!raw.finished;state.endingKey=raw.endingKey||null;}
- }catch(e){console.warn("Could not load save",e);}
+ try{
+  const raw=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))return;
+  const validItems=new Set(Object.keys(items));
+  const validNodes=new Set(Object.keys(scenes));
+  if(typeof raw.node==="string"){
+   const legacyEndings={wagon:"endingPassenger",passenger:"endingPassenger",tunnel:"endingTunnel",report:"endingProtocol",protocol:"endingProtocol"};
+   const node=validNodes.has(raw.node)?raw.node:(legacyEndings[raw.endingKey]||"intro");
+   const safeItems=Array.isArray(raw.items)?raw.items.filter(id=>validItems.has(id)):[];
+   const safeVisited=Array.isArray(raw.visited)?raw.visited.filter(id=>validNodes.has(id)):[];
+   const safeFlags=raw.flags&&typeof raw.flags==="object"&&!Array.isArray(raw.flags)?raw.flags:{};
+   const safeChoices=raw.choices&&typeof raw.choices==="object"&&!Array.isArray(raw.choices)?raw.choices:{};
+   const endingByNode={endingPassenger:"passenger",endingTunnel:"tunnel",endingProtocol:"protocol"};
+   const endingKey=endingByNode[node]||null;
+   state={...state,...raw,node,items:[...new Set(safeItems)],visited:[...new Set(safeVisited)],flags:safeFlags,choices:safeChoices,started:!!raw.started,finished:!!endingKey&&!!raw.finished,endingKey:endingKey&&raw.finished?endingKey:null};
+   if(state.finished&&!state.visited.includes(node))state.visited.push(node);
+  }else if(raw.started){
+   const legacyEndings={wagon:"endingPassenger",passenger:"endingPassenger",tunnel:"endingTunnel",report:"endingProtocol",protocol:"endingProtocol"};
+   const endingNode=raw.finished?legacyEndings[raw.endingKey]:"signalPuzzle";
+   state={...state,node:endingNode||"signalPuzzle",started:true,items:["dutyLog","radioTape","wetTicket"],flags:{logRead:true,radioRead:true},finished:!!endingNode,endingKey:endingNode==="endingPassenger"?"passenger":endingNode==="endingTunnel"?"tunnel":endingNode==="endingProtocol"?"protocol":null};
+   state.visited=[state.node];
+  }
+ }catch(e){console.warn("Could not load save; starting safely without applying invalid data.",e);}
 }
 function render(){
  const scene=scenes[state.node]||scenes.intro,chapter=chapterFor(state.node);
