@@ -130,3 +130,14 @@
 .house-outline-button:disabled{opacity:.45;cursor:not-allowed}
 .house-confirm-actions button{flex:1}
 .house-confirm-actions .house-danger-button{margin-top:8px}
+
+/* Original illustrated environments for the case */
+.house-scene-art{background-size:cover;background-position:center}
+.house-scene-art .house-art-building,.house-scene-art .house-art-glow{display:none}
+.house-scene-art.mood-station{background-image:linear-gradient(90deg,#07101999,transparent 72%),url("assets/house/arrival.svg")}
+.house-scene-art.mood-terminal{background-image:linear-gradient(90deg,#07101999,transparent 72%),url("assets/house/archive.svg")}
+.house-scene-art.mood-room{background-image:linear-gradient(90deg,#07101988,transparent 75%),url("assets/house/archive.svg")}
+.house-scene-art.mood-house{background-image:linear-gradient(90deg,#07101977,transparent 75%),url("assets/house/entrance.svg")}
+.house-scene-art.mood-interior{background-image:linear-gradient(90deg,#07101966,transparent 75%),url("assets/house/apartment.svg")}
+.house-scene-art.mood-fire{background-image:linear-gradient(90deg,#07101999,transparent 75%),url("assets/house/archive.svg")}
+.house-art-snow{mix-blend-mode:screen;opacity:.38}
