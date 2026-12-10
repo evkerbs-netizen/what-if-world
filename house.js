@@ -29,6 +29,11 @@ const evidence = {
   residentRegister:{title:"Журнал жильцов",short:"Запись о Павле Орлове",detail:"Строка гласит: «Орлов Павел — квартира 17 — выбыл 17.01.1988». В графе причины стоит «пожар». Подпись похожа на почерк самого Павла. На последней странице есть ещё одна пустая строка с сегодняшней датой.",symbol:"▤",ref:"МАТЕРИАЛ 019"}
 };
 
+const imageData = key => { const data = window.WIW_HOUSE_IMAGES && window.WIW_HOUSE_IMAGES[key]; return data ? "data:image/webp;base64," + data : ""; };
+const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register"};
+Object.entries(evidenceImageFiles).forEach(([id,file]) => { if (evidence[id]) evidence[id].image = "ev." + file; });
+const sceneImageFiles = {arrival:"bus-station",driver:"bus-station",dispatch:"dispatch-room",photo:"dispatch-room",hotel:"hotel", "hotel-record":"hotel",phone:"hotel",morning:"snowy-street",archive:"archive",mechanic:"entrance-17",school:"school",teacher:"school","utility-mail":"hotel",address:"archive",wall:"entrance-17",passage:"snowy-street",windows:"entrance-17",entrance:"entrance-17",mailbox:"entrance-17",elevator:"entrance-17",apartment:"apartment-17",cassette:"apartment-17",letters:"apartment-17",negative:"apartment-17","fire-versions":"archive","dawn-ending":"snowy-street","stay-ending":"apartment-17",register:"archive","final-call":"dispatch-room","empty-ending":"bus-station",confession:"entrance-17"};
+
 const chapters = [
  {id:1,title:"Глава I · Дорога заканчивается",nodes:["arrival","driver","dispatch","photo","hotel","hotel-record","phone"]},
  {id:2,title:"Глава II · Город помнит иначе",nodes:["morning","archive","mechanic","school","teacher","utility-mail","address"]},
@@ -301,6 +306,11 @@ function renderArt(scene){
   $("sceneCode").textContent="REC · 002/"+code;
   const labels={station:"Заснеженная улица северного города",terminal:"Старая автостанция",room:"Комната с тусклым светом",house:"Тёмный подъезд между домами",interior:"Квартира конца восьмидесятых",fire:"Архив после пожара"};
   art.setAttribute("aria-label",labels[scene.mood]||"Северогорск, январь 1996 года");
+  const photo=$("scenePhoto");
+  const imageKey=sceneImageFiles[state.scene]||({station:"snowy-street",terminal:"bus-station",room:"hotel",house:"entrance-17",interior:"apartment-17",fire:"archive"}[scene.mood]);
+  const source=imageData("loc."+imageKey);
+  if(photo){photo.hidden=!source;photo.alt=labels[scene.mood]||"Северогорск, январь 1996 года";if(source)photo.src=source;else photo.removeAttribute("src");}
+  art.classList.toggle("has-photo",!!source);
 }
 function renderEvidence(){
   const list=$("evidenceList");list.innerHTML="";
@@ -310,7 +320,8 @@ function renderEvidence(){
   recent.forEach(id=>{
     const item=evidence[id];if(!item)return;
     const button=document.createElement("button");button.type="button";button.className="house-evidence-item";
-    button.innerHTML="<span class='house-evidence-icon'>"+escapeHtml(item.symbol)+"</span><span class='house-evidence-name'>"+escapeHtml(item.title)+"<small>"+escapeHtml(item.ref)+"</small></span>";
+    const source=imageData(item.image);
+    button.innerHTML=(source?"<img class='house-evidence-thumb' src='"+source+"' alt='' loading='lazy'>":"<span class='house-evidence-icon'>"+escapeHtml(item.symbol)+"</span>")+"<span class='house-evidence-name'>"+escapeHtml(item.title)+"<small>"+escapeHtml(item.ref)+"</small></span>";
     button.addEventListener("click",()=>openEvidence(id));list.appendChild(button);
   });
 }
@@ -339,6 +350,9 @@ function render(){
 function openEvidence(id){
   const item=evidence[id];if(!item)return;
   $("modalSymbol").textContent=item.symbol;$("modalRef").textContent=item.ref;
+  const source=imageData(item.image),photo=$("modalImage");
+  if(photo){photo.hidden=!source;photo.alt=item.title;if(source)photo.src=source;else photo.removeAttribute("src");}
+  $("modalSymbol").hidden=!!source;
   $("modalEyebrow").textContent="УЛИКА · "+String(state.evidence.indexOf(id)+1).padStart(3,"0");
   $("modalTitle").textContent=item.title;$("modalDescription").textContent=item.short;$("modalDetail").textContent=item.detail;
   openModal("evidenceModal");
@@ -349,7 +363,8 @@ function renderJournal(){
   state.evidence.forEach((id,index)=>{
     const item=evidence[id];if(!item)return;
     const button=document.createElement("button");button.type="button";button.className="house-journal-card";
-    button.innerHTML="<b>"+escapeHtml(item.symbol)+" · "+escapeHtml(item.title)+"</b><span>"+escapeHtml(item.short)+"</span>";
+    const source=imageData(item.image);
+    button.innerHTML=(source?"<img class='house-journal-thumb' src='"+source+"' alt='' loading='lazy'>":"")+"<b>"+escapeHtml(item.symbol)+" · "+escapeHtml(item.title)+"</b><span>"+escapeHtml(item.short)+"</span>";
     button.addEventListener("click",()=>openEvidence(id));grid.appendChild(button);
   });
 }
