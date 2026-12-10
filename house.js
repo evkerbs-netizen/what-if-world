@@ -107,9 +107,12 @@ function worldRecord(){
   return {kind:"case-house",id:WORLD_ID,title:"Дом, которого нет",summary:"Мистическое расследование в Северогорске, январь 1996 года.",label:"002",updatedAt:state.updatedAt,createdAt:state.createdAt,caseState:JSON.parse(JSON.stringify(state)),caseId:"house-017"};
 }
 let cloudTimer = null;
-function persist(){
+function clearDeleteMarker(){try{const ids=JSON.parse(localStorage.getItem("wiw_deleted_world_ids_v1")||"[]");if(Array.isArray(ids)){const next=ids.filter(id=>String(id)!==WORLD_ID);localStorage.setItem("wiw_deleted_world_ids_v1",JSON.stringify(next));}}catch(_){}}
+function markDeleteMarker(){try{const ids=JSON.parse(localStorage.getItem("wiw_deleted_world_ids_v1")||"[]");const next=Array.isArray(ids)?ids.map(String):[];if(!next.includes(WORLD_ID))next.push(WORLD_ID);localStorage.setItem("wiw_deleted_world_ids_v1",JSON.stringify(next.slice(-100)));}catch(_){}}
+function persist(syncCloud=true){
   state.updatedAt = new Date().toISOString();
   try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(error){setStatus("Не удалось сохранить прогресс на устройстве.");console.error(error);}
+  if(syncCloud) clearDeleteMarker();
   try{
     let worlds = JSON.parse(localStorage.getItem(WORLDS_KEY)||"[]");
     if(!Array.isArray(worlds)) worlds=[];
@@ -119,8 +122,7 @@ function persist(){
     localStorage.setItem(WORLDS_KEY,JSON.stringify(worlds.slice(0,50)));
   }catch(error){console.warn("Archive save list unavailable:",error);}
   setStatus("Сохранено на этом устройстве · "+new Date(state.updatedAt).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}));
-  if(cloudTimer) clearTimeout(cloudTimer);
-  cloudTimer=setTimeout(saveCloud,1200);
+  if(syncCloud){if(cloudTimer) clearTimeout(cloudTimer);cloudTimer=setTimeout(saveCloud,1200);}
 }
 async function saveCloud(){
   if(!window.WIWCloud || typeof window.WIWCloud.saveWorld!=="function") return;
@@ -138,7 +140,7 @@ function addEvidence(id){
 function addNote(note){
   if(note && !state.notes.includes(note)) state.notes.push(note);
 }
-function enterScene(id){
+function enterScene(id,syncCloud=true){
   if(!scenes[id]){console.error("Unknown story scene:",id);return;}
   state.scene=id;
   if(!state.visited.includes(id)) state.visited.push(id);
@@ -148,7 +150,7 @@ function enterScene(id){
   if(id==="stay-ending") state.ending="stay";
   if(id==="empty-ending") state.ending="empty";
   if(scene.note) addNote(scene.note);
-  persist();
+  persist(syncCloud);
   render();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -342,7 +344,9 @@ function showRestart(){$("restartConfirm").classList.add("open");$("restartConfi
 function hideRestart(){$("restartConfirm").classList.remove("open");$("restartConfirm").setAttribute("aria-hidden","true");}
 function restart(){
   try{localStorage.removeItem(SAVE_KEY);let worlds=JSON.parse(localStorage.getItem(WORLDS_KEY)||"[]");if(Array.isArray(worlds)){worlds=worlds.filter(item=>!item||String(item.id)!==WORLD_ID);localStorage.setItem(WORLDS_KEY,JSON.stringify(worlds));}}catch(error){console.warn("Could not clear previous case save:",error);}
-  state=freshState();hideRestart();enterScene("arrival");window.scrollTo({top:0,behavior:"smooth"});
+  state=freshState();hideRestart();enterScene("arrival",false);markDeleteMarker();
+  if(window.WIWCloud&&typeof window.WIWCloud.removeWorld==="function")window.WIWCloud.removeWorld(WORLD_ID).catch(error=>console.warn("Cloud reset cleanup deferred:",error.message));
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 function resume(){
   const loaded=readLocal();
