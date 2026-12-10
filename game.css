@@ -510,3 +510,11 @@
 .house-archive-feature .archive-feature-art:before{content:"";position:absolute;inset:8% 18% -10%;background:linear-gradient(90deg,#17242c,#39464d 50%,#111a22);box-shadow:0 0 65px #000}
 .house-archive-feature .archive-feature-art:after{content:"";position:absolute;inset:15% 28% 8%;background:repeating-linear-gradient(0deg,transparent 0 13%,#0c151c 13% 17%,transparent 17% 25%),repeating-linear-gradient(90deg,transparent 0 14%,#0d161d 14% 18%,transparent 18% 27%)}
 @media(max-width:700px){.house-home-feature{grid-template-columns:1fr}.house-home-feature-art{min-height:160px}.house-home-feature-copy{padding:24px 20px}.house-home-feature-copy h2{font-size:35px}}
+
+
+/* Real photographic artwork for Case 002 */
+.house-home-feature-art img,.house-archive-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) contrast(1.05) brightness(.76)}
+.house-home-feature-art:before,.house-home-feature-art:after{display:none}
+.house-home-feature-art span{z-index:2;text-shadow:0 2px 12px #000}
+.house-archive-art{overflow:hidden;position:relative}
+.house-archive-art img{z-index:0}
