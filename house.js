@@ -29,7 +29,14 @@ const evidence = {
   residentRegister:{title:"Журнал жильцов",short:"Запись о Павле Орлове",detail:"Строка гласит: «Орлов Павел — квартира 17 — выбыл 17.01.1988». В графе причины стоит «пожар». Подпись похожа на почерк самого Павла. На последней странице есть ещё одна пустая строка с сегодняшней датой.",symbol:"▤",ref:"МАТЕРИАЛ 019"}
 };
 
-const imageData = key => { const data = window.WIW_HOUSE_IMAGES && window.WIW_HOUSE_IMAGES[key]; return data ? "data:image/webp;base64," + data : ""; };
+const imageData = key => {
+  const data = window.WIW_HOUSE_IMAGES && window.WIW_HOUSE_IMAGES[key];
+  if(data) return "data:image/webp;base64," + data;
+  if(typeof key !== "string") return "";
+  if(key.startsWith("loc.")) return "assets/house/locations/" + key.slice(4) + ".webp";
+  if(key.startsWith("ev.")) return "assets/house/evidence/" + key.slice(3) + ".webp";
+  return "";
+};
 const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register"};
 Object.entries(evidenceImageFiles).forEach(([id,file]) => { if (evidence[id]) evidence[id].image = "ev." + file; });
 const sceneImageFiles = {arrival:"bus-station",driver:"bus-station",dispatch:"dispatch-room",photo:"dispatch-room",hotel:"hotel", "hotel-record":"hotel",phone:"hotel",morning:"snowy-street",archive:"archive",mechanic:"entrance-17",school:"school",teacher:"school","utility-mail":"hotel",address:"archive",wall:"entrance-17",passage:"snowy-street",windows:"entrance-17",entrance:"entrance-17",mailbox:"entrance-17",elevator:"entrance-17",apartment:"apartment-17",cassette:"apartment-17",letters:"apartment-17",negative:"apartment-17","fire-versions":"archive","dawn-ending":"snowy-street","stay-ending":"apartment-17",register:"archive","final-call":"dispatch-room","empty-ending":"bus-station",confession:"entrance-17"};
