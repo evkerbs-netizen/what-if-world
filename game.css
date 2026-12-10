@@ -493,3 +493,20 @@
 .home-case-image{background-image:linear-gradient(180deg,#07101922,#07101955),url('/assets/CB4DA414-1C85-44BC-99F4-6154AA472A31.PNG');background-size:cover;background-position:center 52%;background-repeat:no-repeat}
 .home-case-image:before{background:linear-gradient(180deg,transparent 55%,#03060966 100%)}
 .home-case-image:after,.home-case-image .case-train-light,.home-case-image .case-train-shape{display:none}
+
+/* CASE 002 — Home and archive feature */
+.house-home-feature{display:grid;grid-template-columns:1fr 1fr;min-height:290px;margin:12px auto 54px;border:1px solid #c6a57955;background:linear-gradient(120deg,#17232c,#0a1118);overflow:hidden}
+.house-home-feature-art{position:relative;min-height:290px;overflow:hidden;background:linear-gradient(180deg,#26364122,#080d12aa),linear-gradient(90deg,#1a2934,#34414a 48%,#101820);isolation:isolate}
+.house-home-feature-art:before{content:"";position:absolute;left:25%;bottom:-10%;width:48%;height:90%;background:linear-gradient(90deg,#16232b,#394650 48%,#131c24);box-shadow:0 0 90px #000}
+.house-home-feature-art:after{content:"";position:absolute;left:31%;right:31%;top:16%;bottom:8%;background:repeating-linear-gradient(0deg,transparent 0 13%,#0b141b 13% 17%,transparent 17% 25%),repeating-linear-gradient(90deg,transparent 0 14%,#101820 14% 18%,transparent 18% 27%)}
+.house-home-feature-art span{position:absolute;left:20px;bottom:18px;z-index:2;color:#dec59f;font-size:9px;letter-spacing:.2em}
+.house-home-feature-copy{padding:38px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.house-home-feature-copy h2{font:400 clamp(34px,4vw,48px)/1.08 Georgia,serif;margin:13px 0}
+.house-home-feature-copy h2 em{color:#c6a579}
+.house-home-feature-copy p{max-width:530px;color:#aab8c2;font-size:13px;line-height:1.8}
+.house-home-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+.house-home-meta span{padding:6px 9px;border:1px solid #ffffff20;color:#aebbc4;font-size:9px;letter-spacing:.1em}
+.house-archive-feature .archive-feature-art{background:linear-gradient(0deg,#07101988,#07101922),linear-gradient(135deg,#35434b,#0d151c 70%);position:relative;overflow:hidden}
+.house-archive-feature .archive-feature-art:before{content:"";position:absolute;inset:8% 18% -10%;background:linear-gradient(90deg,#17242c,#39464d 50%,#111a22);box-shadow:0 0 65px #000}
+.house-archive-feature .archive-feature-art:after{content:"";position:absolute;inset:15% 28% 8%;background:repeating-linear-gradient(0deg,transparent 0 13%,#0c151c 13% 17%,transparent 17% 25%),repeating-linear-gradient(90deg,transparent 0 14%,#0d161d 14% 18%,transparent 18% 27%)}
+@media(max-width:700px){.house-home-feature{grid-template-columns:1fr}.house-home-feature-art{min-height:160px}.house-home-feature-copy{padding:24px 20px}.house-home-feature-copy h2{font-size:35px}}
