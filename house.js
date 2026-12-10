@@ -173,6 +173,10 @@ function canOpenRegister(){
   return state.evidence.length>=8 || core;
 }
 function getChoices(id){
+  if(id==="phone") return [
+    {id:"rhythm-right",label:"Три коротких удара · один длинный",note:"Повторить последовательность из телефонной трубки",next:"morning",primary:true},
+    {id:"rhythm-wrong",label:"Два коротких удара · два длинных",note:"Попробовать другую последовательность",effect:"wrong-phone"}
+  ];
   if(id==="address"){
     const enough=foundCount(["cityPlan","repairLog","utilityBill"])>=2;
     if(!enough){
@@ -229,6 +233,12 @@ function handleChoice(choice){
 function renderExtra(id){
   const scene=scenes[id],extra=$("sceneExtra");
   extra.innerHTML="";
+  if(id==="phone"){
+    const p=document.createElement("div");p.className="house-puzzle-status";
+    p.innerHTML="<span>ЗВУКОВАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ</span><b>3 · 1</b><div class='house-puzzle-hint'>Сначала три коротких импульса, затем один длинный. Повтори ритм, который услышал в трубке.</div>";
+    extra.appendChild(p);
+    if(state.flags.lastEffect==="wrong-phone") addInlineMessage(extra,"Ритм не совпал. Вспомни сигнал: три быстрых удара, пауза и один длинный.");
+  }
   if(id==="address"){
     const count=foundCount(["cityPlan","repairLog","utilityBill"]);
     const p=document.createElement("div");
