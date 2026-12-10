@@ -134,8 +134,19 @@ async function saveCloud(){
   }
 }
 function setStatus(message){const el=$("saveStatus");if(el)el.textContent=message;}
+function playSfx(frequency=440,duration=.12,wave="sine"){
+  if(!audio || !audio.context || audio.context.state!=="running") return;
+  try{
+    const context=audio.context,osc=context.createOscillator(),gain=context.createGain();
+    osc.type=wave;osc.frequency.setValueAtTime(frequency,context.currentTime);
+    gain.gain.setValueAtTime(.0001,context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.11,context.currentTime+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+duration);
+    osc.connect(gain);gain.connect(context.destination);osc.start();osc.stop(context.currentTime+duration+.02);
+  }catch(error){console.warn("Sound effect unavailable:",error);}
+}
 function addEvidence(id){
-  if(evidence[id] && !state.evidence.includes(id)) state.evidence.push(id);
+  if(evidence[id] && !state.evidence.includes(id)){state.evidence.push(id);playSfx(660,.2,"sine");}
 }
 function addNote(note){
   if(note && !state.notes.includes(note)) state.notes.push(note);
@@ -202,6 +213,7 @@ function getChoices(id){
   return (scenes[id] && scenes[id].choices) || [];
 }
 function handleChoice(choice){
+  playSfx(choice.effect?155:(choice.id.includes("right")?590:330),choice.effect?.22:.13,choice.effect?"triangle":"sine");
   if(choice.effect){
     if(choice.effect==="wrong-address") state.flags.addressAttempts=(state.flags.addressAttempts||0)+1;
     if(choice.effect==="wrong-mailbox") state.flags.mailboxAttempts=(state.flags.mailboxAttempts||0)+1;
@@ -367,7 +379,7 @@ function toggleSound(){
     const o1=context.createOscillator(),o2=context.createOscillator();o1.type="sine";o2.type="triangle";o1.frequency.value=47;o2.frequency.value=52;o2.detune.value=-7;
     const g1=context.createGain(),g2=context.createGain();g1.gain.value=.55;g2.gain.value=.18;o1.connect(g1);o2.connect(g2);g1.connect(master);g2.connect(master);o1.start();o2.start();
     audio={context,oscillators:[o1,o2]};button.textContent="Звук: вкл.";button.setAttribute("aria-pressed","true");button.title="Тихий фоновый гул включён";
-    if(context.state==="suspended")context.resume();
+    if(context.state==="suspended")context.resume().then(()=>playSfx(520,.18,"sine"));else playSfx(520,.18,"sine");
   }catch(error){console.warn("Audio unavailable:",error);button.textContent="Звук недоступен";}
 }
 
