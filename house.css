@@ -114,3 +114,19 @@
 @media(max-width:950px){.house-layout{grid-template-columns:1fr}.house-sidebar{grid-template-columns:repeat(3,minmax(0,1fr))}.house-evidence-list{max-height:245px;overflow:auto}.house-notes-card{align-self:start}}
 @media(max-width:650px){.house-shell{width:calc(100% - 24px);padding-top:28px}.house-heading{align-items:flex-start}.house-heading h1{font-size:42px}.house-heading p{font-size:9px;line-height:1.7}.house-case-stamp{width:76px;height:76px;flex-basis:76px;margin-top:10px}.house-case-stamp b{font-size:27px}.house-case-stamp span,.house-case-stamp small{font-size:6px}.house-progress-meta{font-size:7px;letter-spacing:.11em}.house-layout{gap:12px}.house-scene-art{height:190px}.house-art-building{left:25%;width:65%}.house-scene-content{padding:22px 17px 17px}.house-scene-content h2{font-size:28px}.house-prose{font-size:13px;line-height:1.8}.house-choice{padding:13px 12px;font-size:11px}.house-scene-footer{align-items:flex-start;flex-direction:column;font-size:9px}.house-sidebar{grid-template-columns:1fr}.house-side-card{padding:16px}.house-evidence-list{max-height:190px;grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto}.house-evidence-item{padding:8px 7px;font-size:9px}.house-evidence-icon{width:23px;height:23px;flex-basis:23px}.house-footer{flex-direction:column;font-size:7px}.house-modal-dialog{padding:22px 18px}.house-journal-grid{grid-template-columns:1fr}.house-top-actions{gap:10px}.house-nav-link,.house-quiet-button{font-size:8px}.house-quiet-button{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.house-art-snow{animation:none}.house-progress i{transition:none}}
+
+.house-puzzle-status{border:1px solid #c6a57955;background:#c6a5790a;padding:15px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.house-puzzle-status>span{font-size:8px;letter-spacing:.18em;color:#9eabb2}
+.house-puzzle-status>b{font:12px ui-monospace,monospace;color:#e3c698}
+.house-puzzle-dots{grid-column:1/-1;display:flex;gap:6px;margin-top:3px}
+.house-puzzle-dots i{height:3px;flex:1;background:#ffffff20}
+.house-puzzle-dots i.found{background:#c6a579}
+.house-puzzle-hint{grid-column:1/-1;color:#aab7bf;font-size:10px}
+.house-inline-message{margin-top:10px;padding:12px 14px;border-left:2px solid #c6a579;background:#c6a5790c;color:#c5b99f;font-size:10px;line-height:1.7}
+.house-ending-actions{display:grid;gap:9px}
+.house-choice b{font-size:16px;color:var(--house-gold);font-weight:400}
+.house-choice a{display:block}
+.house-choice:focus-visible,.house-side-link:focus-visible,.house-inline-button:focus-visible{outline:2px solid var(--house-gold);outline-offset:3px}
+.house-outline-button:disabled{opacity:.45;cursor:not-allowed}
+.house-confirm-actions button{flex:1}
+.house-confirm-actions .house-danger-button{margin-top:8px}
