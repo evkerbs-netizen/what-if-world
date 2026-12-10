@@ -342,7 +342,7 @@ function showRestart(){$("restartConfirm").classList.add("open");$("restartConfi
 function hideRestart(){$("restartConfirm").classList.remove("open");$("restartConfirm").setAttribute("aria-hidden","true");}
 function restart(){
   try{localStorage.removeItem(SAVE_KEY);let worlds=JSON.parse(localStorage.getItem(WORLDS_KEY)||"[]");if(Array.isArray(worlds)){worlds=worlds.filter(item=>!item||String(item.id)!==WORLD_ID);localStorage.setItem(WORLDS_KEY,JSON.stringify(worlds));}}catch(error){console.warn("Could not clear previous case save:",error);}
-  state=freshState();hideRestart();persist();render();window.scrollTo({top:0,behavior:"smooth"});
+  state=freshState();hideRestart();enterScene("arrival");window.scrollTo({top:0,behavior:"smooth"});
 }
 function resume(){
   const loaded=readLocal();
