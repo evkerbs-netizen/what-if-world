@@ -177,12 +177,55 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEvidence();});
 $("resetCase").addEventListener("click",reset);
 const params=new URLSearchParams(location.search);
 let teamRoomId=params.get("room");
-let teamDb=null,teamUser=null,teamChannel=null,applyingRemote=false;
+let teamDb=null,teamUser=null,teamChannel=null,applyingRemote=false,teamReconnectTimer=null,teamReconnectDelay=1500,teamChannelGeneration=0;
+function applyTeamProgress(row){
+ if(!row||row.updated_by===teamUser?.id||!row.progress||typeof row.progress!=="object"||Array.isArray(row.progress))return;
+ const remoteTime=Date.parse(row.updated_at||"")||0,localTime=Date.parse(state.updatedAt||"")||0;
+ if(remoteTime&&localTime&&remoteTime<=localTime)return;
+ const progress=row.progress;
+ applyingRemote=true;
+ state={...state,...progress,flags:progress.flags&&typeof progress.flags==="object"&&!Array.isArray(progress.flags)?progress.flags:{},choices:progress.choices&&typeof progress.choices==="object"&&!Array.isArray(progress.choices)?progress.choices:{},items:Array.isArray(progress.items)?progress.items:[],visited:Array.isArray(progress.visited)?progress.visited:[],updatedAt:row.updated_at||progress.updatedAt||state.updatedAt};
+ if(!scenes[state.node])state.node="intro";
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+ render();
+ applyingRemote=false;
+}
 async function syncTeamProgress(){
  if(!teamRoomId||!teamDb||!teamUser||applyingRemote)return;
  const payload={room_id:teamRoomId,progress:state,updated_by:teamUser.id,updated_at:new Date().toISOString()};
  const {error}=await teamDb.from("team_progress").upsert(payload,{onConflict:"room_id"});
  if(error)console.warn("Team progress sync failed:",error.message);
+}
+function scheduleTeamReconnect(){
+ if(teamReconnectTimer||!teamRoomId||!teamDb)return;
+ const delay=teamReconnectDelay;
+ teamReconnectDelay=Math.min(teamReconnectDelay*2,30000);
+ teamReconnectTimer=setTimeout(()=>{
+  teamReconnectTimer=null;
+  subscribeTeamProgress().catch(e=>console.warn("Team reconnect deferred:",e.message));
+ },delay);
+}
+async function subscribeTeamProgress(){
+ if(!teamDb||!teamRoomId)return;
+ const generation=++teamChannelGeneration;
+ if(teamChannel){try{await teamDb.removeChannel(teamChannel);}catch(_){}teamChannel=null;}
+ const channel=teamDb.channel("play-team-"+teamRoomId+"-"+generation)
+  .on("postgres_changes",{event:"*",schema:"public",table:"team_progress",filter:"room_id=eq."+teamRoomId},payload=>applyTeamProgress(payload.new))
+  .subscribe(async status=>{
+   if(generation!==teamChannelGeneration)return;
+   if(status==="SUBSCRIBED"){
+    teamReconnectDelay=1500;
+    try{
+     const {data,error}=await teamDb.from("team_progress").select("progress,updated_by,updated_at").eq("room_id",teamRoomId).maybeSingle();
+     if(error)throw error;
+     if(data)applyTeamProgress(data);
+    }catch(e){console.warn("Team progress refresh failed:",e.message);}
+   }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED"){
+    console.warn("Team realtime connection lost:",status);
+    scheduleTeamReconnect();
+   }
+  });
+ teamChannel=channel;
 }
 async function startTeamSync(){
  if(!teamRoomId)return;
@@ -192,21 +235,11 @@ async function startTeamSync(){
  const {data:membership,error:mErr}=await teamDb.from("team_members").select("room_id").eq("room_id",teamRoomId).eq("user_id",teamUser.id).maybeSingle();
  if(mErr)throw mErr;
  if(!membership)throw new Error("У тебя нет доступа к этой комнате.");
- const {data:shared,error}=await teamDb.from("team_progress").select("progress,updated_by").eq("room_id",teamRoomId).maybeSingle();
+ const {data:shared,error}=await teamDb.from("team_progress").select("progress,updated_by,updated_at").eq("room_id",teamRoomId).maybeSingle();
  if(error)throw error;
- if(shared?.progress&&typeof shared.progress==="object"&&Object.keys(shared.progress).length){
-  state={...state,...shared.progress,flags:shared.progress.flags||{},choices:shared.progress.choices||{},items:shared.progress.items||[],visited:shared.progress.visited||[]};
-  if(!scenes[state.node])state.node="intro";
- }else{await syncTeamProgress();}
- teamChannel=teamDb.channel("play-team-"+teamRoomId).on("postgres_changes",{event:"UPDATE",schema:"public",table:"team_progress",filter:"room_id=eq."+teamRoomId},payload=>{
-  const row=payload.new;
-  if(!row||row.updated_by===teamUser.id||!row.progress)return;
-  applyingRemote=true;
-  state={...state,...row.progress,flags:row.progress.flags||{},choices:row.progress.choices||{},items:row.progress.items||[],visited:row.progress.visited||[]};
-  if(!scenes[state.node])state.node="intro";
-  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-  render();applyingRemote=false;
- }).subscribe();
+ if(shared)applyTeamProgress(shared);
+ else await syncTeamProgress();
+ await subscribeTeamProgress();
 }
 async function boot(){
  load();
@@ -235,5 +268,5 @@ async function boot(){
  render();
 }
 boot();
-window.addEventListener("beforeunload",()=>{if(teamChannel&&teamDb)teamDb.removeChannel(teamChannel);});
+window.addEventListener("beforeunload",()=>{if(teamReconnectTimer)clearTimeout(teamReconnectTimer);if(teamChannel&&teamDb)teamDb.removeChannel(teamChannel);});
 })();
