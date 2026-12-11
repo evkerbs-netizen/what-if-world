@@ -35,7 +35,7 @@ const imageData = key => {
   if(typeof key !== "string") return "";
   if(key.startsWith("loc.")) {
     const file = key.slice(4);
-    const pngFiles = new Set(["705ABB36-BEED-4BB5-BA64-5D8C91933C0B","C7A8AFA0-97D2-4842-B4B3-C15874528400","F2D67BC3-A4BB-43EB-A5C4-F01833137ABE","54E815C6-5053-4DE7-B3A7-D74C50F6555E","4EA29D94-B3F3-414D-A566-BC5323D6A6A1","F79BFC96-1E88-4FDA-AC08-E43B531ECD58","BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6","C25713A7-D3C1-4B91-AED0-D8A8A1A98194"]);
+    const pngFiles = new Set(["0E11AF21-F8ED-4EF6-97E2-8DDDCFFD3EC3","705ABB36-BEED-4BB5-BA64-5D8C91933C0B","C7A8AFA0-97D2-4842-B4B3-C15874528400","F2D67BC3-A4BB-43EB-A5C4-F01833137ABE","54E815C6-5053-4DE7-B3A7-D74C50F6555E","4EA29D94-B3F3-414D-A566-BC5323D6A6A1","F79BFC96-1E88-4FDA-AC08-E43B531ECD58","BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6","C25713A7-D3C1-4B91-AED0-D8A8A1A98194"]);
     return "assets/house/locations/" + file + (pngFiles.has(file) ? ".png" : ".webp");
   }
   if(key.startsWith("ev.")) return "assets/house/evidence/" + key.slice(3) + ".webp";
@@ -251,9 +251,8 @@ function renderExtra(id){
   extra.innerHTML="";
   if(id==="phone"){
     const p=document.createElement("div");p.className="house-puzzle-status";
-    p.innerHTML="<span>ЗВУКОВАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ</span><b>3 · 1</b><div class='house-puzzle-hint'>Сначала три коротких импульса, затем один длинный. Повтори ритм, который услышал в трубке.</div>";
+    p.innerHTML="<span>ЗВУКОВАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ</span><b>ЗАПИСЬ ДОСТУПНА</b>";
     extra.appendChild(p);
-    if(state.flags.lastEffect==="wrong-phone") addInlineMessage(extra,"Ритм не совпал. Вспомни сигнал: три быстрых удара, пауза и один длинный.");
   }
   if(id==="address"){
     const count=foundCount(["cityPlan","repairLog","utilityBill"]);
@@ -261,14 +260,11 @@ function renderExtra(id){
     p.className="house-puzzle-status";
     p.innerHTML="<span>ПРОВЕРКА ДОКУМЕНТОВ</span><b>"+count+" / 3 источника найдено</b><div class='house-puzzle-dots'>"+[0,1,2].map((n)=>"<i class='"+(n<count?"found":"")+"'></i>").join("")+"</div>";
     extra.appendChild(p);
-    if(count<2) addInlineMessage(extra,"Не хватает независимых подтверждений. Вернись к документам и найди ещё одну улику.");
-    else addInlineMessage(extra,"Версия адреса подтверждается двумя независимыми материалами. Выбери точный адрес.");
   }
   if(id==="mailbox"){
     const p=document.createElement("div");p.className="house-puzzle-status";
-    p.innerHTML="<span>ПОДСКАЗКА НА БИРКЕ</span><b>4 / 17</b><div class='house-puzzle-hint'>Сначала номер этажа, затем номер почтового ящика.</div>";
+    p.innerHTML="<span>ОСМОТР ПОЧТОВЫХ ЯЩИКОВ</span><b>ВЫБЕРИ ВЕРСИЮ</b>";
     extra.appendChild(p);
-    addInlineMessage(extra,"Правильный ответ откроет доступ к ключу и следующей сцене. Ошибку можно исправить.");
   }
   if(id==="fire-versions" && !canOpenRegister()){
     addInlineMessage(extra,"Дополнительный материал пока закрыт. Осмотри кассету, письма, негатив и собери остальные документы.");
@@ -276,8 +272,6 @@ function renderExtra(id){
   if(id==="final-call" && !(state.evidence.includes("repairLog") && state.evidence.includes("letters"))){
     addInlineMessage(extra,"Чтобы назвать имя, нужны запись слесаря и письмо Елены. Пока можно закончить расследование без этого ответа.");
   }
-  if(state.flags.lastEffect==="wrong-address" && id==="address") addInlineMessage(extra,"Этот адрес не совпадает с документами. Число 17 повторяется в квитанции и журнале заявок. Попробуй ещё раз.");
-  if(state.flags.lastEffect==="wrong-mailbox" && id==="mailbox") addInlineMessage(extra,"За этим ящиком пусто. На бирке ключа порядок цифр важен: сначала этаж, затем номер ящика.");
   if(state.flags.lastEffect==="locked-register" && id==="fire-versions") addInlineMessage(extra,"Журнал закрыт. Восстанови больше деталей той ночи: осмотри магнитофонную кассету, письма и фотонегатив.");
   if(state.flags.lastEffect==="locked-name" && id==="final-call") addInlineMessage(extra,"Голос ждёт. В твоих материалах пока недостаточно деталей, чтобы назвать имя.");
 }
@@ -293,7 +287,7 @@ function renderChoices(id){
     const button=document.createElement("button");
     button.type="button";button.className="house-choice"+(choice.effect?" is-puzzle":"");
     const text=document.createElement("span");
-    text.innerHTML=escapeHtml(choice.label)+(choice.note?"<small class='choice-note'>"+escapeHtml(choice.note)+"</small>":"");
+    text.textContent=choice.label;
     button.appendChild(text);
     button.addEventListener("click",()=>handleChoice(choice));
     container.appendChild(button);
