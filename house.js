@@ -33,13 +33,17 @@ const imageData = key => {
   const data = window.WIW_HOUSE_IMAGES && window.WIW_HOUSE_IMAGES[key];
   if(data) return "data:image/webp;base64," + data;
   if(typeof key !== "string") return "";
-  if(key.startsWith("loc.")) return "assets/house/locations/" + key.slice(4) + ".webp";
+  if(key.startsWith("loc.")) {
+    const file = key.slice(4);
+    const pngFiles = new Set(["705ABB36-BEED-4BB5-BA64-5D8C91933C0B","C7A8AFA0-97D2-4842-B4B3-C15874528400","F2D67BC3-A4BB-43EB-A5C4-F01833137ABE","54E815C6-5053-4DE7-B3A7-D74C50F6555E","4EA29D94-B3F3-414D-A566-BC5323D6A6A1","F79BFC96-1E88-4FDA-AC08-E43B531ECD58","BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6","C25713A7-D3C1-4B91-AED0-D8A8A1A98194"]);
+    return "assets/house/locations/" + file + (pngFiles.has(file) ? ".png" : ".webp");
+  }
   if(key.startsWith("ev.")) return "assets/house/evidence/" + key.slice(3) + ".webp";
   return "";
 };
 const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register"};
 Object.entries(evidenceImageFiles).forEach(([id,file]) => { if (evidence[id]) evidence[id].image = "ev." + file; });
-const sceneImageFiles = {arrival:"bus-station",driver:"bus-station",dispatch:"dispatch-room",photo:"dispatch-room",hotel:"hotel", "hotel-record":"hotel",phone:"hotel",morning:"snowy-street",archive:"archive",mechanic:"entrance-17",school:"school",teacher:"school","utility-mail":"hotel",address:"archive",wall:"entrance-17",passage:"snowy-street",windows:"entrance-17",entrance:"entrance-17",mailbox:"entrance-17",elevator:"entrance-17",apartment:"apartment-17",cassette:"apartment-17",letters:"apartment-17",negative:"apartment-17","fire-versions":"archive","dawn-ending":"snowy-street","stay-ending":"apartment-17",register:"archive","final-call":"dispatch-room","empty-ending":"bus-station",confession:"entrance-17"};
+const sceneImageFiles = {arrival:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",driver:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",dispatch:"dispatch-room",photo:"dispatch-room",hotel:"hotel", "hotel-record":"hotel",phone:"hotel",morning:"snowy-street",archive:"C7A8AFA0-97D2-4842-B4B3-C15874528400",mechanic:"entrance-17",school:"school",teacher:"school","utility-mail":"hotel",address:"C7A8AFA0-97D2-4842-B4B3-C15874528400",wall:"entrance-17",passage:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",windows:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",entrance:"C25713A7-D3C1-4B91-AED0-D8A8A1A98194",mailbox:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",elevator:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",apartment:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",cassette:"54E815C6-5053-4DE7-B3A7-D74C50F6555E",letters:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",negative:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1","fire-versions":"C7A8AFA0-97D2-4842-B4B3-C15874528400","dawn-ending":"snowy-street","stay-ending":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",register:"C7A8AFA0-97D2-4842-B4B3-C15874528400","final-call":"dispatch-room","empty-ending":"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",confession:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6"};
 
 const chapters = [
  {id:1,title:"Глава I · Дорога заканчивается",nodes:["arrival","driver","dispatch","photo","hotel","hotel-record","phone"]},
