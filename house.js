@@ -4,6 +4,9 @@
 const SAVE_KEY = "zagranju_case_house_017_v1";
 const WORLDS_KEY = "wiw_saved_worlds_v1";
 const WORLD_ID = "case-house-017";
+const CHOICE_HINT_KEY = "zagranju_house_choice_hint_dismissed_v1";
+let choiceHintDismissed = false;
+try { choiceHintDismissed = localStorage.getItem(CHOICE_HINT_KEY) === "1"; } catch (_) {}
 const $ = id => document.getElementById(id);
 const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
@@ -229,6 +232,10 @@ function getChoices(id){
   return (scenes[id] && scenes[id].choices) || [];
 }
 function handleChoice(choice){
+  if(!choiceHintDismissed){
+    choiceHintDismissed=true;
+    try { localStorage.setItem(CHOICE_HINT_KEY,"1"); } catch (_) {}
+  }
   playSfx(choice.effect?155:(choice.id.includes("right")?590:330),choice.effect?.22:.13,choice.effect?"triangle":"sine");
   if(choice.effect){
     if(choice.effect==="wrong-address") state.flags.addressAttempts=(state.flags.addressAttempts||0)+1;
@@ -287,7 +294,7 @@ function renderChoices(id){
   const label=document.createElement("div");label.className="house-choice-label";label.textContent="ТВОЁ РЕШЕНИЕ";container.appendChild(label);
   choices.forEach((choice,index)=>{
     const button=document.createElement("button");
-    button.type="button";button.className="house-choice"+(choice.primary?" primary":"")+(choice.effect?" is-puzzle":"");
+    button.type="button";button.className="house-choice"+(choice.primary&&!choiceHintDismissed?" primary":"")+(choice.effect?" is-puzzle":"");
     const text=document.createElement("span");
     text.innerHTML=escapeHtml(choice.label)+(choice.note?"<small class='choice-note'>"+escapeHtml(choice.note)+"</small>":"");
     button.appendChild(text);
