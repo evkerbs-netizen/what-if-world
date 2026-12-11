@@ -33,6 +33,7 @@ const imageData = key => {
   const data = window.WIW_HOUSE_IMAGES && window.WIW_HOUSE_IMAGES[key];
   if(data) return "data:image/webp;base64," + data;
   if(typeof key !== "string") return "";
+  if(key.startsWith("asset.")) return key.slice(6);
   if(key.startsWith("loc.")) {
     const file = key.slice(4);
     const pngFiles = new Set(["0E11AF21-F8ED-4EF6-97E2-8DDDCFFD3EC3","705ABB36-BEED-4BB5-BA64-5D8C91933C0B","C7A8AFA0-97D2-4842-B4B3-C15874528400","F2D67BC3-A4BB-43EB-A5C4-F01833137ABE","54E815C6-5053-4DE7-B3A7-D74C50F6555E","4EA29D94-B3F3-414D-A566-BC5323D6A6A1","F79BFC96-1E88-4FDA-AC08-E43B531ECD58","BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6","C25713A7-D3C1-4B91-AED0-D8A8A1A98194"]);
@@ -43,7 +44,39 @@ const imageData = key => {
 };
 const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register"};
 Object.entries(evidenceImageFiles).forEach(([id,file]) => { if (evidence[id]) evidence[id].image = "ev." + file; });
-const sceneImageFiles = {arrival:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",driver:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",phone:"F79BFC96-1E88-4FDA-AC08-E43B531ECD58",photo:"C25713A7-D3C1-4B91-AED0-D8A8A1A98194",archive:"C7A8AFA0-97D2-4842-B4B3-C15874528400",mechanic:"0E11AF21-F8ED-4EF6-97E2-8DDDCFFD3EC3",address:"C7A8AFA0-97D2-4842-B4B3-C15874528400",passage:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",windows:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",entrance:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",mailbox:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",apartment:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",cassette:"54E815C6-5053-4DE7-B3A7-D74C50F6555E",letters:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",negative:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1","stay-ending":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",register:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",confession:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6", "empty-ending":"705ABB36-BEED-4BB5-BA64-5D8C91933C0B"};
+const sceneImageFiles = {
+  arrival:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
+  driver:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
+  dispatch:"assets/last-train/last-train/photos/03_dispatch_room.jpg",
+  photo:"assets/last-train/last-train/photos/03_dispatch_room.jpg",
+  hotel:null,
+  "hotel-record":null,
+  phone:null,
+  morning:null,
+  archive:"C7A8AFA0-97D2-4842-B4B3-C15874528400",
+  mechanic:"0E11AF21-F8ED-4EF6-97E2-8DDDCFFD3EC3",
+  school:null,
+  teacher:null,
+  "utility-mail":null,
+  address:"C7A8AFA0-97D2-4842-B4B3-C15874528400",
+  wall:null,
+  passage:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",
+  windows:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",
+  entrance:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",
+  mailbox:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",
+  elevator:null,
+  apartment:"F79BFC96-1E88-4FDA-AC08-E43B531ECD58",
+  cassette:"54E815C6-5053-4DE7-B3A7-D74C50F6555E",
+  letters:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
+  negative:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
+  "fire-versions":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
+  "dawn-ending":null,
+  "stay-ending":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
+  register:null,
+  "final-call":"assets/last-train/last-train/photos/03_dispatch_room.jpg",
+  "empty-ending":"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
+  confession:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6"
+};
 
 const chapters = [
  {id:1,title:"Глава I · Дорога заканчивается",nodes:["arrival","driver","dispatch","photo","hotel","hotel-record","phone"]},
@@ -305,16 +338,17 @@ function renderProgress(){
 }
 function renderArt(scene){
   const art=$("sceneArt");
-  art.className="house-scene-art mood-"+(scene.mood||"station");
+  const visualMood=state.scene==="wall"?"wall":(scene.mood||"station");
+  art.className="house-scene-art mood-"+visualMood;
   $("artCaption").textContent=scene.caption||"СЕВЕРОГОРСК · ЯНВАРЬ 1996";
   const code=String(scene.chapter).padStart(2,"0")+"/"+String(state.visited.length).padStart(2,"0");
   $("sceneCode").textContent="REC · 002/"+code;
-  const labels={station:"Заснеженная улица северного города",terminal:"Старая автостанция",room:"Комната с тусклым светом",house:"Тёмный подъезд между домами",interior:"Квартира конца восьмидесятых",fire:"Архив после пожара"};
-  art.setAttribute("aria-label",labels[scene.mood]||"Северогорск, январь 1996 года");
+  const labels={station:"Заснеженная улица северного города",terminal:"Старая автостанция",room:"Интерьер гостиницы",house:"Тёмный подъезд между домами",wall:"Глухая стена между корпусами",interior:"Квартира конца восьмидесятых",fire:"Архив после пожара"};
+  art.setAttribute("aria-label",labels[visualMood]||"Северогорск, январь 1996 года");
   const photo=$("scenePhoto");
-  const imageKey=sceneImageFiles[state.scene]||({station:"snowy-street",terminal:"bus-station",room:"hotel",house:"entrance-17",interior:"apartment-17",fire:"archive"}[scene.mood]);
-  const source=imageData("loc."+imageKey);
-  if(photo){photo.hidden=!source;photo.alt=labels[scene.mood]||"Северогорск, январь 1996 года";if(source)photo.src=source;else photo.removeAttribute("src");}
+  const imageKey=Object.prototype.hasOwnProperty.call(sceneImageFiles,state.scene)?sceneImageFiles[state.scene]:null;
+  const source=imageKey?(imageKey.startsWith("assets/")?imageData("asset."+imageKey):imageData("loc."+imageKey)):"";
+  if(photo){photo.hidden=!source;photo.alt=labels[visualMood]||"Северогорск, январь 1996 года";if(source)photo.src=source;else photo.removeAttribute("src");}
   art.classList.toggle("has-photo",!!source);
 }
 function renderEvidence(){
