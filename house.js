@@ -46,34 +46,34 @@ const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"
 Object.entries(evidenceImageFiles).forEach(([id,file]) => { if (evidence[id]) evidence[id].image = "ev." + file; });
 const sceneImageFiles = {
   arrival:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
-  driver:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
-  dispatch:"assets/last-train/last-train/photos/03_dispatch_room.jpg",
-  photo:"assets/last-train/last-train/photos/03_dispatch_room.jpg",
-  hotel:null,
-  "hotel-record":null,
-  phone:null,
-  morning:null,
-  archive:"C7A8AFA0-97D2-4842-B4B3-C15874528400",
-  mechanic:"0E11AF21-F8ED-4EF6-97E2-8DDDCFFD3EC3",
-  school:null,
-  teacher:null,
-  "utility-mail":null,
-  address:"C7A8AFA0-97D2-4842-B4B3-C15874528400",
-  wall:null,
+  driver:"ev.route-sheet",
+  dispatch:"ev.letter",
+  photo:"ev.house-photo",
+  hotel:"ev.hotel-ledger",
+  "hotel-record":"ev.hotel-ledger",
+  phone:"ev.telephone",
+  morning:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
+  archive:"ev.city-plan",
+  mechanic:"ev.repair-log",
+  school:"ev.school-photo",
+  teacher:"ev.teacher-note",
+  "utility-mail":"ev.utility-bill",
+  address:"ev.city-plan",
+  wall:"0E11AF21-F8ED-4EF6-97E2-8DDDCFFD3EC3",
   passage:"C25713A7-D3C1-4B91-AED0-D8A8A1A98194",
   windows:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",
   entrance:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",
-  mailbox:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",
-  elevator:null,
+  mailbox:"ev.mailbox-envelope",
+  elevator:"C25713A7-D3C1-4B91-AED0-D8A8A1A98194",
   apartment:"F79BFC96-1E88-4FDA-AC08-E43B531ECD58",
   cassette:"54E815C6-5053-4DE7-B3A7-D74C50F6555E",
   letters:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
-  negative:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
+  negative:"ev.negative",
   "fire-versions":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
-  "dawn-ending":null,
+  "dawn-ending":"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
   "stay-ending":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
-  register:null,
-  "final-call":"assets/last-train/last-train/photos/03_dispatch_room.jpg",
+  register:"ev.resident-register",
+  "final-call":"ev.telephone",
   "empty-ending":"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
   confession:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6"
 };
@@ -347,7 +347,7 @@ function renderArt(scene){
   art.setAttribute("aria-label",labels[visualMood]||"Северогорск, январь 1996 года");
   const photo=$("scenePhoto");
   const imageKey=Object.prototype.hasOwnProperty.call(sceneImageFiles,state.scene)?sceneImageFiles[state.scene]:null;
-  const source=imageKey?(imageKey.startsWith("assets/")?imageData("asset."+imageKey):imageData("loc."+imageKey)):"";
+  const source=imageKey?(imageKey.startsWith("ev.")?imageData(imageKey):(imageKey.startsWith("assets/")?imageData("asset."+imageKey):imageData("loc."+imageKey))):"";
   if(photo){photo.hidden=!source;photo.alt=labels[visualMood]||"Северогорск, январь 1996 года";if(source)photo.src=source;else photo.removeAttribute("src");}
   art.classList.toggle("has-photo",!!source);
 }
