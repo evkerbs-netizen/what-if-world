@@ -2,7 +2,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const notice=$("teamNotice"),roomsBox=$("teamRooms"),detail=$("roomDetail"),count=$("roomCount");
-let db=null,user=null,activeChannel=null;
+let db=null,user=null,activeChannel=null,activeRoomId=null,roomRefreshSequence=0;
 function say(message,error){notice.textContent=message;notice.classList.toggle("error",!!error);notice.hidden=!message;}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function init(){
@@ -41,7 +41,8 @@ async function joinRoom(){
  $("inviteCode").value="";say("Ты присоединился к расследованию.");
  await loadRooms();await openRoom(data);
 }
-async function openRoom(id){
+async function refreshRoomDetail(id,scroll=false){
+ const sequence=++roomRefreshSequence;
  const {data:room,error}=await db.from("team_rooms").select("id,game_key,game_title,invite_code,status,creator_id").eq("id",id).single();
  if(error)throw error;
  const [{data:members,error:mErr},{data:progress,error:pErr}]=await Promise.all([
@@ -49,12 +50,25 @@ async function openRoom(id){
   db.from("team_progress").select("progress,updated_at,updated_by").eq("room_id",id).maybeSingle()
  ]);
  if(mErr)throw mErr;if(pErr)throw pErr;
+ if(sequence!==roomRefreshSequence||activeRoomId!==id)return;
  detail.hidden=false;
  detail.innerHTML='<div class="eyebrow">КОМНАТА РАССЛЕДОВАНИЯ</div><h2>'+esc(room.game_title)+'</h2><p>Код для приглашения</p><div class="room-code">'+esc(room.invite_code)+'</div><button type="button" id="copyRoomCode">Скопировать код</button><p>Участники: '+(members||[]).length+'</p><p>Общий прогресс: '+(progress?.updated_at?"сохранён":"пока не начат")+'</p><p class="team-muted">Игра: '+esc(room.game_key)+' · '+(room.status==="open"?"комната открыта":"комната закрыта")+'</p><a class="btn btn-primary" href="play.html?case=last-train&room='+encodeURIComponent(room.id)+'">Начать совместное расследование ↗</a>';
  $("copyRoomCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(room.invite_code);say("Код скопирован.");}catch(e){say("Не удалось скопировать. Код: "+room.invite_code,true);}});
- detail.scrollIntoView({behavior:"smooth",block:"nearest"});
- if(activeChannel)db.removeChannel(activeChannel);
- activeChannel=db.channel("team-room-"+id).on("postgres_changes",{event:"*",schema:"public",table:"team_progress",filter:"room_id=eq."+id},()=>openRoom(id).catch(e=>console.warn("Team room refresh failed:",e.message))).subscribe();
+ if(scroll)detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+async function openRoom(id){
+ if(activeRoomId!==id){
+  roomRefreshSequence++;
+  if(activeChannel){try{await db.removeChannel(activeChannel);}catch(_){}activeChannel=null;}
+  activeRoomId=id;
+ }
+ await refreshRoomDetail(id,true);
+ if(activeChannel)return;
+ activeChannel=db.channel("team-room-"+id)
+  .on("postgres_changes",{event:"*",schema:"public",table:"team_progress",filter:"room_id=eq."+id},()=>refreshRoomDetail(id).catch(e=>console.warn("Team room refresh failed:",e.message)))
+  .subscribe(status=>{
+   if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"||status==="CLOSED")say("Связь с комнатой временно потеряна. Обнови страницу, чтобы восстановить данные.",true);
+  });
 }
 $("createRoomBtn").addEventListener("click",async()=>{try{$("createRoomBtn").disabled=true;await createRoom();}catch(e){say(e.message||"Не удалось создать комнату.",true);}finally{$("createRoomBtn").disabled=false;}});
 $("joinRoomBtn").addEventListener("click",async()=>{try{$("joinRoomBtn").disabled=true;await joinRoom();}catch(e){say(e.message||"Не удалось присоединиться к комнате.",true);}finally{$("joinRoomBtn").disabled=false;}});

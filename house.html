@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090c10">
+<meta name="description" content="Дело №002 — Дом, которого нет. Мистическое расследование в северном городе, январь 1996 года.">
+<title>Дело №002 — Дом, которого нет | ЗА ГРАНЬЮ</title>
+<link rel="stylesheet" href="game.css?v=6">
+<link rel="stylesheet" href="house.css?v=3">
+</head>
+<body class="house-page">
+<div class="house-grain" aria-hidden="true"></div>
+<header class="topbar house-topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">⟡</span><span>ЗА ГРАНЬЮ<small>АРХИВ НЕИЗВЕСТНОГО</small></span></a>
+    <div class="house-top-actions">
+      <a class="house-nav-link" href="archive.html">← В архив</a>
+      <button class="house-quiet-button" id="soundToggle" type="button" aria-pressed="false" title="Звуковые эффекты выключены">Звук: выкл.</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap house-shell">
+  <section class="house-heading">
+    <div class="house-heading-copy">
+      <div class="eyebrow">ДЕЛО №002 · МИСТИКА / ПСИХОЛОГИЧЕСКИЙ УЖАС</div>
+      <h1>Дом, которого <em>нет</em></h1>
+      <p>Северогорск · январь 1996 года · метель не утихает третьи сутки</p>
+    </div>
+    <div class="house-case-stamp"><span>АРХИВ</span><b>№ 002</b><small>ДОСТУП ОТКРЫТ</small></div>
+  </section>
+
+  <section class="house-progress-wrap" aria-label="Прогресс расследования">
+    <div class="house-progress-meta"><span id="chapterLabel">ГЛАВА I · ДОРОГА ЗАКАНЧИВАЕТСЯ</span><span id="progressLabel">0% · НЕ НАЧАТО</span></div>
+    <div class="house-progress"><i id="progressBar"></i></div>
+  </section>
+
+  <div class="house-layout">
+    <section class="house-main-panel">
+      <div class="house-scene-art mood-station" id="sceneArt" role="img" aria-label="Заснеженная улица северного города">
+        <img id="scenePhoto" class="house-scene-photo" alt="" hidden>
+        <div class="house-art-snow"></div><div class="house-art-glow"></div><div class="house-art-building"></div><div class="house-art-caption" id="artCaption">СЕВЕРОГОРСК · 19:40</div>
+        <span class="house-art-code" id="sceneCode">REC · 002/01</span>
+      </div>
+      <div class="house-scene-content">
+        <div class="house-scene-kicker"><span id="sceneChapter">ГЛАВА I</span><span class="house-separator">/</span><span id="sceneLocation">АВТОСТАНЦИЯ</span></div>
+        <h2 id="sceneTitle">Последний автобус</h2>
+        <div class="house-prose" id="sceneText" aria-live="polite"></div>
+        <div id="sceneExtra" class="house-scene-extra"></div>
+        <div class="house-choices" id="sceneChoices"></div>
+        <div class="house-scene-footer"><span id="saveStatus" role="status">Прогресс сохраняется автоматически</span><button id="journalButton" class="house-inline-button" type="button">Открыть журнал улик ↗</button></div>
+      </div>
+    </section>
+
+    <aside class="house-sidebar">
+      <section class="house-side-card">
+        <div class="house-side-heading"><span>01 / ЛИЧНОЕ ДОСЬЕ</span><b id="evidenceCount">0</b></div>
+        <h3>Собранные улики</h3>
+        <p>Осматривай документы и предметы. Иногда важна не сама находка, а то, чего в ней нет.</p>
+        <div class="house-evidence-list" id="evidenceList"><div class="house-empty-evidence">Пока ничего не найдено.</div></div>
+        <button id="allEvidenceButton" class="house-side-link" type="button">Все материалы дела ↗</button>
+      </section>
+      <section class="house-side-card house-notes-card">
+        <div class="house-side-heading"><span>02 / ЗАМЕТКИ</span><b>1996</b></div>
+        <h3>Что известно</h3>
+        <div id="caseNotes" class="house-notes"><p>Елена Орлова пропала восемь лет назад. Сегодня пришло письмо, подписанное её именем.</p></div>
+      </section>
+      <section class="house-side-card house-save-card">
+        <div class="house-side-heading"><span>03 / СОХРАНЕНИЕ</span><b>LOCAL</b></div>
+        <p id="saveDescription">Игра сохраняется на этом устройстве после каждого решения.</p>
+        <button id="continueButton" class="house-outline-button" type="button">Продолжить с сохранения</button>
+        <button id="restartButton" class="house-danger-button" type="button">Начать расследование заново</button>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="house-footer">
+    <span>ЗА ГРАНЬЮ · ДЕЛО №002</span>
+    <span>Некоторые адреса не стоит искать дважды.</span>
+  </footer>
+</main>
+
+<div class="house-modal" id="evidenceModal" aria-hidden="true">
+  <div class="house-modal-backdrop" data-close-modal></div>
+  <section class="house-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="house-modal-close" type="button" data-close-modal aria-label="Закрыть">×</button>
+    <div class="house-modal-art" id="modalArt"><img id="modalImage" class="house-modal-image" alt="" hidden><span id="modalSymbol">▤</span><small id="modalRef">АРХИВНЫЙ МАТЕРИАЛ</small></div>
+    <div class="eyebrow" id="modalEyebrow">УЛИКА · №001</div>
+    <h2 id="modalTitle">Название улики</h2>
+    <p id="modalDescription"></p>
+    <div class="house-evidence-detail" id="modalDetail"></div>
+    <button class="house-button house-button-primary" type="button" data-close-modal>Вернуться к расследованию</button>
+  </section>
+</div>
+
+<div class="house-modal" id="journalModal" aria-hidden="true">
+  <div class="house-modal-backdrop" data-close-modal></div>
+  <section class="house-modal-dialog house-journal-dialog" role="dialog" aria-modal="true" aria-labelledby="journalTitle">
+    <button class="house-modal-close" type="button" data-close-modal aria-label="Закрыть">×</button>
+    <div class="eyebrow">ДЕЛО №002 · ЛИЧНЫЕ ЗАПИСИ</div>
+    <h2 id="journalTitle">Материалы расследования</h2>
+    <p class="house-journal-intro">Найденные предметы сохраняются здесь. Открывай их повторно и сверяй детали.</p>
+    <div class="house-journal-grid" id="journalGrid"></div>
+    <button class="house-button house-button-primary" type="button" data-close-modal>Закрыть журнал</button>
+  </section>
+</div>
+
+<div class="house-confirm" id="restartConfirm" aria-hidden="true">
+  <div class="house-confirm-card">
+    <div class="eyebrow">ПОДТВЕРЖДЕНИЕ</div>
+    <h2>Начать заново?</h2>
+    <p>Текущий прогресс этого дела будет удалён с устройства. Это действие нельзя отменить.</p>
+    <div class="house-confirm-actions"><button id="cancelRestart" class="house-outline-button" type="button">Остаться</button><button id="confirmRestart" class="house-danger-button" type="button">Удалить прогресс</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud.js"></script>
+<script src="house.js?v=10"></script>
+</body>
+</html>
