@@ -122,66 +122,116 @@ const scenes = {
 
 let state = freshState();
 let audio = null;
-const SOUND_PREF_KEY = "wiw_house_sound_v1";
+const SOUND_PREF_KEY = "wiw_house_sound_v2";
 let soundEnabled = false;
 let currentMood = "station";
+let soundLevels = {ambience:0.72,effects:0.82};
 
-function soundPreference(){
-  try{return localStorage.getItem(SOUND_PREF_KEY)==="on";}catch(_){return false;}
+function readSoundLevels(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(SOUND_PREF_KEY)||"null");
+    if(saved&&typeof saved==="object"){
+      soundLevels.ambience=Math.max(0,Math.min(1,Number(saved.ambience??.72)));
+      soundLevels.effects=Math.max(0,Math.min(1,Number(saved.effects??.82)));
+    }
+  }catch(_){}
+}
+function saveSoundLevels(){
+  try{localStorage.setItem(SOUND_PREF_KEY,JSON.stringify(soundLevels));}catch(_){}
 }
 function setGain(param,value,context){
-  param.setTargetAtTime(Math.max(.0001,value),context.currentTime,.9);
+  param.setTargetAtTime(Math.max(.0001,value),context.currentTime,.25);
 }
 function createNoiseBuffer(context){
   const length=context.sampleRate*5;
   const buffer=context.createBuffer(1,length,context.sampleRate);
-  const data=buffer.getChannelData(0);
-  let last=0;
-  for(let i=0;i<length;i++){
-    const white=Math.random()*2-1;
-    last=last*.985+white*.015;
-    data[i]=last*2.8;
-  }
+  const data=buffer.getChannelData(0);let last=0;
+  for(let i=0;i<length;i++){const white=Math.random()*2-1;last=last*.985+white*.015;data[i]=last*2.8;}
   return buffer;
 }
 function setAmbientMood(mood){
   currentMood=mood||"station";
   if(!audio||!audio.context||audio.context.state!=="running")return;
   const profiles={
-    station:{wind:.22,low:.035,room:.006},
-    terminal:{wind:.16,low:.045,room:.009},
-    room:{wind:.035,low:.025,room:.035},
-    house:{wind:.09,low:.055,room:.018},
-    wall:{wind:.2,low:.045,room:.004},
-    interior:{wind:.018,low:.02,room:.045},
+    station:{wind:.22,low:.035,room:.006},terminal:{wind:.16,low:.045,room:.009},
+    room:{wind:.035,low:.025,room:.035},house:{wind:.09,low:.055,room:.018},
+    wall:{wind:.2,low:.045,room:.004},interior:{wind:.018,low:.02,room:.045},
     fire:{wind:.012,low:.065,room:.025}
   };
   const p=profiles[currentMood]||profiles.station;
-  setGain(audio.windGain.gain,p.wind,audio.context);
-  setGain(audio.lowGain.gain,p.low,audio.context);
-  setGain(audio.roomGain.gain,p.room,audio.context);
+  setGain(audio.windGain.gain,p.wind*soundLevels.ambience,audio.context);
+  setGain(audio.lowGain.gain,p.low*soundLevels.ambience,audio.context);
+  setGain(audio.roomGain.gain,p.room*soundLevels.ambience,audio.context);
+}
+function applySoundLevels(){
+  if(!audio)return;
+  setAmbientMood(currentMood);
+  setGain(audio.effectsGain.gain,soundLevels.effects,audio.context);
 }
 function startAudio(){
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtx)throw new Error("Web Audio API недоступен");
   const context=new AudioCtx();
-  const master=context.createGain();master.gain.value=.8;master.connect(context.destination);
+  const master=context.createGain();master.gain.value=.9;master.connect(context.destination);
+  const ambienceGain=context.createGain();ambienceGain.gain.value=1;ambienceGain.connect(master);
+  const effectsGain=context.createGain();effectsGain.gain.value=soundLevels.effects;effectsGain.connect(master);
   const windSource=context.createBufferSource();windSource.buffer=createNoiseBuffer(context);windSource.loop=true;
   const windFilter=context.createBiquadFilter();windFilter.type="lowpass";windFilter.frequency.value=680;windFilter.Q.value=.45;
   const windGain=context.createGain();windGain.gain.value=.0001;
-  windSource.connect(windFilter);windFilter.connect(windGain);windGain.connect(master);windSource.start();
+  windSource.connect(windFilter);windFilter.connect(windGain);windGain.connect(ambienceGain);windSource.start();
   const lowOsc=context.createOscillator();lowOsc.type="sine";lowOsc.frequency.value=43;
-  const lowGain=context.createGain();lowGain.gain.value=.0001;lowOsc.connect(lowGain);lowGain.connect(master);lowOsc.start();
+  const lowGain=context.createGain();lowGain.gain.value=.0001;lowOsc.connect(lowGain);lowGain.connect(ambienceGain);lowOsc.start();
   const roomOsc=context.createOscillator();roomOsc.type="triangle";roomOsc.frequency.value=57;roomOsc.detune.value=-8;
-  const roomGain=context.createGain();roomGain.gain.value=.0001;roomOsc.connect(roomGain);roomGain.connect(master);roomOsc.start();
-  audio={context,master,windSource,windGain,lowOsc,lowGain,roomOsc,roomGain};
-  return context.resume().then(()=>setAmbientMood(currentMood));
+  const roomGain=context.createGain();roomGain.gain.value=.0001;roomOsc.connect(roomGain);roomGain.connect(ambienceGain);roomOsc.start();
+  audio={context,master,ambienceGain,effectsGain,windSource,windGain,lowOsc,lowGain,roomOsc,roomGain};
+  return context.resume().then(()=>{applySoundLevels();});
 }
 function stopAudio(){
   if(!audio)return;
   const old=audio;audio=null;
   try{old.master.gain.setTargetAtTime(.0001,old.context.currentTime,.12);}catch(_){}
   window.setTimeout(()=>{try{old.context.close();}catch(_){}},500);
+}
+function tone(frequency,duration,wave="sine",volume=.06,delay=0,endFrequency=null){
+  if(!audio||audio.context.state!=="running")return;
+  const c=audio.context,t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
+  o.type=wave;o.frequency.setValueAtTime(frequency,t);
+  if(endFrequency)o.frequency.exponentialRampToValueAtTime(Math.max(1,endFrequency),t+duration);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.001,volume),t+.025);
+  g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  o.connect(g);g.connect(audio.effectsGain);o.start(t);o.stop(t+duration+.03);
+}
+function noiseBurst(duration=.2,volume=.05,filterType="bandpass",frequency=900,delay=0){
+  if(!audio||audio.context.state!=="running")return;
+  const c=audio.context,t=c.currentTime+delay,src=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();
+  src.buffer=createNoiseBuffer(c);filter.type=filterType;filter.frequency.value=frequency;filter.Q.value=.8;
+  gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+.02);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  src.connect(filter);filter.connect(gain);gain.connect(audio.effectsGain);src.start(t);src.stop(t+duration+.03);
+}
+function playSfx(frequency=440,duration=.12,wave="sine"){
+  tone(frequency,duration,wave,.055);
+}
+function playFootsteps(count=3){
+  for(let i=0;i<count;i++){const d=i*.34;noiseBurst(.11,.045,"lowpass",210,d);tone(58,.12,"sine",.035,d);}
+}
+function playDoorCreak(){
+  tone(260,.85,"sawtooth",.025,0,95);noiseBurst(.65,.018,"bandpass",520,.08);
+}
+function playPhoneRing(){
+  for(let i=0;i<3;i++){tone(740,.34,"sine",.055,i*.82);tone(620,.34,"sine",.05,i*.82);noiseBurst(.3,.012,"bandpass",1700,i*.82);}
+}
+function playCassetteHiss(){noiseBurst(1.7,.018,"highpass",2600);tone(120,.9,"sine",.018,.15,90);}
+function playKnocks(){for(let i=0;i<3;i++){tone(92,.12,"triangle",.07,i*.24);noiseBurst(.08,.035,"lowpass",380,i*.24);}}
+function playSceneCue(id){
+  if(!soundEnabled||!audio)return;
+  const cues={
+    arrival:()=>playFootsteps(2),driver:()=>playFootsteps(2),entrance:playDoorCreak,
+    mailbox:playKnocks,phone:playPhoneRing,cassette:playCassetteHiss,
+    passage:()=>playFootsteps(3),elevator:()=>{tone(180,.5,"sine",.04);tone(520,.08,"sine",.025,.58);},
+    apartment:()=>{noiseBurst(.7,.012,"lowpass",420);tone(48,1.1,"sine",.025);},
+    "final-call":playPhoneRing,"fire-versions":()=>{noiseBurst(1.2,.025,"lowpass",300);tone(72,.8,"sine",.04);}
+  };
+  if(cues[id])window.setTimeout(cues[id],180);
 }
 
 function freshState(){
@@ -252,11 +302,11 @@ function playSfx(frequency=440,duration=.12,wave="sine"){
     gain.gain.setValueAtTime(.0001,context.currentTime);
     gain.gain.exponentialRampToValueAtTime(.055,context.currentTime+.018);
     gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+duration);
-    osc.connect(gain);gain.connect(audio.master);osc.start();osc.stop(context.currentTime+duration+.02);
+    osc.connect(gain);gain.connect(audio.effectsGain);osc.start();osc.stop(context.currentTime+duration+.02);
   }catch(error){console.warn("Sound effect unavailable:",error);}
 }
 function addEvidence(id){
-  if(evidence[id] && !state.evidence.includes(id)){state.evidence.push(id);playSfx(660,.2,"sine");}
+  if(evidence[id] && !state.evidence.includes(id)){state.evidence.push(id);tone(660,.2,"sine",.05);}
 }
 function addNote(note){
   if(note && !state.notes.includes(note)) state.notes.push(note);
@@ -273,6 +323,7 @@ function enterScene(id,syncCloud=true){
   if(scene.note) addNote(scene.note);
   persist(syncCloud);
   render();
+  playSceneCue(id);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function foundCount(ids){
@@ -497,14 +548,26 @@ function updateSoundButton(){
   button.setAttribute("aria-pressed",soundEnabled?"true":"false");
   button.removeAttribute("title");
 }
+function syncSoundControls(){
+  const ambience=$("ambienceVolume"),effects=$("effectsVolume");
+  if(ambience)ambience.value=String(Math.round(soundLevels.ambience*100));
+  if(effects)effects.value=String(Math.round(soundLevels.effects*100));
+  const a=$("ambienceValue"),e=$("effectsValue");
+  if(a)a.textContent=Math.round(soundLevels.ambience*100)+"%";
+  if(e)e.textContent=Math.round(soundLevels.effects*100)+"%";
+}
+function changeSoundLevel(type,value){
+  soundLevels[type]=Math.max(0,Math.min(1,Number(value)/100));
+  saveSoundLevels();applySoundLevels();syncSoundControls();
+}
 async function toggleSound(){
   const button=$("soundToggle");
   try{
-    if(soundEnabled){soundEnabled=false;stopAudio();try{localStorage.setItem(SOUND_PREF_KEY,"off");}catch(_){}updateSoundButton();return;}
+    if(soundEnabled){soundEnabled=false;stopAudio();try{localStorage.setItem(SOUND_PREF_KEY,JSON.stringify({...soundLevels,enabled:false}));}catch(_){}updateSoundButton();return;}
     soundEnabled=true;
     if(!audio)await startAudio();else if(audio.context.state!=="running")await audio.context.resume();
-    setAmbientMood(currentMood);playSfx(520,.16,"sine");
-    try{localStorage.setItem(SOUND_PREF_KEY,"on");}catch(_){}
+    applySoundLevels();playSfx(520,.16,"sine");
+    try{localStorage.setItem(SOUND_PREF_KEY,JSON.stringify({...soundLevels,enabled:true}));}catch(_){}
     updateSoundButton();
   }catch(error){
     soundEnabled=false;stopAudio();updateSoundButton();
@@ -519,6 +582,9 @@ $("restartButton").addEventListener("click",showRestart);
 $("cancelRestart").addEventListener("click",hideRestart);
 $("confirmRestart").addEventListener("click",restart);
 $("soundToggle").addEventListener("click",toggleSound);
+readSoundLevels();syncSoundControls();
+$("ambienceVolume").addEventListener("input",event=>changeSoundLevel("ambience",event.target.value));
+$("effectsVolume").addEventListener("input",event=>changeSoundLevel("effects",event.target.value));
 document.querySelectorAll("[data-close-modal]").forEach(el=>el.addEventListener("click",closeModals));
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape"){closeModals();hideRestart();}
