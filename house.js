@@ -213,7 +213,7 @@ function renderInventory(){
 function useSelectedItem(){
   const item=state.selectedItem,scene=state.scene;if(!item)return;
   if(item==="matchbox"&&scene==="wall"){state.flags.hiddenPassage=true;addNote("Спичка выявила скрытый проём за котельной. На косяке метка 4-П.");state.selectedItem=null;enterScene("passage");return;}
-  if(item==="key17"&&scene==="elevator"){state.flags.servicePanel=true;addNote("Ключ 4/17 открыл техническую панель лифта. Внутри — запись о вызове в 02:17.");state.selectedItem=null;addNote("В шахте кто-то стучал после отключения электричества.");}
+  if(item==="key17"&&scene==="elevator"){state.flags.servicePanel=true;addNote("Ключ 4/17 открыл техническую панель лифта. Внутри — запись о вызове в 02:17.");state.selectedItem=null;addNote("В шахте кто-то стучал после отключения электричества.");persist();render();return;}
   else if(item==="matchbox"&&scene==="letters"){state.flags.letterRevealed=true;addNote("Под теплом спички на обугленном краю письма проявились слова: «Не он закрыл дверь»." );state.selectedItem=null;}
   else if(item==="cassette"&&(scene==="fire-versions"||scene==="register")){state.flags.tapeCompared=true;addNote("При повторном прослушивании кассеты слышен второй голос: «Паша, отпусти дверь»." );state.selectedItem=null;}
   else if(item==="key17"&&scene==="mailbox"){state.flags.mailboxLockOpened=true;addNote("Ключ 4/17 отодвинул внутреннюю защёлку почтового ящика.");state.selectedItem=null;}
