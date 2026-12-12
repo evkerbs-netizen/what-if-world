@@ -26,7 +26,11 @@ const evidence = {
   cassette:{title:"Магнитофонная кассета",short:"Голос Павла на записи 1988 года",detail:"На лицевой стороне подпись «Паша. Не стирать». Первые минуты — обычный семейный разговор. Затем слышен голос Павла: «Я не выходил». По возрасту голос звучит старше, чем должен был звучать в 1988 году. В конце записи три коротких удара и один длинный.",symbol:"◖",ref:"МАТЕРИАЛ 016"},
   letters:{title:"Письма Елены",short:"«Не верь первому воспоминанию»",detail:"Последнее письмо датировано ночью пожара: «Если ты снова придёшь, не верь первому воспоминанию. Ты всегда помнишь только дверь. Я помню, кто остался с другой стороны». На нижнем краю листа вдавлено имя, но разобрать его нельзя.",symbol:"✉",ref:"МАТЕРИАЛ 017"},
   negative:{title:"Фотонегатив",short:"Третья фигура в дверном проёме",detail:"Обычная фотография показывает Павла и Елену у подъезда. На негативе видна ещё одна фигура в дверном проёме. Лицо похоже на отражение Павла в лифте. Дата проявки — 17 января 1988 года. Фигура стоит внутри квартиры, а не снаружи.",symbol:"▧",ref:"МАТЕРИАЛ 018"},
-  residentRegister:{title:"Журнал жильцов",short:"Запись о Павле Орлове",detail:"Строка гласит: «Орлов Павел — квартира 17 — выбыл 17.01.1988». В графе причины стоит «пожар». Подпись похожа на почерк самого Павла. На последней странице есть ещё одна пустая строка с сегодняшней датой.",symbol:"▤",ref:"МАТЕРИАЛ 019"}
+  residentRegister:{title:"Журнал жильцов",short:"Запись о Павле Орлове",detail:"Строка гласит: «Орлов Павел — квартира 17 — выбыл 17.01.1988». В графе причины стоит «пожар». Подпись похожа на почерк самого Павла. На последней странице есть ещё одна пустая строка с сегодняшней датой.",symbol:"▤",ref:"МАТЕРИАЛ 019"},
+  shaftLog:{title:"Запись из лифтовой шахты",short:"Вызов после отключения электричества",detail:"Техническая карточка фиксирует вызов лифта в 02:17 — через двадцать семь минут после отключения питания. В графе пассажир записано имя Павла. На обороте: «Из кабины стучали. Дверь снаружи не открывать».",symbol:"▥",ref:"ДОПОЛНЕНИЕ 020"},
+  burnedNote:{title:"Проявившаяся записка",short:"«Не он закрыл дверь»",detail:"Под косым теплом спички проступают слова: «Не он закрыл дверь. Он держал её, пока мы выходили». Почерк Елены. Последняя строка вырвана вместе с нижним краем бумаги.",symbol:"✎",ref:"ДОПОЛНЕНИЕ 021"},
+  recordingLog:{title:"Расшифровка кассеты",short:"Второй голос на записи",detail:"Между ударами слышен второй голос: «Паша, отпусти дверь». Голос принадлежит самому Павлу, но звучит намного старше. На плёнке есть ещё один фрагмент, записанный поверх старой дорожки.",symbol:"◖",ref:"ДОПОЛНЕНИЕ 022"},
+  hiddenPlan:{title:"Схема скрытого прохода",short:"За стеной есть дверь 4-П",detail:"На обороте старой схемы проступает карандашный план узкого коридора за котельной. Он соединяет глухую стену с лестничной клеткой дома №17. У двери пометка: «Не открывать до четырёх ударов».",symbol:"⌖",ref:"ДОПОЛНЕНИЕ 023"}
 };
 
 const imageData = key => {
@@ -81,8 +85,8 @@ const sceneImageFiles = {
 const chapters = [
  {id:1,title:"Глава I · Дорога заканчивается",nodes:["arrival","driver","dispatch","photo","hotel","hotel-record","phone"]},
  {id:2,title:"Глава II · Город помнит иначе",nodes:["morning","archive","mechanic","school","teacher","utility-mail","address"]},
- {id:3,title:"Глава III · Подъезд между домами",nodes:["wall","passage","windows","entrance","mailbox","elevator"]},
- {id:4,title:"Глава IV · Квартира №17",nodes:["apartment","cassette","letters","negative","fire-versions"]},
+ {id:3,title:"Глава III · Подъезд между домами",nodes:["wall","passage","windows","entrance","mailbox","elevator","hidden-passage","service-shaft"]},
+ {id:4,title:"Глава IV · Квартира №17",nodes:["apartment","cassette","letters","negative","fire-versions","burned-note","memory-room"]},
  {id:5,title:"Глава V · Последняя запись",nodes:["dawn-ending","stay-ending","register","final-call","empty-ending","confession"]}
 ];
 
@@ -117,6 +121,10 @@ const scenes = {
  "register":{chapter:5,location:"ПОДВАЛ ДОМА №17",mood:"fire",caption:"ЖУРНАЛ ЖИЛЬЦОВ · ПОСЛЕДНЯЯ СТРАНИЦА",title:"Павел Орлов, квартира 17",text:"<p>В подвале лежит журнал жильцов. В нём указано: «Орлов Павел — квартира 17 — выбыл 17.01.1988». В графе причины стоит «пожар».</p><p>Подпись похожа на почерк самого Павла. На последней странице есть пустая строка с сегодняшней датой. Бумага вокруг неё свежая, будто запись должны сделать в ближайшее время.</p>",evidence:["residentRegister"],note:"В журнале Павел числится выбывшим в день пожара. Подпись похожа на его собственную.",choices:[{id:"go-final-call",label:"Ответить на звонок в пустой диспетчерской",next:"final-call",primary:true}]},
  "final-call":{chapter:5,location:"ПУСТАЯ ДИСПЕТЧЕРСКАЯ",mood:"terminal",caption:"ВХОДЯЩИЙ ЗВОНОК · 02:17",title:"Последний вопрос Елены",text:"<p>Телефон звонит один раз. В трубке голос Елены: «Теперь ты помнишь дверь. Но помнишь ли, кто её закрыл?»</p><p>Павел может положить трубку или назвать имя. На листе перед ним проступает подпись из журнала ЖЭКа, но она всё ещё расплывается.</p>",choices:[]},
  "empty-ending":{chapter:5,location:"АВТОСТАНЦИЯ",mood:"station",caption:"РЕЙС · БЕЗ НОМЕРА",title:"Пустая строка",ending:"empty",text:"<p>Павел уезжает первым автобусом. В списке пассажиров его фамилия напечатана заранее. Напротив стоит дата следующей зимы.</p><p>На обороте билета — адрес дома №17. Водитель проверяет билет, кивает и говорит: «Вы опять опоздали».</p><p>За окном город постепенно исчезает в метели. На месте дома между корпусами виден свет в одном окне.</p><blockquote>В документах нет ошибки. Просто иногда одна и та же поездка повторяется для разных людей.</blockquote>"},
+ "hidden-passage":{chapter:3,location:"ЗА КОТЕЛЬНОЙ",mood:"house",caption:"СКРЫТЫЙ ПРОХОД · 21:17",title:"Дверь 4-П",text:"<p>За тонким слоем штукатурки обнаруживается узкий проём. На косяке выцарапано «4-П». Изнутри тянет мокрой золой.</p><p>На полу следы двух пар обуви. Одна пара уходит вглубь, другая обрывается у порога. На стене знакомым почерком выведено: «Не открывай, пока не услышишь четыре удара».</p><p>Из-за двери доносится один длинный скрип, будто кто-то медленно поворачивает ручку.</p>",evidence:["hiddenPlan"],note:"За глухой стеной найден скрытый проход с меткой 4-П.",choices:[{id:"hidden-enter",label:"Пройти к лестничной клетке",next:"entrance",primary:true},{id:"hidden-retreat",label:"Вернуться к стене",next:"wall"}]},
+ "service-shaft":{chapter:3,location:"ЛЕСТНИЧНАЯ КЛЕТКА",mood:"house",caption:"ТЕХНИЧЕСКАЯ КАРТОЧКА · 02:17",title:"Между этажами",text:"<p>Ключ поворачивается в маленьком техническом замке. За панелью обнаруживается карточка лифта и узкая щель, ведущая к шахте.</p><p>Лифт отключили в 01:50. Но отметка вызова стоит в 02:17 — через двадцать семь минут после отключения. В графе «пассажир» записано одно слово: «Павел».</p><p>Снизу доносится один глухой удар. Затем ещё три — коротких.</p>",evidence:["shaftLog"],note:"Лифт вызывали после отключения электричества. В карточке пассажиром указан Павел.",choices:[{id:"shaft-down",label:"Спуститься к нижней двери шахты",next:"apartment",primary:true},{id:"shaft-back",label:"Закрыть панель и вернуться",next:"elevator"}]},
+ "burned-note":{chapter:4,location:"КОМНАТА ЕЛЕНЫ",mood:"fire",caption:"ОБНАРУЖЕНО · СКРЫТЫЙ ТЕКСТ",title:"Не он закрыл дверь",text:"<p>Спичка медленно гаснет. На обугленном краю письма проступают слова: «Не он закрыл дверь. Он держал её, пока мы выходили».</p><p>Павел перечитывает фразу. Впервые воспоминание о пожаре меняется: он не тянул дверь на себя — он удерживал её открытой.</p><p>Кто-то вырвал последнюю строку. На бумаге остались только два прокола от скрепки.</p>",evidence:["burnedNote"],note:"Скрытая строка письма говорит, что Павел удерживал дверь открытой.",choices:[{id:"burned-compare",label:"Сопоставить записку с тремя версиями пожара",next:"fire-versions",primary:true},{id:"burned-back",label:"Вернуться к письмам",next:"letters"}]},
+ "memory-room":{chapter:4,location:"КОМНАТА ЕЛЕНЫ",mood:"interior",caption:"КАССЕТА · ДОПОЛНИТЕЛЬНЫЙ ФРАГМЕНТ",title:"Голос по ту сторону",text:"<p>Павел прокручивает плёнку назад и сверяет паузы с журналом жильцов. Между ударами слышен второй голос.</p><blockquote>«Паша, отпусти дверь».</blockquote><p>Павел узнаёт собственный голос. Но запись сделана в ночь пожара, когда ему было двенадцать. Голос звучит так, будто говорит взрослый человек, который уже знает, чем всё закончится.</p>",evidence:["recordingLog"],note:"На кассете есть второй голос — взрослый Павел просит отпустить дверь.",choices:[{id:"memory-register",label:"Сопоставить запись с журналом жильцов",next:"register",primary:true},{id:"memory-fire",label:"Вернуться к трём версиям пожара",next:"fire-versions"}]},
  "confession":{chapter:5,location:"ПОДЪЕЗД ДОМА №17",mood:"house",caption:"ДВЕРЬ КВАРТИРЫ · БЕЗ НОМЕРА",title:"Имя на двери",text:"<p>Когда Павел произносит имя, в подъезде загорается свет. На табличке квартиры вместо номера появляется фамилия «Орлов».</p><p>Из-за двери слышится голос Елены: «Теперь можно открыть». Ручка медленно опускается сама, но дверь остаётся закрытой.</p><p>Павел понимает, что может войти — или уйти, пока дверь ещё держит форму.</p>",choices:[{id:"open-door",label:"Открыть дверь и остаться",next:"stay-ending",primary:true},{id:"walk-away",label:"Отойти от двери и уехать",next:"empty-ending"}]}
 };
 
@@ -124,7 +132,7 @@ let state = freshState();
 let audio = null;
 
 function freshState(){
-  return {version:1,scene:"arrival",visited:[],evidence:[],choices:{},flags:{},notes:[],ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  return {version:2,scene:"arrival",visited:[],evidence:[],inventory:[],selectedItem:null,usedItems:[],choices:{},flags:{},notes:[],ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
 }
 function safeState(raw){
   if(!raw || typeof raw!=="object" || Array.isArray(raw)) return null;
@@ -135,7 +143,11 @@ function safeState(raw){
   const choices = raw.choices && typeof raw.choices==="object" && !Array.isArray(raw.choices) ? raw.choices : {};
   const flags = raw.flags && typeof raw.flags==="object" && !Array.isArray(raw.flags) ? raw.flags : {};
   const ending = ["morning","stay","empty"].includes(raw.ending) ? raw.ending : null;
-  return {version:1,scene:raw.scene,visited:[...new Set(visited)],evidence:found,choices,flags,notes:Array.isArray(raw.notes)?raw.notes.filter(x=>typeof x==="string").slice(-20):[],ending,createdAt:raw.createdAt||new Date().toISOString(),updatedAt:raw.updatedAt||new Date().toISOString()};
+  const carry=["key17","matchbox","cassette","letters","negative","utilityBill","mailboxLetter"];
+  const inventory=Array.isArray(raw.inventory)?[...new Set(raw.inventory.filter(id=>carry.includes(id)&&found.includes(id)))]:found.filter(id=>carry.includes(id));
+  const selectedItem=inventory.includes(raw.selectedItem)?raw.selectedItem:null;
+  const usedItems=Array.isArray(raw.usedItems)?[...new Set(raw.usedItems.filter(x=>typeof x==="string"))]:[];
+  return {version:2,scene:raw.scene,visited:[...new Set(visited)],evidence:found,inventory,selectedItem,usedItems,choices,flags,notes:Array.isArray(raw.notes)?raw.notes.filter(x=>typeof x==="string").slice(-30):[],ending,createdAt:raw.createdAt||new Date().toISOString(),updatedAt:raw.updatedAt||new Date().toISOString()};
 }
 function readLocal(){
   try{
@@ -196,6 +208,25 @@ function playSfx(frequency=440,duration=.12,wave="sine"){
 }
 function addEvidence(id){
   if(evidence[id] && !state.evidence.includes(id)){state.evidence.push(id);playSfx(660,.2,"sine");}
+  if(["key17","matchbox","cassette","letters","negative","utilityBill","mailboxLetter"].includes(id) && !state.inventory.includes(id)) state.inventory.push(id);
+}
+function renderInventory(){
+  const list=$("inventoryList"),status=$("inventoryStatus");if(!list)return;list.innerHTML="";
+  $("inventoryCount").textContent=String(state.inventory.length).padStart(2,"0");
+  if(!state.inventory.length) list.innerHTML="<div class=\"house-empty-evidence\">Важные предметы появятся по ходу расследования.</div>";
+  state.inventory.forEach(id=>{const item=evidence[id];if(!item)return;const button=document.createElement("button");button.type="button";button.className="house-inventory-item"+(state.selectedItem===id?" is-selected":"");button.textContent=item.symbol+" · "+item.title;button.addEventListener("click",()=>{state.selectedItem=state.selectedItem===id?null:id;persist(false);renderInventory();});list.appendChild(button);});
+  status.textContent=state.selectedItem?"Выбран предмет: "+evidence[state.selectedItem].title:"Выбери предмет для применения в сцене.";
+  $("useItemButton").disabled=!state.selectedItem;
+}
+function useSelectedItem(){
+  const item=state.selectedItem,scene=state.scene;if(!item)return;
+  if(item==="matchbox"&&scene==="wall"){state.flags.hiddenPassage=true;state.selectedItem=null;enterScene("hidden-passage");return;}
+  if(item==="key17"&&scene==="elevator"){state.flags.servicePanel=true;state.selectedItem=null;enterScene("service-shaft");return;}
+  else if(item==="matchbox"&&scene==="letters"){state.flags.letterRevealed=true;state.selectedItem=null;enterScene("burned-note");return;}
+  else if(item==="cassette"&&(scene==="fire-versions"||scene==="register")){state.flags.tapeCompared=true;state.selectedItem=null;enterScene("memory-room");return;}
+  else if(item==="key17"&&scene==="mailbox"){state.flags.mailboxLockOpened=true;addNote("Ключ 4/17 отодвинул внутреннюю защёлку почтового ящика.");state.selectedItem=null;}
+  else{setStatus("Этот предмет здесь не помогает. Попробуй в другой комнате.");return;}
+  persist();render();
 }
 function addNote(note){
   if(note && !state.notes.includes(note)) state.notes.push(note);
@@ -307,6 +338,10 @@ function renderExtra(id){
   }
   if(state.flags.lastEffect==="locked-register" && id==="fire-versions") addInlineMessage(extra,"Журнал закрыт. Восстанови больше деталей той ночи: осмотри магнитофонную кассету, письма и фотонегатив.");
   if(state.flags.lastEffect==="locked-name" && id==="final-call") addInlineMessage(extra,"Голос ждёт. В твоих материалах пока недостаточно деталей, чтобы назвать имя.");
+  if(id==="wall" && state.inventory.includes("matchbox")) addInlineMessage(extra,"У котельной можно применить спичечный коробок: свет поможет заметить следы на стене.");
+  if(id==="elevator" && state.inventory.includes("key17")) addInlineMessage(extra,"На панели лифта есть технический замок. Бирка ключа указывает на четвёртый этаж.");
+  if(id==="letters" && state.inventory.includes("matchbox")) addInlineMessage(extra,"На обугленном краю письма видны почти невидимые строки. Попробуй применить спичку.");
+  if((id==="fire-versions"||id==="register") && state.inventory.includes("cassette")) addInlineMessage(extra,"Кассету можно прослушать повторно и сопоставить паузы с документами.");
 }
 function addInlineMessage(parent,message){
   const div=document.createElement("div");div.className="house-inline-message";div.textContent=message;parent.appendChild(div);
@@ -376,7 +411,7 @@ function render(){
   $("sceneLocation").textContent=scene.location||"СЕВЕРОГОРСК";
   $("sceneTitle").textContent=scene.title;
   $("sceneText").innerHTML=scene.text;
-  renderArt(scene);renderExtra(state.scene);renderChoices(state.scene);renderEvidence();renderNotes();renderProgress();
+  renderArt(scene);renderExtra(state.scene);renderChoices(state.scene);renderEvidence();renderInventory();renderNotes();renderProgress();
   $("continueButton").disabled=state.visited.length===0;
   if(scene.ending){
     const endingLabels={morning:"ФИНАЛ 01 · УТРО",stay:"ФИНАЛ 02 · ОСТАТЬСЯ",empty:"ФИНАЛ 03 · ПУСТАЯ СТРОКА"};
@@ -454,6 +489,7 @@ $("restartButton").addEventListener("click",showRestart);
 $("cancelRestart").addEventListener("click",hideRestart);
 $("confirmRestart").addEventListener("click",restart);
 $("soundToggle").addEventListener("click",toggleSound);
+$("useItemButton").addEventListener("click",useSelectedItem);
 document.querySelectorAll("[data-close-modal]").forEach(el=>el.addEventListener("click",closeModals));
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape"){closeModals();hideRestart();}
