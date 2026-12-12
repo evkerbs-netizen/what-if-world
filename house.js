@@ -124,7 +124,7 @@ let state = freshState();
 let audio = null;
 
 function freshState(){
-  return {version:1,scene:"arrival",visited:[],evidence:[],choices:{},flags:{},notes:[],ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  return {version:2,scene:"arrival",visited:[],evidence:[],inventory:[],selectedItem:null,usedItems:[],choices:{},flags:{},notes:[],ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
 }
 function safeState(raw){
   if(!raw || typeof raw!=="object" || Array.isArray(raw)) return null;
@@ -135,7 +135,11 @@ function safeState(raw){
   const choices = raw.choices && typeof raw.choices==="object" && !Array.isArray(raw.choices) ? raw.choices : {};
   const flags = raw.flags && typeof raw.flags==="object" && !Array.isArray(raw.flags) ? raw.flags : {};
   const ending = ["morning","stay","empty"].includes(raw.ending) ? raw.ending : null;
-  return {version:1,scene:raw.scene,visited:[...new Set(visited)],evidence:found,choices,flags,notes:Array.isArray(raw.notes)?raw.notes.filter(x=>typeof x==="string").slice(-20):[],ending,createdAt:raw.createdAt||new Date().toISOString(),updatedAt:raw.updatedAt||new Date().toISOString()};
+  const carry=["key17","matchbox","cassette","letters","negative","utilityBill","mailboxLetter"];
+  const inventory=Array.isArray(raw.inventory)?[...new Set(raw.inventory.filter(id=>carry.includes(id)&&found.includes(id)))]:found.filter(id=>carry.includes(id));
+  const selectedItem=inventory.includes(raw.selectedItem)?raw.selectedItem:null;
+  const usedItems=Array.isArray(raw.usedItems)?[...new Set(raw.usedItems.filter(x=>typeof x==="string"))]:[];
+  return {version:2,scene:raw.scene,visited:[...new Set(visited)],evidence:found,inventory,selectedItem,usedItems,choices,flags,notes:Array.isArray(raw.notes)?raw.notes.filter(x=>typeof x==="string").slice(-30):[],ending,createdAt:raw.createdAt||new Date().toISOString(),updatedAt:raw.updatedAt||new Date().toISOString()};
 }
 function readLocal(){
   try{
@@ -196,6 +200,25 @@ function playSfx(frequency=440,duration=.12,wave="sine"){
 }
 function addEvidence(id){
   if(evidence[id] && !state.evidence.includes(id)){state.evidence.push(id);playSfx(660,.2,"sine");}
+  if(["key17","matchbox","cassette","letters","negative","utilityBill","mailboxLetter"].includes(id) && !state.inventory.includes(id)) state.inventory.push(id);
+}
+function renderInventory(){
+  const list=$("inventoryList"),status=$("inventoryStatus");if(!list)return;list.innerHTML="";
+  $("inventoryCount").textContent=String(state.inventory.length).padStart(2,"0");
+  if(!state.inventory.length) list.innerHTML="<div class=\"house-empty-evidence\">Важные предметы появятся по ходу расследования.</div>";
+  state.inventory.forEach(id=>{const item=evidence[id];if(!item)return;const button=document.createElement("button");button.type="button";button.className="house-inventory-item"+(state.selectedItem===id?" is-selected":"");button.textContent=item.symbol+" · "+item.title;button.addEventListener("click",()=>{state.selectedItem=state.selectedItem===id?null:id;persist(false);renderInventory();});list.appendChild(button);});
+  status.textContent=state.selectedItem?"Выбран предмет: "+evidence[state.selectedItem].title:"Выбери предмет для применения в сцене.";
+  $("useItemButton").disabled=!state.selectedItem;
+}
+function useSelectedItem(){
+  const item=state.selectedItem,scene=state.scene;if(!item)return;
+  if(item==="matchbox"&&scene==="wall"){state.flags.hiddenPassage=true;addNote("Спичка выявила скрытый проём за котельной. На косяке метка 4-П.");state.selectedItem=null;enterScene("passage");return;}
+  if(item==="key17"&&scene==="elevator"){state.flags.servicePanel=true;addNote("Ключ 4/17 открыл техническую панель лифта. Внутри — запись о вызове в 02:17.");state.selectedItem=null;addNote("В шахте кто-то стучал после отключения электричества.");}
+  else if(item==="matchbox"&&scene==="letters"){state.flags.letterRevealed=true;addNote("Под теплом спички на обугленном краю письма проявились слова: «Не он закрыл дверь»." );state.selectedItem=null;}
+  else if(item==="cassette"&&(scene==="fire-versions"||scene==="register")){state.flags.tapeCompared=true;addNote("При повторном прослушивании кассеты слышен второй голос: «Паша, отпусти дверь»." );state.selectedItem=null;}
+  else if(item==="key17"&&scene==="mailbox"){state.flags.mailboxLockOpened=true;addNote("Ключ 4/17 отодвинул внутреннюю защёлку почтового ящика.");state.selectedItem=null;}
+  else{setStatus("Этот предмет здесь не помогает. Попробуй в другой комнате.");return;}
+  persist();render();
 }
 function addNote(note){
   if(note && !state.notes.includes(note)) state.notes.push(note);
@@ -376,7 +399,7 @@ function render(){
   $("sceneLocation").textContent=scene.location||"СЕВЕРОГОРСК";
   $("sceneTitle").textContent=scene.title;
   $("sceneText").innerHTML=scene.text;
-  renderArt(scene);renderExtra(state.scene);renderChoices(state.scene);renderEvidence();renderNotes();renderProgress();
+  renderArt(scene);renderExtra(state.scene);renderChoices(state.scene);renderEvidence();renderInventory();renderNotes();renderProgress();
   $("continueButton").disabled=state.visited.length===0;
   if(scene.ending){
     const endingLabels={morning:"ФИНАЛ 01 · УТРО",stay:"ФИНАЛ 02 · ОСТАТЬСЯ",empty:"ФИНАЛ 03 · ПУСТАЯ СТРОКА"};
@@ -454,6 +477,7 @@ $("restartButton").addEventListener("click",showRestart);
 $("cancelRestart").addEventListener("click",hideRestart);
 $("confirmRestart").addEventListener("click",restart);
 $("soundToggle").addEventListener("click",toggleSound);
+$("useItemButton").addEventListener("click",useSelectedItem);
 document.querySelectorAll("[data-close-modal]").forEach(el=>el.addEventListener("click",closeModals));
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape"){closeModals();hideRestart();}
