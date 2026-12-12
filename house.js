@@ -338,6 +338,10 @@ function renderExtra(id){
   }
   if(state.flags.lastEffect==="locked-register" && id==="fire-versions") addInlineMessage(extra,"Журнал закрыт. Восстанови больше деталей той ночи: осмотри магнитофонную кассету, письма и фотонегатив.");
   if(state.flags.lastEffect==="locked-name" && id==="final-call") addInlineMessage(extra,"Голос ждёт. В твоих материалах пока недостаточно деталей, чтобы назвать имя.");
+  if(id==="wall" && state.inventory.includes("matchbox")) addInlineMessage(extra,"У котельной можно применить спичечный коробок: свет поможет заметить следы на стене.");
+  if(id==="elevator" && state.inventory.includes("key17")) addInlineMessage(extra,"На панели лифта есть технический замок. Бирка ключа указывает на четвёртый этаж.");
+  if(id==="letters" && state.inventory.includes("matchbox")) addInlineMessage(extra,"На обугленном краю письма видны почти невидимые строки. Попробуй применить спичку.");
+  if((id==="fire-versions"||id==="register") && state.inventory.includes("cassette")) addInlineMessage(extra,"Кассету можно прослушать повторно и сопоставить паузы с документами.");
 }
 function addInlineMessage(parent,message){
   const div=document.createElement("div");div.className="house-inline-message";div.textContent=message;parent.appendChild(div);
