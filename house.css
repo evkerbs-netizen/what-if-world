@@ -168,3 +168,7 @@
 }
 .house-scene-art.mood-wall .house-art-building,
 .house-scene-art.mood-wall .house-art-glow{display:none}
+
+
+/* Inventory panel */
+.house-inventory-list{display:grid;gap:7px;margin:14px 0}.house-inventory-item{width:100%;padding:10px;border:1px solid #ffffff20;background:#0a1118;color:#c5cbd0;text-align:left;cursor:pointer;font-size:11px}.house-inventory-item.is-selected{border-color:#d5b779;background:#d5b77912;color:#f0dfbd}.house-inventory-status{font-size:10px!important;line-height:1.55;color:#aab7c0!important}.house-use-item{width:100%;padding:11px 13px;border:1px solid #b9975d88;background:#b9975d14;color:#e3c991;font:11px system-ui;cursor:pointer}.house-use-item:disabled{opacity:.42;cursor:not-allowed}.house-inventory-card{border-color:#b9975d44}
