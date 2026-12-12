@@ -54,7 +54,7 @@ Object.entries(evidenceImageFiles).forEach(([id,file]) => { if (evidence[id]) ev
 const sceneImageFiles = {
   arrival:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",driver:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
   dispatch:"assets/last-train/last-train/photos/03_dispatch_room.jpg",photo:"assets/last-train/last-train/photos/03_dispatch_room.jpg",
-  hotel:null,"hotel-record":null,phone:null,morning:null,archive:"C7A8AFA0-97D2-4842-B4B3-C15874528400",mechanic:"0E11AF21-BEED-4BB5-BA64-5D8C91933C0B",
+  hotel:null,"hotel-record":null,phone:null,morning:null,archive:"C7A8AFA0-97D2-4842-B4B3-C15874528400",mechanic:"0E11AF21-F8ED-4EF6-97E2-8DDDCFFD3EC3",
   school:null,teacher:null,"utility-mail":null,address:"C7A8AFA0-97D2-4842-B4B3-C15874528400",wall:null,
   passage:"C25713A7-D3C1-4B91-AED0-D8A8A1A98194",windows:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",
   entrance:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",mailbox:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",elevator:null,
