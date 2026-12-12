@@ -49,7 +49,7 @@ const imageData = key => {
   if(key.startsWith("ev.")) return "assets/house/evidence/" + key.slice(3) + ".webp";
   return "";
 };
-const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register",burnedNote:"burned-note",burnedNote:"burned-note"};
+const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register",burnedNote:"burned-note"};
 Object.entries(evidenceImageFiles).forEach(([id,file]) => { if (evidence[id]) evidence[id].image = "ev." + file; });
 const sceneImageFiles = {
   arrival:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
