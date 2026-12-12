@@ -447,7 +447,7 @@ function toggleSound(){
   }catch(error){console.warn("Audio unavailable:",error);button.textContent="Звук недоступен";}
 }
 
-$("journalButton").addEventListener("click",()=>{renderJournal();openModal("journalModal");});
+
 $("allEvidenceButton").addEventListener("click",()=>{renderJournal();openModal("journalModal");});
 $("continueButton").addEventListener("click",()=>{if(!resume())setStatus("Сохранение пока не найдено.");});
 $("restartButton").addEventListener("click",showRestart);
