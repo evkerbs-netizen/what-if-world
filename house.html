@@ -69,13 +69,18 @@
         <p class="house-inventory-status" id="inventoryStatus">Выбери предмет для применения в сцене.</p>
         <button id="useItemButton" class="house-use-item" type="button" disabled>Применить выбранный предмет</button>
       </section>
+      <section class="house-side-card house-quests-card">
+        <div class="house-side-heading"><span>03 / ПОБОЧНЫЕ ДЕЛА</span><b>03</b></div>
+        <h3>Дополнительные расследования</h3>
+        <div id="sideCaseList" class="house-side-case-list"></div>
+      </section>
       <section class="house-side-card house-notes-card">
-        <div class="house-side-heading"><span>03 / ЗАМЕТКИ</span><b>1996</b></div>
+        <div class="house-side-heading"><span>04 / ЗАМЕТКИ</span><b>1996</b></div>
         <h3>Что известно</h3>
         <div id="caseNotes" class="house-notes"><p>Елена Орлова пропала восемь лет назад. Сегодня пришло письмо, подписанное её именем.</p></div>
       </section>
       <section class="house-side-card house-save-card">
-        <div class="house-side-heading"><span>04 / СОХРАНЕНИЕ</span><b>LOCAL</b></div>
+        <div class="house-side-heading"><span>05 / СОХРАНЕНИЕ</span><b>LOCAL</b></div>
         <p id="saveDescription">Игра сохраняется на этом устройстве после каждого решения.</p>
         <button id="continueButton" class="house-outline-button" type="button">Продолжить с сохранения</button>
         <button id="restartButton" class="house-danger-button" type="button">Начать расследование заново</button>
@@ -125,6 +130,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="cloud.js"></script>
-<script src="house.js?v=11"></script>
+<script src="house.js?v=12"></script>
 </body>
 </html>
