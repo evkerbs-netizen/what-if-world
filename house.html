@@ -17,6 +17,15 @@
     <div class="house-top-actions">
       <a class="house-nav-link" href="archive.html">← В архив</a>
       <button class="house-quiet-button" id="soundToggle" type="button" aria-pressed="false" aria-label="Включить или выключить звук">Звук: выкл.</button>
+      <details class="house-sound-settings">
+        <summary aria-label="Настройки громкости">Настройки</summary>
+        <div class="house-sound-panel">
+          <label for="ambienceVolume"><span>Атмосфера</span><output id="ambienceValue">72%</output></label>
+          <input id="ambienceVolume" type="range" min="0" max="100" value="72">
+          <label for="effectsVolume"><span>Эффекты</span><output id="effectsValue">82%</output></label>
+          <input id="effectsVolume" type="range" min="0" max="100" value="82">
+        </div>
+      </details>
     </div>
   </div>
 </header>
@@ -117,6 +126,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="cloud.js"></script>
-<script src="house.js?v=13"></script>
+<script src="house.js?v=14"></script>
 </body>
 </html>
