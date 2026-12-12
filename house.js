@@ -211,25 +211,81 @@ function noiseBurst(duration=.2,volume=.05,filterType="bandpass",frequency=900,d
 function playSfx(frequency=440,duration=.12,wave="sine"){
   tone(frequency,duration,wave,.055);
 }
-function playFootsteps(count=3){
-  for(let i=0;i<count;i++){const d=i*.34;noiseBurst(.11,.045,"lowpass",210,d);tone(58,.12,"sine",.035,d);}
+function playFootsteps(count=3,pace=.43){
+  if(!audio||audio.context.state!=="running")return;
+  for(let i=0;i<count;i++){
+    const d=i*pace,side=i%2;
+    noiseBurst(.16,.035,"lowpass",side?175:235,d);
+    noiseBurst(.045,.018,"highpass",1150,d+.012);
+    tone(side?54:62,.19,"sine",.028,d,side?43:48);
+    // A short wooden resonance makes each step feel like it lands on a real floor.
+    tone(side?118:142,.12,"triangle",.012,d+.025,side?82:96);
+  }
+}
+function playFloorCreak(){
+  tone(178,.42,"sawtooth",.012,0,112);
+  tone(91,.55,"triangle",.018,.04,66);
+  noiseBurst(.32,.012,"bandpass",430,.06);
+  tone(245,.18,"sine",.009,.28,185);
 }
 function playDoorCreak(){
-  tone(260,.85,"sawtooth",.025,0,95);noiseBurst(.65,.018,"bandpass",520,.08);
+  // Heavy latch, wood movement, then the hinge slowly settling.
+  noiseBurst(.075,.05,"bandpass",780,0);
+  tone(74,.2,"triangle",.055,.035,48);
+  tone(310,1.05,"sawtooth",.018,.12,78);
+  tone(156,.9,"triangle",.015,.16,61);
+  noiseBurst(.72,.016,"bandpass",510,.18);
+  noiseBurst(.12,.045,"lowpass",155,1.02);
+}
+function playBellStrike(delay=0){
+  tone(1046,.48,"sine",.045,delay,1010);
+  tone(1320,.58,"sine",.035,delay+.008,1270);
+  tone(2093,.34,"sine",.014,delay+.015,2010);
+  tone(520,.42,"triangle",.018,delay+.02,490);
+  noiseBurst(.055,.012,"highpass",3600,delay);
 }
 function playPhoneRing(){
-  for(let i=0;i<3;i++){tone(740,.34,"sine",.055,i*.82);tone(620,.34,"sine",.05,i*.82);noiseBurst(.3,.012,"bandpass",1700,i*.82);}
+  // Old electromechanical double bell with a brief pause between rings.
+  [0,1.05,3.15].forEach(d=>{
+    playBellStrike(d);
+    playBellStrike(d+.19);
+    noiseBurst(.24,.009,"bandpass",1850,d+.03);
+  });
 }
-function playCassetteHiss(){noiseBurst(1.7,.018,"highpass",2600);tone(120,.9,"sine",.018,.15,90);}
-function playKnocks(){for(let i=0;i<3;i++){tone(92,.12,"triangle",.07,i*.24);noiseBurst(.08,.035,"lowpass",380,i*.24);}}
+function playCassetteHiss(){
+  noiseBurst(2.2,.022,"highpass",3100);
+  noiseBurst(1.8,.009,"bandpass",1250,.12);
+  tone(58,1.9,"sine",.014,.08,54);
+  tone(121,.7,"triangle",.008,.55,117);
+  // Brief tape transport clicks.
+  noiseBurst(.025,.025,"highpass",4200,.04);
+  noiseBurst(.025,.022,"highpass",3900,1.72);
+}
+function playKnocks(){
+  [0,.31,.62,1.18].forEach((d,i)=>{
+    tone(i===3?78:96,.16,"triangle",.055,d,i===3?52:69);
+    noiseBurst(.09,.032,"lowpass",i===3?260:410,d);
+    tone(185,.08,"sine",.012,d+.025,130);
+  });
+}
 function playSceneCue(id){
   if(!soundEnabled||!audio)return;
   const cues={
-    arrival:()=>playFootsteps(2),driver:()=>playFootsteps(2),entrance:playDoorCreak,
-    mailbox:playKnocks,phone:playPhoneRing,cassette:playCassetteHiss,
-    passage:()=>playFootsteps(3),elevator:()=>{tone(180,.5,"sine",.04);tone(520,.08,"sine",.025,.58);},
-    apartment:()=>{noiseBurst(.7,.012,"lowpass",420);tone(48,1.1,"sine",.025);},
-    "final-call":playPhoneRing,"fire-versions":()=>{noiseBurst(1.2,.025,"lowpass",300);tone(72,.8,"sine",.04);}
+    arrival:()=>playFootsteps(2,.52),
+    driver:()=>playFootsteps(2,.48),
+    hotel:()=>playFootsteps(3,.5),
+    "hotel-record":playFloorCreak,
+    phone:playPhoneRing,
+    entrance:playDoorCreak,
+    mailbox:playKnocks,
+    passage:()=>{playFootsteps(4,.39);window.setTimeout(playFloorCreak,520);},
+    elevator:()=>{tone(148,.7,"sine",.035,0,92);noiseBurst(.5,.018,"bandpass",260,.12);tone(620,.09,"sine",.025,.76);},
+    apartment:()=>{playFloorCreak();window.setTimeout(playDoorCreak,420);},
+    cassette:playCassetteHiss,
+    letters:()=>{noiseBurst(.55,.012,"highpass",2400);noiseBurst(.08,.018,"bandpass",720,.62);},
+    negative:()=>{noiseBurst(.8,.014,"highpass",1900);tone(42,.9,"sine",.018,.08,36);},
+    "final-call":()=>{playBellStrike(0);},
+    "fire-versions":()=>{noiseBurst(1.8,.024,"lowpass",260);tone(68,1.2,"sine",.035,0,49);noiseBurst(.7,.014,"bandpass",680,.4);}
   };
   if(cues[id])window.setTimeout(cues[id],180);
 }
