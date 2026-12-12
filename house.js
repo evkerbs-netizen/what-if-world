@@ -107,7 +107,7 @@ const scenes = {
  "entrance":{chapter:3,location:"ПОДЪЕЗД ДОМА №17",mood:"house",caption:"ВНУТРИ · 21:31",title:"Почтовые ящики",text:"<p>В подъезде пахнет мокрой штукатуркой и угольной пылью. На ящиках фамилии жильцов написаны разными чернилами. Один ящик заклеен газетой за январь 1988 года.</p><p>Под газетой виден край конверта с почерком Елены. На лестничной площадке тихо тикают часы, хотя их стрелки не двигаются.</p>",choices:[{id:"inspect-mailboxes",label:"Осмотреть заклеенный ящик №17",next:"mailbox",primary:true}]},
  "mailbox":{chapter:3,location:"ПОЧТОВЫЕ ЯЩИКИ",mood:"house",caption:"ЯЩИК №17 · 21:35",title:"Почта, которая ждала восемь лет",text:"<p>За газетой находится конверт, подписанный «Павлу». Внутри записка: «Если ты нашёл этот ящик, значит, подъезд снова открылся. Ключ не потеряй».</p><p>В ящике лежит латунный ключ с алюминиевой биркой. На ней выбито «4/17», а на обратной стороне — «не лифт».</p>",evidence:["mailboxLetter"],note:"В ящике №17 лежали записка для Павла и ключ с биркой «4/17».",puzzle:"mailbox",choices:[]},
  "elevator":{chapter:3,location:"ЛИФТОВАЯ КАБИНА",mood:"house",caption:"МЕЖДУ ЭТАЖАМИ · 21:47",title:"Пятый этаж",text:"<p>Лифт не работает, но двери открываются. На панели четыре кнопки. Кнопка «4» продавлена и не возвращается.</p><p>В зеркале кабины Павел видит за спиной женщину в зимнем пальто. Когда он оборачивается, кабина пуста. Лифт останавливается между этажами, и над дверью загорается цифра «5», которой нет на панели.</p>",evidence:["key17"],note:"Ключ с биркой «4/17» не предназначен для лифта. В зеркале Павел увидел женскую фигуру.",choices:[{id:"exit-elevator",label:"Выйти на этаже, которого нет на панели",next:"apartment",primary:true}]},
- "apartment":{chapter:4,location:"КВАРТИРА №17",mood:"interior",caption:"ЧЕТВЁРТЫЙ ЭТАЖ · БЕЗ ВРЕМЕНИ",title:"Две чашки на столе",text:"<p>За дверью обычная двухкомнатная квартира конца восьмидесятых. На кухне остывший чайник, на столе две чашки, в коридоре детские сапоги.</p><p>Пыль лежит ровным слоем, кроме двух дорожек от двери к комнате. Одна пара следов маленькая, другая — взрослая. На холодильнике висит обгоревший детский рисунок.</p><p>В комнате Елены стоит магнитофон. На столе лежат письма, аккуратно перевязанные ниткой.</p>",evidence:["drawing"],note:"Квартира выглядит обжитой, но следы на пыли не совпадают по возрасту. Здесь сохранились вещи Елены.",choices:[{id:"play-cassette",label:"Включить магнитофон на кухне",next:"cassette",primary:true},{id:"open-letters",label:"Сначала прочитать письма Елены",next:"letters"}]},
+ "apartment":{chapter:4,location:"КВАРТИРА №17",mood:"interior",caption:"ЧЕТВЁРТЫЙ ЭТАЖ · БЕЗ ВРЕМЕНИ",title:"Две чашки на столе",text:"<p>За дверью обычная двухкомнатная квартира конца восьмидесятых. На кухне остывший чайник, на столе две чашки, в коридоре детские сапоги.</p><p>Пыль лежит ровным слоем, кроме двух дорожек от двери к комнате. Одна пара следов маленькая, другая — взрослая. На холодильнике висит обгоревший детский рисунок.</p><p>В комнате Елены стоит магнитофон. На столе лежат письма, аккуратно перевязанные ниткой. Не торопись: осмотри комнату, прежде чем что-либо трогать.</p>",note:"Квартира выглядит обжитой, но следы на пыли не совпадают по возрасту. Здесь сохранились вещи Елены.",choices:[]},
  "cassette":{chapter:4,location:"КУХНЯ КВАРТИРЫ №17",mood:"interior",caption:"МАГНИТОФОН · СТОРОНА А",title:"«Я не выходил»",text:"<p>На лицевой стороне кассеты написано «Паша. Не стирать». Первые минуты — обычный семейный разговор: Елена просит брата закрыть окно.</p><p>Потом звучит голос Павла: «Я не выходил». Он произносит фразу спокойно, будто отвечает на давно заданный вопрос. Голос звучит старше, чем должен был звучать в 1988 году.</p><p>В самом конце слышны три коротких удара и один длинный — тот самый ритм, что был в телефонной трубке.</p>",evidence:["cassette","signal"],note:"В конце кассеты повторяется телефонный ритм. На записи звучит голос Павла, который он не помнит.",choices:[{id:"read-letters-after-tape",label:"Проверить письма в комнате Елены",next:"letters",primary:true}]},
  "letters":{chapter:4,location:"КОМНАТА ЕЛЕНЫ",mood:"interior",caption:"ПИСЬМО · 17 ЯНВАРЯ 1988",title:"Не верь первому воспоминанию",text:"<p>В ящике стола лежат письма Елены. Последнее датировано ночью пожара.</p><blockquote>«Если ты снова придёшь, не верь первому воспоминанию. Ты всегда помнишь только дверь. Я помню, кто остался с другой стороны».</blockquote><p>На нижнем краю листа вдавлено имя, но разобрать его нельзя. От бумаги пахнет дымом, хотя следов огня в комнате нет.</p>",evidence:["letters"],note:"Елена просит Павла не доверять первому воспоминанию о пожаре. Ключевая деталь — дверь и человек по другую сторону.",choices:[{id:"inspect-negative",label:"Осмотреть семейную фотографию и негатив",next:"negative",primary:true}]},
  "negative":{chapter:4,location:"КОМНАТА ЕЛЕНЫ",mood:"interior",caption:"ФОТОНЕГАТИВ · 17.01.1988",title:"Третья фигура",text:"<p>На семейной фотографии Павел и Елена стоят у подъезда. За их спинами — пустая лестничная площадка. На негативе видна ещё одна фигура в дверном проёме.</p><p>Лицо похоже на отражение Павла в лифте. Фигура стоит внутри квартиры, а не снаружи. Дата проявки — 17 января 1988 года.</p>",evidence:["negative"],note:"Негатив показывает третью фигуру в дверном проёме. Она похожа на Павла.",choices:[{id:"compare-fire-records",label:"Сопоставить три версии пожара",next:"fire-versions",primary:true}]},
@@ -390,6 +390,14 @@ function canOpenRegister(){
   return state.evidence.length>=8 || core;
 }
 function getChoices(id){
+  if(id==="apartment"){
+    const inspected=state.flags.apartmentInspected||[];
+    if(inspected.length<4) return [];
+    return [
+      {id:"play-cassette",label:"Включить магнитофон на кухне",note:"Теперь можно проверить запись",next:"cassette",primary:true},
+      {id:"open-letters",label:"Прочитать письма Елены",note:"Сначала восстановить её версию событий",next:"letters"}
+    ];
+  }
   if(id==="phone") return [
     {id:"rhythm-right",label:"Три коротких удара · один длинный",note:"Повторить последовательность из телефонной трубки",next:"morning",primary:true},
     {id:"rhythm-wrong",label:"Два коротких удара · два длинных",note:"Попробовать другую последовательность",effect:"wrong-phone"}
@@ -450,6 +458,21 @@ function handleChoice(choice){
 function renderExtra(id){
   const scene=scenes[id],extra=$("sceneExtra");
   extra.innerHTML="";
+  if(id==="apartment"){
+    const inspected=state.flags.apartmentInspected||[];
+    const names={window:"Окно",table:"Стол и чашки",cabinet:"Шкаф",floor:"Следы на полу"};
+    const panel=document.createElement("div");panel.className="house-inspection-panel";
+    const head=document.createElement("div");head.className="house-inspection-head";
+    head.innerHTML="<span>ОСМОТР КВАРТИРЫ</span><b>"+inspected.length+" / 4</b>";panel.appendChild(head);
+    const progress=document.createElement("div");progress.className="house-inspection-progress";progress.innerHTML="<i style=\"width:"+Math.round(inspected.length/4*100)+"%\"></i>";panel.appendChild(progress);
+    const detail=document.createElement("p");detail.className="house-inspection-detail";
+    detail.textContent=state.flags.apartmentLastText||"Нажми на отмеченные предметы на изображении. Каждый осмотр добавит новую деталь в дело.";
+    panel.appendChild(detail);
+    const list=document.createElement("div");list.className="house-inspection-list";
+    Object.entries(names).forEach(([key,name])=>{const item=document.createElement("span");item.className=inspected.includes(key)?"found":"";item.textContent=(inspected.includes(key)?"✓ ":"○ ")+name;list.appendChild(item);});
+    panel.appendChild(list);extra.appendChild(panel);
+    if(inspected.length<4)addInlineMessage(extra,"Осмотри все четыре объекта. Выбор дальнейшего действия откроется после полного осмотра.");
+  }
   if(id==="phone"){
     const p=document.createElement("div");p.className="house-puzzle-status";
     p.innerHTML="<span>ЗВУКОВАЯ ПОСЛЕДОВАТЕЛЬНОСТЬ</span><b>ЗАПИСЬ ДОСТУПНА</b>";
@@ -515,10 +538,46 @@ function renderArt(scene){
   const labels={station:"Заснеженная улица северного города",terminal:"Старая автостанция",room:"Интерьер гостиницы",house:"Тёмный подъезд между домами",wall:"Глухая стена между корпусами",interior:"Квартира конца восьмидесятых",fire:"Архив после пожара"};
   art.setAttribute("aria-label",labels[visualMood]||"Северогорск, январь 1996 года");
   const photo=$("scenePhoto");
+  const isApartmentInspection=state.scene==="apartment";
   const imageKey=Object.prototype.hasOwnProperty.call(sceneImageFiles,state.scene)?sceneImageFiles[state.scene]:null;
   const source=imageKey?(imageKey.startsWith("ev.")?imageData(imageKey):(imageKey.startsWith("assets/")?imageData("asset."+imageKey):imageData("loc."+imageKey))):"";
-  if(photo){photo.hidden=!source;photo.alt=labels[visualMood]||"Северогорск, январь 1996 года";if(source)photo.src=source;else photo.removeAttribute("src");}
-  art.classList.toggle("has-photo",!!source);
+  if(photo){photo.hidden=isApartmentInspection||!source;photo.alt=labels[visualMood]||"Северогорск, январь 1996 года";if(source&&!isApartmentInspection)photo.src=source;else photo.removeAttribute("src");}
+  art.classList.toggle("has-photo",!!source&&!isApartmentInspection);
+  art.classList.toggle("is-inspection",isApartmentInspection);
+  renderInspectionHotspots(isApartmentInspection);
+}
+const apartmentObjects={
+  window:{label:"Окно",x:24,y:39,detail:"За стеклом нет двора. Только отражение комнаты — и силуэт, который стоит чуть позади Павла. Когда он отступает, силуэт остаётся на месте."},
+  table:{label:"Стол и чашки",x:51,y:77,detail:"На столе две чашки. Одна покрыта пылью, вторая ещё тёплая. На блюдце заметен свежий влажный круг — кто-то пил чай совсем недавно."},
+  cabinet:{label:"Шкаф",x:77,y:39,detail:"В нижнем ящике лежит обгоревший детский рисунок. На нём дом №17 и три фигуры у двери. Лицо одного человека зачёркнуто."},
+  floor:{label:"Следы на полу",x:51,y:92,detail:"В пыли две дорожки следов: маленькие шаги идут к комнате, взрослые — от двери к кухне. Обратных следов нет. Значит, кто-то вошёл, но не вышел."}
+};
+function inspectApartmentObject(key){
+  if(state.scene!=="apartment"||!apartmentObjects[key])return;
+  const inspected=state.flags.apartmentInspected||(state.flags.apartmentInspected=[]);
+  if(inspected.includes(key))return;
+  inspected.push(key);
+  state.flags.apartmentLastText=apartmentObjects[key].detail;
+  if(key==="cabinet")addEvidence("drawing");
+  addNote("Квартира №17 · "+apartmentObjects[key].label+": "+apartmentObjects[key].detail);
+  if(inspected.length===4)addNote("Осмотр квартиры завершён. Теперь можно решить, с чего продолжить: с кассеты или писем Елены.");
+  persist();render();
+  if(soundEnabled&&audio){if(key==="cabinet")playDoorCreak();else if(key==="floor")playFootsteps(2,.3);else noiseBurst(.16,.012,"bandpass",key==="window"?1500:700);}
+}
+function renderInspectionHotspots(active){
+  const layer=$("inspectionLayer");if(!layer)return;
+  layer.innerHTML="";layer.hidden=!active;if(!active)return;
+  const inspected=state.flags.apartmentInspected||[];
+  Object.entries(apartmentObjects).forEach(([key,item])=>{
+    const button=document.createElement("button");button.type="button";
+    button.className="house-hotspot"+(inspected.includes(key)?" is-found":"");
+    button.style.left=item.x+"%";button.style.top=item.y+"%";
+    button.setAttribute("aria-label",(inspected.includes(key)?"Осмотрено: ":"Осмотреть: ")+item.label);
+    button.innerHTML="<i></i><span>"+(inspected.includes(key)?"Осмотрено":"Осмотреть")+"</span>";
+    button.disabled=inspected.includes(key);
+    button.addEventListener("click",()=>inspectApartmentObject(key));
+    layer.appendChild(button);
+  });
 }
 function renderEvidence(){
   const list=$("evidenceList");list.innerHTML="";
