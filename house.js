@@ -49,40 +49,24 @@ const imageData = key => {
   if(key.startsWith("ev.")) return "assets/house/evidence/" + key.slice(3) + ".webp";
   return "";
 };
-const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register"};
+const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register",burnedNote:"burned-note"};
 Object.entries(evidenceImageFiles).forEach(([id,file]) => { if (evidence[id]) evidence[id].image = "ev." + file; });
 const sceneImageFiles = {
-  arrival:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
-  driver:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
-  dispatch:"assets/last-train/last-train/photos/03_dispatch_room.jpg",
-  photo:"assets/last-train/last-train/photos/03_dispatch_room.jpg",
-  hotel:null,
-  "hotel-record":null,
-  phone:null,
-  morning:null,
-  archive:"C7A8AFA0-97D2-4842-B4B3-C15874528400",
-  mechanic:"0E11AF21-F8ED-4EF6-97E2-8DDDCFFD3EC3",
-  school:null,
-  teacher:null,
-  "utility-mail":null,
-  address:"C7A8AFA0-97D2-4842-B4B3-C15874528400",
-  wall:null,
-  passage:"C25713A7-D3C1-4B91-AED0-D8A8A1A98194",
-  windows:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",
-  entrance:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",
-  mailbox:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",
-  elevator:null,
-  apartment:"F79BFC96-1E88-4FDA-AC08-E43B531ECD58",
-  cassette:"54E815C6-5053-4DE7-B3A7-D74C50F6555E",
-  letters:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
-  negative:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
-  "fire-versions":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
-  "dawn-ending":null,
-  "stay-ending":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
-  register:null,
-  "final-call":"assets/last-train/last-train/photos/03_dispatch_room.jpg",
-  "empty-ending":"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
-  confession:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6"
+  arrival:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",driver:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
+  dispatch:"assets/last-train/last-train/photos/03_dispatch_room.jpg",photo:"assets/last-train/last-train/photos/03_dispatch_room.jpg",
+  hotel:null,"hotel-record":null,phone:null,morning:null,archive:"C7A8AFA0-97D2-4842-B4B3-C15874528400",mechanic:"0E11AF21-BEED-4BB5-BA64-5D8C91933C0B",
+  school:null,teacher:null,"utility-mail":null,address:"C7A8AFA0-97D2-4842-B4B3-C15874528400",wall:null,
+  passage:"C25713A7-D3C1-4B91-AED0-D8A8A1A98194",windows:"F2D67BC3-A4BB-43EB-A5C4-F01833137ABE",
+  entrance:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",mailbox:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",elevator:null,
+  apartment:"F79BFC96-1E88-4FDA-AC08-E43B531ECD58",cassette:"54E815C6-5053-4DE7-B3A7-D74C50F6555E",
+  letters:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",negative:"4EA29D94-B3F3-414D-A566-BC5323D6A6A1","fire-versions":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",
+  "dawn-ending":null,"stay-ending":"4EA29D94-B3F3-414D-A566-BC5323D6A6A1",register:null,
+  "final-call":"assets/last-train/last-train/photos/03_dispatch_room.jpg","empty-ending":"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",confession:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",
+  "boiler-basement":"asset.assets/house/locations/boiler-basement.webp","boiler-switchboard":"asset.assets/house/locations/boiler-switchboard.webp",
+  "school-attic":"asset.assets/house/locations/school-attic.webp","school-projector":"asset.assets/house/locations/school-projector.webp",
+  "hotel-laundry":"asset.assets/house/locations/hotel-laundry.webp","laundry-ledger":"asset.assets/house/locations/laundry-ledger.webp",
+  "truth-ending":"asset.assets/house/locations/truth-ending.webp","hidden-passage":"asset.assets/house/locations/hidden-passage.webp",
+  "service-shaft":"asset.assets/house/locations/service-shaft.webp","memory-room":"asset.assets/house/locations/memory-room.webp"
 };
 
 const chapters = [
