@@ -135,7 +135,8 @@ const scenes = {
  "school-projector":{chapter:2,location:"ШКОЛЬНЫЙ ЧЕРДАК",mood:"room",caption:"КИНОПЛЁНКА · 17 ЯНВАРЯ",title:"Тот, кто не вышел из кадра",text:"<p>В папке лежит киноплёнка школьного праздника. Павел запускает старый проектор. На экране дети выходят из актового зала, но один силуэт остаётся у двери.</p><p>Елена стоит рядом с проектором. Она смотрит прямо в объектив, словно знает, что запись будут пересматривать спустя годы.</p><p>Когда свет гаснет, силуэт не исчезает. Он поворачивает голову в сторону Павла.</p>",evidence:["classReel"],note:"Школьная плёнка показывает третью фигуру, оставшуюся в здании после эвакуации.",choices:[{id:"reel-teacher",label:"Спросить Нину Андреевну о третьей фигуре",next:"teacher",primary:true},{id:"reel-archive",label:"Вернуться к планам микрорайона",next:"archive"}]},
  "hotel-laundry":{chapter:1,location:"ГОСТИНИЦА «СЕВЕР» · ПРАЧЕЧНАЯ",mood:"room",caption:"СЛУЖЕБНЫЙ КОРИДОР · 22:03",title:"Комплект на семнадцатую комнату",text:"<p>За дверью прачечной работает одна лампа. Машины отключены, но барабан одной из них медленно вращается.</p><p>На тележке лежит свежий комплект белья. На бирке написано «17». Администратор уверяла, что в гостинице всего шестнадцать комнат.</p><p>В журнале выдачи последняя строка заполнена сегодняшней датой. Рядом с подписью администратора стоит второй, более старый росчерк.</p>",choices:[{id:"laundry-ledger-open",label:"Сверить бирку с журналом выдачи",next:"laundry-ledger",primary:true},{id:"laundry-back",label:"Вернуться к книге регистрации",next:"hotel-record"}]},
  "laundry-ledger":{chapter:1,location:"ГОСТИНИЦА «СЕВЕР» · ПРАЧЕЧНАЯ",mood:"fire",caption:"ЖУРНАЛ ВЫДАЧИ · КОМНАТА 17",title:"Две подписи одной рукой",text:"<p>В книге выдачи две записи на комнату 17. Одна датирована сегодняшним числом, другая — январём 1988 года. Обе подписи администратора совпадают, хотя между ними восемь лет.</p><p>На полях карандашом приписано: «Не менять бельё, пока гость не уйдёт». Под записью стоит время 02:17.</p><p>Павел слышит за стеной, как кто-то трижды стучит коротко и один раз длинно.</p>",evidence:["laundryTag"],note:"В гостинице обслуживают комнату №17, которой официально не существует. Записи повторяются с 1988 года.",choices:[{id:"laundry-to-phone",label:"Проверить телефонный ритм",next:"phone",primary:true},{id:"laundry-to-hotel",label:"Вернуться в комнату 12",next:"hotel"}]},
- "confession":{chapter:5,location:"ПОДЪЕЗД ДОМА №17",mood:"house",caption:"ДВЕРЬ КВАРТИРЫ · БЕЗ НОМЕРА",title:"Имя на двери",text:"<p>Когда Павел произносит имя, в подъезде загорается свет. На табличке квартиры вместо номера появляется фамилия «Орлов».</p><p>Из-за двери слышится голос Елены: «Теперь можно открыть». Ручка медленно опускается сама, но дверь остаётся закрытой.</p><p>Павел понимает, что может войти — или уйти, пока дверь ещё держит форму.</p>",choices:[{id:"open-door",label:"Открыть дверь и остаться",next:"stay-ending",primary:true},{id:"walk-away",label:"Отойти от двери и уехать",next:"empty-ending"}]}
+ "confession":{chapter:5,location:"ПОДЪЕЗД ДОМА №17",mood:"house",caption:"ДВЕРЬ КВАРТИРЫ · БЕЗ НОМЕРА",title:"Имя на двери",text:"<p>Когда Павел произносит имя, в подъезде загорается свет. На табличке квартиры вместо номера появляется фамилия «Орлов».</p><p>Из-за двери слышится голос Елены: «Теперь можно открыть». Ручка медленно опускается сама, но дверь остаётся закрытой.</p><p>Павел понимает, что может войти — или уйти, пока дверь ещё держит форму.</p>",choices:[{id:"open-door",label:"Открыть дверь и остаться",next:"stay-ending",primary:true},{id:"walk-away",label:"Отойти от двери и уехать",next:"empty-ending"}]},
+  "truth-ending":{chapter:5,location:"КВАРТИРА №17 · 02:17",mood:"fire",caption:"ВОССТАНОВЛЕННАЯ ХРОНОЛОГИЯ",title:"Те, кто остался за дверью",ending:"truth",text:"<p>Павел раскладывает на полу все материалы: карточку аварийного щита, школьную плёнку, бирку прачечной, проявившуюся записку, расшифровку кассеты и запись из лифтовой шахты.</p><p>Теперь события складываются в одну последовательность. Электричество отключили, когда в доме ещё оставались люди. Юрий знал об этом. Павел удерживал дверь открытой, пока остальные выходили, а голос на кассете принадлежал ему самому — только из другого времени.</p><p>Елена не просит оправдать его. Она просит назвать тех, кого не внесли в список эвакуированных. Павел вписывает их имена в пустую строку. Впервые за много лет за дверью становится тихо.</p><blockquote>Дом исчез не потому, что о нём забыли. Он исчез потому, что никто не записал, кто из него вышел.</blockquote><p>Когда Павел поднимает голову, на столе лежит обычный ключ. На бирке больше нет номера 4/17.</p>"}
 };
 
 let state = freshState();
@@ -152,7 +153,7 @@ function safeState(raw){
   const found = Array.isArray(raw.evidence) ? [...new Set(raw.evidence.filter(id=>validIds.has(id)))] : [];
   const choices = raw.choices && typeof raw.choices==="object" && !Array.isArray(raw.choices) ? raw.choices : {};
   const flags = raw.flags && typeof raw.flags==="object" && !Array.isArray(raw.flags) ? raw.flags : {};
-  const ending = ["morning","stay","empty"].includes(raw.ending) ? raw.ending : null;
+  const ending = ["morning","stay","empty","truth"].includes(raw.ending) ? raw.ending : null;
   const carry=["key17","matchbox","cassette","letters","negative","utilityBill","mailboxLetter"];
   const inventory=Array.isArray(raw.inventory)?[...new Set(raw.inventory.filter(id=>carry.includes(id)&&found.includes(id)))]:found.filter(id=>carry.includes(id));
   const selectedItem=inventory.includes(raw.selectedItem)?raw.selectedItem:null;
@@ -302,6 +303,8 @@ function getChoices(id){
     const choices=[{id:"hang-up",label:"Положить трубку и уехать",note:"Не отвечать на вопрос Елены",next:"empty-ending",primary:true}];
     if(mayName) choices.push({id:"say-name",label:"Назвать имя: Юрий Климов",note:"Его подпись стоит рядом со штампом о закрытии двери 4-П",next:"confession"});
     else choices.push({id:"name-locked",label:"Назвать имя",note:"Нужны журнал заявок ЖЭКа и письмо Елены",effect:"locked-name"});
+    const fullTruth=["maintenanceCard","classReel","laundryTag","burnedNote","recordingLog","shaftLog"].every(id=>state.evidence.includes(id));
+    if(fullTruth) choices.push({id:"reveal-truth",label:"Рассказать Елене всё, что удалось восстановить",note:"Все три побочных дела и ключевые улики собраны — открыта полная версия событий",next:"truth-ending",primary:true});
     return choices;
   }
   return (scenes[id] && scenes[id].choices) || [];
@@ -320,6 +323,13 @@ function handleChoice(choice){
   }
   state.choices[state.scene]=choice.id;
   if(choice.set) Object.assign(state.flags,choice.set);
+  state.flags.lastDecision=choice.id;
+  state.flags.decisionCount=(state.flags.decisionCount||0)+1;
+  if(choice.id==="official") state.flags.trustedOfficialVersion=true;
+  if(choice.id==="trust-elena") state.flags.trustedElena=true;
+  if(choice.id==="say-name") state.flags.namedKlimov=true;
+  if(choice.id==="hang-up") state.flags.refusedFinalAnswer=true;
+  if(choice.id==="reveal-truth") state.flags.reconstructedTruth=true;
   if(choice.next) enterScene(choice.next);
 }
 function renderExtra(id){
@@ -438,7 +448,7 @@ function render(){
   renderArt(scene);renderExtra(state.scene);renderChoices(state.scene);renderEvidence();renderInventory();renderSideCases();renderNotes();renderProgress();
   $("continueButton").disabled=state.visited.length===0;
   if(scene.ending){
-    const endingLabels={morning:"ФИНАЛ 01 · УТРО",stay:"ФИНАЛ 02 · ОСТАТЬСЯ",empty:"ФИНАЛ 03 · ПУСТАЯ СТРОКА"};
+    const endingLabels={morning:"ФИНАЛ 01 · УТРО",stay:"ФИНАЛ 02 · ОСТАТЬСЯ",empty:"ФИНАЛ 03 · ПУСТАЯ СТРОКА",truth:"ФИНАЛ 04 · ПОЛНАЯ ПРАВДА"};
     const flag=$("progressLabel");flag.textContent="100% · "+endingLabels[scene.ending];
     $("saveDescription").textContent="Расследование завершено. Найдено улик: "+state.evidence.length+". Финал можно перечитать или начать новое прохождение.";
     $("sceneChoices").innerHTML="<div class='house-ending-actions'><a class='house-choice primary' href='archive.html'><span>Вернуться в архив</span><b>↗</b></a><button type='button' class='house-choice' id='replayEnding'><span>Пройти расследование заново</span><b>↻</b></button></div>";
