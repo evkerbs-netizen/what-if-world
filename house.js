@@ -122,6 +122,67 @@ const scenes = {
 
 let state = freshState();
 let audio = null;
+const SOUND_PREF_KEY = "wiw_house_sound_v1";
+let soundEnabled = false;
+let currentMood = "station";
+
+function soundPreference(){
+  try{return localStorage.getItem(SOUND_PREF_KEY)==="on";}catch(_){return false;}
+}
+function setGain(param,value,context){
+  param.setTargetAtTime(Math.max(.0001,value),context.currentTime,.9);
+}
+function createNoiseBuffer(context){
+  const length=context.sampleRate*5;
+  const buffer=context.createBuffer(1,length,context.sampleRate);
+  const data=buffer.getChannelData(0);
+  let last=0;
+  for(let i=0;i<length;i++){
+    const white=Math.random()*2-1;
+    last=last*.985+white*.015;
+    data[i]=last*2.8;
+  }
+  return buffer;
+}
+function setAmbientMood(mood){
+  currentMood=mood||"station";
+  if(!audio||!audio.context||audio.context.state!=="running")return;
+  const profiles={
+    station:{wind:.22,low:.035,room:.006},
+    terminal:{wind:.16,low:.045,room:.009},
+    room:{wind:.035,low:.025,room:.035},
+    house:{wind:.09,low:.055,room:.018},
+    wall:{wind:.2,low:.045,room:.004},
+    interior:{wind:.018,low:.02,room:.045},
+    fire:{wind:.012,low:.065,room:.025}
+  };
+  const p=profiles[currentMood]||profiles.station;
+  setGain(audio.windGain.gain,p.wind,audio.context);
+  setGain(audio.lowGain.gain,p.low,audio.context);
+  setGain(audio.roomGain.gain,p.room,audio.context);
+}
+function startAudio(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)throw new Error("Web Audio API недоступен");
+  const context=new AudioCtx();
+  const master=context.createGain();master.gain.value=.8;master.connect(context.destination);
+  const windSource=context.createBufferSource();windSource.buffer=createNoiseBuffer(context);windSource.loop=true;
+  const windFilter=context.createBiquadFilter();windFilter.type="lowpass";windFilter.frequency.value=680;windFilter.Q.value=.45;
+  const windGain=context.createGain();windGain.gain.value=.0001;
+  windSource.connect(windFilter);windFilter.connect(windGain);windGain.connect(master);windSource.start();
+  const lowOsc=context.createOscillator();lowOsc.type="sine";lowOsc.frequency.value=43;
+  const lowGain=context.createGain();lowGain.gain.value=.0001;lowOsc.connect(lowGain);lowGain.connect(master);lowOsc.start();
+  const roomOsc=context.createOscillator();roomOsc.type="triangle";roomOsc.frequency.value=57;roomOsc.detune.value=-8;
+  const roomGain=context.createGain();roomGain.gain.value=.0001;roomOsc.connect(roomGain);roomGain.connect(master);roomOsc.start();
+  audio={context,master,windSource,windGain,lowOsc,lowGain,roomOsc,roomGain};
+  return context.resume().then(()=>setAmbientMood(currentMood));
+}
+function stopAudio(){
+  if(!audio)return;
+  const old=audio;audio=null;
+  try{old.master.gain.setTargetAtTime(.0001,old.context.currentTime,.12);}catch(_){}
+  window.setTimeout(()=>{try{old.context.close();}catch(_){}},500);
+}
 
 function freshState(){
   return {version:1,scene:"arrival",visited:[],evidence:[],choices:{},flags:{},notes:[],ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
@@ -189,9 +250,9 @@ function playSfx(frequency=440,duration=.12,wave="sine"){
     const context=audio.context,osc=context.createOscillator(),gain=context.createGain();
     osc.type=wave;osc.frequency.setValueAtTime(frequency,context.currentTime);
     gain.gain.setValueAtTime(.0001,context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.11,context.currentTime+.012);
+    gain.gain.exponentialRampToValueAtTime(.055,context.currentTime+.018);
     gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+duration);
-    osc.connect(gain);gain.connect(context.destination);osc.start();osc.stop(context.currentTime+duration+.02);
+    osc.connect(gain);gain.connect(audio.master);osc.start();osc.stop(context.currentTime+duration+.02);
   }catch(error){console.warn("Sound effect unavailable:",error);}
 }
 function addEvidence(id){
@@ -339,6 +400,7 @@ function renderProgress(){
 function renderArt(scene){
   const art=$("sceneArt");
   const visualMood=state.scene==="wall"?"wall":(scene.mood||"station");
+  setAmbientMood(visualMood);
   art.className="house-scene-art mood-"+visualMood;
   $("artCaption").textContent=scene.caption||"СЕВЕРОГОРСК · ЯНВАРЬ 1996";
   const code=String(scene.chapter).padStart(2,"0")+"/"+String(state.visited.length).padStart(2,"0");
@@ -429,22 +491,25 @@ function resume(){
   if(loaded){state=loaded;render();setStatus("Продолжено сохранение · "+new Date(state.updatedAt).toLocaleString("ru-RU"));return true;}
   return false;
 }
-function toggleSound(){
+function updateSoundButton(){
+  const button=$("soundToggle");
+  button.textContent=soundEnabled?"Звук: вкл.":"Звук: выкл.";
+  button.setAttribute("aria-pressed",soundEnabled?"true":"false");
+  button.removeAttribute("title");
+}
+async function toggleSound(){
   const button=$("soundToggle");
   try{
-    const AudioCtx=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtx){button.textContent="Звук недоступен";return;}
-    if(audio){
-      audio.oscillators.forEach(osc=>{try{osc.stop();}catch(_){}});
-      try{audio.context.close();}catch(_){}
-      audio=null;button.textContent="Звук: выкл.";button.setAttribute("aria-pressed","false");button.title="Звуковые эффекты выключены";return;
-    }
-    const context=new AudioCtx();const master=context.createGain();master.gain.value=.018;master.connect(context.destination);
-    const o1=context.createOscillator(),o2=context.createOscillator();o1.type="sine";o2.type="triangle";o1.frequency.value=47;o2.frequency.value=52;o2.detune.value=-7;
-    const g1=context.createGain(),g2=context.createGain();g1.gain.value=.55;g2.gain.value=.18;o1.connect(g1);o2.connect(g2);g1.connect(master);g2.connect(master);o1.start();o2.start();
-    audio={context,oscillators:[o1,o2]};button.textContent="Звук: вкл.";button.setAttribute("aria-pressed","true");button.title="Тихий фоновый гул включён";
-    if(context.state==="suspended")context.resume().then(()=>playSfx(520,.18,"sine"));else playSfx(520,.18,"sine");
-  }catch(error){console.warn("Audio unavailable:",error);button.textContent="Звук недоступен";}
+    if(soundEnabled){soundEnabled=false;stopAudio();try{localStorage.setItem(SOUND_PREF_KEY,"off");}catch(_){}updateSoundButton();return;}
+    soundEnabled=true;
+    if(!audio)await startAudio();else if(audio.context.state!=="running")await audio.context.resume();
+    setAmbientMood(currentMood);playSfx(520,.16,"sine");
+    try{localStorage.setItem(SOUND_PREF_KEY,"on");}catch(_){}
+    updateSoundButton();
+  }catch(error){
+    soundEnabled=false;stopAudio();updateSoundButton();
+    console.warn("Audio unavailable:",error);button.textContent="Звук недоступен";
+  }
 }
 
 
@@ -462,4 +527,5 @@ const restored=readLocal();
 if(restored){state=restored;render();setStatus("Продолжено сохранение · "+new Date(state.updatedAt).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}));}
 else{state=freshState();enterScene("arrival");}
 if(restored && !state.evidence.includes("letter")){addEvidence("letter");persist();render();}
+soundEnabled=false;updateSoundButton();
 })();
