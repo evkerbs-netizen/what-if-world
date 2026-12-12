@@ -26,7 +26,14 @@ const evidence = {
   cassette:{title:"Магнитофонная кассета",short:"Голос Павла на записи 1988 года",detail:"На лицевой стороне подпись «Паша. Не стирать». Первые минуты — обычный семейный разговор. Затем слышен голос Павла: «Я не выходил». По возрасту голос звучит старше, чем должен был звучать в 1988 году. В конце записи три коротких удара и один длинный.",symbol:"◖",ref:"МАТЕРИАЛ 016"},
   letters:{title:"Письма Елены",short:"«Не верь первому воспоминанию»",detail:"Последнее письмо датировано ночью пожара: «Если ты снова придёшь, не верь первому воспоминанию. Ты всегда помнишь только дверь. Я помню, кто остался с другой стороны». На нижнем краю листа вдавлено имя, но разобрать его нельзя.",symbol:"✉",ref:"МАТЕРИАЛ 017"},
   negative:{title:"Фотонегатив",short:"Третья фигура в дверном проёме",detail:"Обычная фотография показывает Павла и Елену у подъезда. На негативе видна ещё одна фигура в дверном проёме. Лицо похоже на отражение Павла в лифте. Дата проявки — 17 января 1988 года. Фигура стоит внутри квартиры, а не снаружи.",symbol:"▧",ref:"МАТЕРИАЛ 018"},
-  residentRegister:{title:"Журнал жильцов",short:"Запись о Павле Орлове",detail:"Строка гласит: «Орлов Павел — квартира 17 — выбыл 17.01.1988». В графе причины стоит «пожар». Подпись похожа на почерк самого Павла. На последней странице есть ещё одна пустая строка с сегодняшней датой.",symbol:"▤",ref:"МАТЕРИАЛ 019"}
+  residentRegister:{title:"Журнал жильцов",short:"Запись о Павле Орлове",detail:"Строка гласит: «Орлов Павел — квартира 17 — выбыл 17.01.1988». В графе причины стоит «пожар». Подпись похожа на почерк самого Павла. На последней странице есть ещё одна пустая строка с сегодняшней датой.",symbol:"▤",ref:"МАТЕРИАЛ 019"},
+  maintenanceCard:{title:"Карточка аварийного щита",short:"Линия дома №17 не числится отключённой",detail:"В журнале электрика указано: линия 17 отключена в 01:50, но контрольный индикатор продолжал мигать до 02:17. Последняя отметка сделана рукой Юрия Климова. На полях написано: «Не выключать повторно — там ещё люди».",symbol:"▤",ref:"ДОПОЛНЕНИЕ 024"},
+  classReel:{title:"Киноплёнка школьного архива",short:"В кадре есть ученик, которого вычеркнули из списка",detail:"На плёнке школьного праздника Павел стоит у двери актового зала. Елена держит проектор, а за стеклом виден третий силуэт. В момент, когда гаснет свет, все дети выходят из кадра — кроме одного. На коробке написано: «17 января. Не перематывать».",symbol:"◖",ref:"ДОПОЛНЕНИЕ 025"},
+  laundryTag:{title:"Бирка гостиничной прачечной",short:"Комплект белья для комнаты 17 выдавали вчера",detail:"На бирке отмечена комната 17, дата — вчерашнее число. В книге выдачи подпись администратора повторяется дважды: одна запись сделана синей ручкой, другая — карандашом, но обе датированы 1996 годом.",symbol:"▧",ref:"ДОПОЛНЕНИЕ 026"},
+  shaftLog:{title:"Запись из лифтовой шахты",short:"Вызов после отключения электричества",detail:"Техническая карточка фиксирует вызов лифта в 02:17 — через двадцать семь минут после отключения питания. В графе пассажир записано имя Павла. На обороте: «Из кабины стучали. Дверь снаружи не открывать».",symbol:"▥",ref:"ДОПОЛНЕНИЕ 020"},
+  burnedNote:{title:"Проявившаяся записка",short:"«Не он закрыл дверь»",detail:"Под косым теплом спички проступают слова: «Не он закрыл дверь. Он держал её, пока мы выходили». Почерк Елены. Последняя строка вырвана вместе с нижним краем бумаги.",symbol:"✎",ref:"ДОПОЛНЕНИЕ 021"},
+  recordingLog:{title:"Расшифровка кассеты",short:"Второй голос на записи",detail:"Между ударами слышен второй голос: «Паша, отпусти дверь». Голос принадлежит самому Павлу, но звучит намного старше. На плёнке есть ещё один фрагмент, записанный поверх старой дорожки.",symbol:"◖",ref:"ДОПОЛНЕНИЕ 022"},
+  hiddenPlan:{title:"Схема скрытого прохода",short:"За стеной есть дверь 4-П",detail:"На обороте старой схемы проступает карандашный план узкого коридора за котельной. Он соединяет глухую стену с лестничной клеткой дома №17. У двери пометка: «Не открывать до четырёх ударов».",symbol:"⌖",ref:"ДОПОЛНЕНИЕ 023"}
 };
 
 const imageData = key => {
@@ -42,7 +49,7 @@ const imageData = key => {
   if(key.startsWith("ev.")) return "assets/house/evidence/" + key.slice(3) + ".webp";
   return "";
 };
-const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register"};
+const evidenceImageFiles = {letter:"letter",routeNote:"route-sheet",housePhoto:"house-photo",hotelEntry:"hotel-ledger",signal:"telephone",cityPlan:"city-plan",repairLog:"repair-log",schoolPhoto:"school-photo",teacherNote:"teacher-note",utilityBill:"utility-bill",matchbox:"matchbox",litWindow:"window-reflection",mailboxLetter:"mailbox-envelope",key17:"key-4-17",drawing:"child-drawing",cassette:"cassette",letters:"letters",negative:"negative",residentRegister:"resident-register",burnedNote:"burned-note",burnedNote:"burned-note"};
 Object.entries(evidenceImageFiles).forEach(([id,file]) => { if (evidence[id]) evidence[id].image = "ev." + file; });
 const sceneImageFiles = {
   arrival:"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
@@ -75,14 +82,19 @@ const sceneImageFiles = {
   register:"ev.resident-register",
   "final-call":"ev.telephone",
   "empty-ending":"705ABB36-BEED-4BB5-BA64-5D8C91933C0B",
-  confession:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6"
+  confession:"BC0CF3F1-8DF0-45FE-9D1D-BE678690D4C6",
+"boiler-basement":"asset.assets/house/locations/boiler-basement.webp","boiler-switchboard":"asset.assets/house/locations/boiler-switchboard.webp",
+  "school-attic":"asset.assets/house/locations/school-attic.webp","school-projector":"asset.assets/house/locations/school-projector.webp",
+  "hotel-laundry":"asset.assets/house/locations/hotel-laundry.webp","laundry-ledger":"asset.assets/house/locations/laundry-ledger.webp",
+  "truth-ending":"asset.assets/house/locations/truth-ending.webp","hidden-passage":"asset.assets/house/locations/hidden-passage.webp",
+  "service-shaft":"asset.assets/house/locations/service-shaft.webp","memory-room":"asset.assets/house/locations/memory-room.webp"
 };
 
 const chapters = [
- {id:1,title:"Глава I · Дорога заканчивается",nodes:["arrival","driver","dispatch","photo","hotel","hotel-record","phone"]},
- {id:2,title:"Глава II · Город помнит иначе",nodes:["morning","archive","mechanic","school","teacher","utility-mail","address"]},
- {id:3,title:"Глава III · Подъезд между домами",nodes:["wall","passage","windows","entrance","mailbox","elevator"]},
- {id:4,title:"Глава IV · Квартира №17",nodes:["apartment","cassette","letters","negative","fire-versions"]},
+ {id:1,title:"Глава I · Дорога заканчивается",nodes:["arrival","driver","dispatch","photo","hotel","hotel-record","hotel-laundry","laundry-ledger","phone"]},
+ {id:2,title:"Глава II · Город помнит иначе",nodes:["morning","archive","mechanic","boiler-basement","boiler-switchboard","boiler-record","school","school-attic","school-projector","teacher","utility-mail","address"]},
+ {id:3,title:"Глава III · Подъезд между домами",nodes:["wall","passage","windows","entrance","mailbox","elevator","hidden-passage","service-shaft"]},
+ {id:4,title:"Глава IV · Квартира №17",nodes:["apartment","cassette","letters","negative","fire-versions","burned-note","memory-room"]},
  {id:5,title:"Глава V · Последняя запись",nodes:["dawn-ending","stay-ending","register","final-call","empty-ending","confession"]}
 ];
 
@@ -92,12 +104,12 @@ const scenes = {
  "dispatch":{chapter:1,location:"ДИСПЕТЧЕРСКАЯ",mood:"terminal",caption:"АВТОСТАНЦИЯ · 20:05",title:"Женщина, которая узнала почерк",text:"<p>Галина Сергеевна закрывает кассу. На вопрос о доме №17 она отвечает: «У нас нет такого адреса».</p><p>Когда Павел достаёт конверт, женщина замолкает. Она узнаёт почерк, но не хочет смотреть на письмо долго. «Похож. Только она ведь…» — Галина не заканчивает фразу и просит Павла не звонить после десяти.</p><p>За мутным стеклом остановки медленно гаснет последний фонарь.</p>",choices:[{id:"show-photo",label:"Показать фотографию, вложенную в письмо",next:"photo",primary:true},{id:"hide-letter",label:"Не показывать письмо и узнать дорогу до гостиницы",next:"hotel"}]},
  "photo":{chapter:1,location:"ДИСПЕТЧЕРСКАЯ",mood:"terminal",caption:"ФОТОГРАФИЯ · БЕЗ ДАТЫ",title:"Подъезд на снимке",text:"<p>На фотографии — серый подъезд, детская коляска у двери и табличка «17». На обратной стороне: «Паша, не забудь, где мы жили».</p><p>Галина рассматривает снимок и указывает на водосточную трубу. «Похоже на корпус за старой котельной. Но там всегда была глухая стена. Я сама там работала».</p><p>Она возвращает фотографию, словно та обожгла ей пальцы.</p>",evidence:["housePhoto"],note:"На фотографии есть дом №17. Галина узнаёт место за котельной, но утверждает, что там стена.",choices:[{id:"to-hotel",label:"Отправиться в гостиницу",next:"hotel",primary:true}]},
  "hotel":{chapter:1,location:"ГОСТИНИЦА «СЕВЕР»",mood:"room",caption:"КОМНАТА 12 · 21:10",title:"Книга регистрации",text:"<p>В гостинице пахнет мокрой шерстью и хлоркой. Администратор записывает Павла в книгу и долго смотрит на страницу.</p><p>Под свежей записью проступает вдавленный след от прежней строки. На корешке книги стоит год — 1988. Администратор говорит, что книгу не открывали много лет.</p><p>Ключ от комнаты 12 оказывается уже вставлен в замок с внутренней стороны, хотя Павел только что получил его.</p>",choices:[{id:"inspect-book",label:"Изучить книгу под настольной лампой",next:"hotel-record",primary:true},{id:"leave-book",label:"Не задерживаться и подняться в комнату",next:"phone"}]},
- "hotel-record":{chapter:1,location:"ГОСТИНИЦА «СЕВЕР»",mood:"room",caption:"АРХИВНАЯ ЗАПИСЬ · 1988",title:"Комната, которой не было",text:"<p>Боковой свет лампы проявляет ещё одну строку: «Орлова Е. — комната 17». Рядом — фамилия Павла и номер его нынешней комнаты.</p><p>Администратор утверждает, что книгу не открывали. Она просит не фотографировать страницу и закрывает журнал ладонью.</p><p>У двери слышен медленный скрип. Коридор пуст.</p>",evidence:["hotelEntry"],note:"Елена и Павел уже регистрировались в этой гостинице в 1988 году. Номер Елены — 17.",choices:[{id:"go-phone",label:"Подняться в комнату и попробовать позвонить",next:"phone",primary:true}]},
+ "hotel-record":{chapter:1,location:"ГОСТИНИЦА «СЕВЕР»",mood:"room",caption:"АРХИВНАЯ ЗАПИСЬ · 1988",title:"Комната, которой не было",text:"<p>Боковой свет лампы проявляет ещё одну строку: «Орлова Е. — комната 17». Рядом — фамилия Павла и номер его нынешней комнаты.</p><p>Администратор утверждает, что книгу не открывали. Она просит не фотографировать страницу и закрывает журнал ладонью.</p><p>У двери слышен медленный скрип. Коридор пуст.</p>",evidence:["hotelEntry"],note:"Елена и Павел уже регистрировались в этой гостинице в 1988 году. Номер Елены — 17.",choices:[{id:"go-phone",label:"Подняться в комнату и попробовать позвонить",next:"phone",primary:true},{id:"hotel-service",label:"Проверить служебную прачечную",next:"hotel-laundry"}]},
  "phone":{chapter:1,location:"КОРИДОР ГОСТИНИЦЫ",mood:"room",caption:"ТЕЛЕФОН · 22:17",title:"Три коротких удара",text:"<p>В коридоре стоит телефон-автомат, хотя гостиница утверждает, что линию отключили. На листке из письма есть номер. Павел набирает его.</p><p>В трубке слышны три коротких удара, пауза и один длинный. Потом голос Елены: «Паша, ты опять опоздал». Связь обрывается.</p><p>Когда Павел кладёт трубку, телефон продолжает гудеть ещё несколько секунд.</p>",evidence:["signal"],note:"Телефонный ритм: три коротких сигнала и один длинный. Тот же рисунок может повториться на других записях.",choices:[{id:"wait-morning",label:"Дождаться утра",next:"morning",primary:true}]},
  "morning":{chapter:2,location:"ЦЕНТР СЕВЕРОГОРСКА",mood:"station",caption:"СЛЕДУЮЩЕЕ УТРО · 08:30",title:"Город просыпается",text:"<p>Снег за ночь почти закрыл вход в гостиницу. Дорога по-прежнему непроходима. Магазин открылся, котельная дымит, на остановке ждут трое людей. Всё выглядит обычно.</p><p>Павлу нужно понять, почему в документах появляется несуществующий дом. В архиве ЖЭКа могут храниться планы микрорайона. Слесарь Юрий Климов помнит старые адреса и аварийные вызовы.</p>",choices:[{id:"go-archive",label:"Начать с архивных планов ЖЭКа",next:"archive",primary:true},{id:"find-mechanic",label:"Найти слесаря Юрия Климова",next:"mechanic"}]},
  "archive":{chapter:2,location:"АРХИВ ЖЭКа",mood:"room",caption:"ПЛАНЫ МИКРОРАЙОНА · 1988",title:"Пустое место между корпусами",text:"<p>План за 1988 год показывает пустой прямоугольник между корпусами 14 и 16. Волокна бумаги вокруг него обрезаны. На более поздней схеме нумерация просто перескакивает с 16 на 18.</p><p>На сгибе старого листа сохранилась часть подписи: «...17». Сотрудница архива уверяет, что вырезанный фрагмент — след старого ремонта, хотя к плану прикасались ножницами.</p>",evidence:["cityPlan"],note:"На планах отсутствует дом №17. Схема выглядит изменённой вручную.",choices:[{id:"school-next",label:"Проверить школьные архивы",next:"school",primary:true}]},
- "mechanic":{chapter:2,location:"ПОДЪЕЗД КОРПУСА №16",mood:"room",caption:"ЖУРНАЛ ЗАЯВОК · ЖЭК",title:"Слесарь помнит адрес",text:"<p>Юрий Климов чинит радиатор. Он уверяет, что менял проводку в доме №17 после короткого замыкания. В журнале заявок нужная страница вырвана.</p><p>На следующем листе остался графитовый отпечаток: «4 этаж, кв.17, Орлова. Проводка, запах гари». Юрий смотрит на собственную подпись и говорит, что не помнит этого вызова.</p>",evidence:["repairLog"],note:"В журнале ЖЭКа есть след заявки из квартиры 17 на четвёртом этаже. Дата — 17 января 1988 года.",choices:[{id:"school-from-mechanic",label:"Показать фамилию Орловой в школьном архиве",next:"school",primary:true}]},
- "school":{chapter:2,location:"СТАРАЯ ШКОЛА",mood:"room",caption:"ШКОЛЬНЫЙ АРХИВ · 1988",title:"Фотография класса",text:"<p>В старом альбоме Павел находит фотографию класса. Он узнаёт себя, хотя на снимке ему должно быть около девятнадцати. Рядом стоит Елена. На обороте написано: «Снимок сделан после эвакуации».</p><p>Учительница утверждает, что в том году Павел уже жил в другом городе. В списках учеников его фамилии нет.</p>",evidence:["schoolPhoto"],note:"Павел помнит не все годы детства. На школьном фото он и Елена изображены вместе после эвакуации.",choices:[{id:"talk-teacher",label:"Поговорить с Ниной Андреевной",next:"teacher"},{id:"check-post",label:"Вернуться к гостинице и проверить почтовый ящик",next:"utility-mail",primary:true}]},
+ "mechanic":{chapter:2,location:"ПОДЪЕЗД КОРПУСА №16",mood:"room",caption:"ЖУРНАЛ ЗАЯВОК · ЖЭК",title:"Слесарь помнит адрес",text:"<p>Юрий Климов чинит радиатор. Он уверяет, что менял проводку в доме №17 после короткого замыкания. В журнале заявок нужная страница вырвана.</p><p>На следующем листе остался графитовый отпечаток: «4 этаж, кв.17, Орлова. Проводка, запах гари». Юрий смотрит на собственную подпись и говорит, что не помнит этого вызова.</p>",evidence:["repairLog"],note:"В журнале ЖЭКа есть след заявки из квартиры 17 на четвёртом этаже. Дата — 17 января 1988 года.",choices:[{id:"school-from-mechanic",label:"Показать фамилию Орловой в школьном архиве",next:"school",primary:true},{id:"inspect-boiler",label:"Попросить ключ от подвала ЖЭКа",next:"boiler-basement"}]},
+ "school":{chapter:2,location:"СТАРАЯ ШКОЛА",mood:"room",caption:"ШКОЛЬНЫЙ АРХИВ · 1988",title:"Фотография класса",text:"<p>В старом альбоме Павел находит фотографию класса. Он узнаёт себя, хотя на снимке ему должно быть около девятнадцати. Рядом стоит Елена. На обороте написано: «Снимок сделан после эвакуации».</p><p>Учительница утверждает, что в том году Павел уже жил в другом городе. В списках учеников его фамилии нет.</p>",evidence:["schoolPhoto"],note:"Павел помнит не все годы детства. На школьном фото он и Елена изображены вместе после эвакуации.",choices:[{id:"talk-teacher",label:"Поговорить с Ниной Андреевной",next:"teacher"},{id:"check-post",label:"Вернуться к гостинице и проверить почтовый ящик",next:"utility-mail",primary:true},{id:"school-attic-option",label:"Проверить закрытый школьный чердак",next:"school-attic"}]},
  "teacher":{chapter:2,location:"СТАРАЯ ШКОЛА",mood:"room",caption:"РАЗГОВОР · БЕЗ ЗАПИСИ",title:"«Ты сам держал дверь»",text:"<p>Нина Андреевна сначала называет Елену по имени, затем говорит, что перепутала её с другой ученицей. Она помнит пожар, но утверждает, что огонь был в соседнем корпусе.</p><p>Когда Павел спрашивает, кто вывел его из здания, Нина отвечает: «Ты сам держал дверь». Она не может или не хочет объяснять, какую именно дверь.</p>",evidence:["teacherNote"],note:"Учительница помнит пожар и странно говорит о двери, которую Павел будто бы держал сам.",choices:[{id:"postbox-next",label:"Проверить почтовый ящик гостиницы",next:"utility-mail",primary:true}]},
  "utility-mail":{chapter:2,location:"ГОСТИНИЦА «СЕВЕР»",mood:"room",caption:"ПОЧТОВЫЙ ЯЩИК · 10:17",title:"Квитанция за электричество",text:"<p>В ящике лежит квитанция. Адрес указан полностью: «Северогорск, квартал 4, дом 17, квартира 17». Плательщик — Е. Орлова. Дата оплаты — вчерашний день.</p><p>В графе показаний счётчика стоит 0217. Бумага сухая, хотя в ящике лежит снег. Сотрудник гостиницы говорит, что почту сюда не доставляют уже несколько лет.</p>",evidence:["utilityBill"],note:"Появилась квитанция, оплаченная вчера на адрес дома №17. Теперь адрес можно проверить по найденным материалам.",choices:[{id:"solve-address",label:"Сопоставить документы и восстановить адрес",next:"address",primary:true}]},
  "address":{chapter:2,location:"АРХИВ / ЛИЧНЫЕ ЗАПИСИ",mood:"room",caption:"СОПОСТАВЛЕНИЕ УЛИК",title:"Четвёртый подъезд, семнадцатая квартира",text:"<p>В документах сходятся три детали: квартал 4, дом 17, квартира 17. Но на плане дом отсутствует. Запись слесаря указывает на четвёртый этаж, а квитанция повторяет число 0217.</p><p>Чтобы найти проход, нужно подтвердить адрес не по памяти, а по двум независимым источникам.</p>",puzzle:"address",note:"Для решения нужны минимум две улики из трёх: план микрорайона, журнал ЖЭКа, квитанция. Если материалов не хватает, вернись к документам.",choices:[]},
@@ -117,7 +129,19 @@ const scenes = {
  "register":{chapter:5,location:"ПОДВАЛ ДОМА №17",mood:"fire",caption:"ЖУРНАЛ ЖИЛЬЦОВ · ПОСЛЕДНЯЯ СТРАНИЦА",title:"Павел Орлов, квартира 17",text:"<p>В подвале лежит журнал жильцов. В нём указано: «Орлов Павел — квартира 17 — выбыл 17.01.1988». В графе причины стоит «пожар».</p><p>Подпись похожа на почерк самого Павла. На последней странице есть пустая строка с сегодняшней датой. Бумага вокруг неё свежая, будто запись должны сделать в ближайшее время.</p>",evidence:["residentRegister"],note:"В журнале Павел числится выбывшим в день пожара. Подпись похожа на его собственную.",choices:[{id:"go-final-call",label:"Ответить на звонок в пустой диспетчерской",next:"final-call",primary:true}]},
  "final-call":{chapter:5,location:"ПУСТАЯ ДИСПЕТЧЕРСКАЯ",mood:"terminal",caption:"ВХОДЯЩИЙ ЗВОНОК · 02:17",title:"Последний вопрос Елены",text:"<p>Телефон звонит один раз. В трубке голос Елены: «Теперь ты помнишь дверь. Но помнишь ли, кто её закрыл?»</p><p>Павел может положить трубку или назвать имя. На листе перед ним проступает подпись из журнала ЖЭКа, но она всё ещё расплывается.</p>",choices:[]},
  "empty-ending":{chapter:5,location:"АВТОСТАНЦИЯ",mood:"station",caption:"РЕЙС · БЕЗ НОМЕРА",title:"Пустая строка",ending:"empty",text:"<p>Павел уезжает первым автобусом. В списке пассажиров его фамилия напечатана заранее. Напротив стоит дата следующей зимы.</p><p>На обороте билета — адрес дома №17. Водитель проверяет билет, кивает и говорит: «Вы опять опоздали».</p><p>За окном город постепенно исчезает в метели. На месте дома между корпусами виден свет в одном окне.</p><blockquote>В документах нет ошибки. Просто иногда одна и та же поездка повторяется для разных людей.</blockquote>"},
- "confession":{chapter:5,location:"ПОДЪЕЗД ДОМА №17",mood:"house",caption:"ДВЕРЬ КВАРТИРЫ · БЕЗ НОМЕРА",title:"Имя на двери",text:"<p>Когда Павел произносит имя, в подъезде загорается свет. На табличке квартиры вместо номера появляется фамилия «Орлов».</p><p>Из-за двери слышится голос Елены: «Теперь можно открыть». Ручка медленно опускается сама, но дверь остаётся закрытой.</p><p>Павел понимает, что может войти — или уйти, пока дверь ещё держит форму.</p>",choices:[{id:"open-door",label:"Открыть дверь и остаться",next:"stay-ending",primary:true},{id:"walk-away",label:"Отойти от двери и уехать",next:"empty-ending"}]}
+ "hidden-passage":{chapter:3,location:"ЗА КОТЕЛЬНОЙ",mood:"house",caption:"СКРЫТЫЙ ПРОХОД · 21:17",title:"Дверь 4-П",text:"<p>За тонким слоем штукатурки обнаруживается узкий проём. На косяке выцарапано «4-П». Изнутри тянет мокрой золой.</p><p>На полу следы двух пар обуви. Одна пара уходит вглубь, другая обрывается у порога. На стене знакомым почерком выведено: «Не открывай, пока не услышишь четыре удара».</p><p>Из-за двери доносится один длинный скрип, будто кто-то медленно поворачивает ручку.</p>",evidence:["hiddenPlan"],note:"За глухой стеной найден скрытый проход с меткой 4-П.",choices:[{id:"hidden-enter",label:"Пройти к лестничной клетке",next:"entrance",primary:true},{id:"hidden-retreat",label:"Вернуться к стене",next:"wall"}]},
+ "service-shaft":{chapter:3,location:"ЛЕСТНИЧНАЯ КЛЕТКА",mood:"house",caption:"ТЕХНИЧЕСКАЯ КАРТОЧКА · 02:17",title:"Между этажами",text:"<p>Ключ поворачивается в маленьком техническом замке. За панелью обнаруживается карточка лифта и узкая щель, ведущая к шахте.</p><p>Лифт отключили в 01:50. Но отметка вызова стоит в 02:17 — через двадцать семь минут после отключения. В графе «пассажир» записано одно слово: «Павел».</p><p>Снизу доносится один глухой удар. Затем ещё три — коротких.</p>",evidence:["shaftLog"],note:"Лифт вызывали после отключения электричества. В карточке пассажиром указан Павел.",choices:[{id:"shaft-down",label:"Спуститься к нижней двери шахты",next:"apartment",primary:true},{id:"shaft-back",label:"Закрыть панель и вернуться",next:"elevator"}]},
+ "burned-note":{chapter:4,location:"КОМНАТА ЕЛЕНЫ",mood:"fire",caption:"ОБНАРУЖЕНО · СКРЫТЫЙ ТЕКСТ",title:"Не он закрыл дверь",text:"<p>Спичка медленно гаснет. На обугленном краю письма проступают слова: «Не он закрыл дверь. Он держал её, пока мы выходили».</p><p>Павел перечитывает фразу. Впервые воспоминание о пожаре меняется: он не тянул дверь на себя — он удерживал её открытой.</p><p>Кто-то вырвал последнюю строку. На бумаге остались только два прокола от скрепки.</p>",evidence:["burnedNote"],note:"Скрытая строка письма говорит, что Павел удерживал дверь открытой.",choices:[{id:"burned-compare",label:"Сопоставить записку с тремя версиями пожара",next:"fire-versions",primary:true},{id:"burned-back",label:"Вернуться к письмам",next:"letters"}]},
+ "memory-room":{chapter:4,location:"КОМНАТА ЕЛЕНЫ",mood:"interior",caption:"КАССЕТА · ДОПОЛНИТЕЛЬНЫЙ ФРАГМЕНТ",title:"Голос по ту сторону",text:"<p>Павел прокручивает плёнку назад и сверяет паузы с журналом жильцов. Между ударами слышен второй голос.</p><blockquote>«Паша, отпусти дверь».</blockquote><p>Павел узнаёт собственный голос. Но запись сделана в ночь пожара, когда ему было двенадцать. Голос звучит так, будто говорит взрослый человек, который уже знает, чем всё закончится.</p>",evidence:["recordingLog"],note:"На кассете есть второй голос — взрослый Павел просит отпустить дверь.",choices:[{id:"memory-register",label:"Сопоставить запись с журналом жильцов",next:"register",primary:true},{id:"memory-fire",label:"Вернуться к трём версиям пожара",next:"fire-versions"}]},
+ "boiler-basement":{chapter:2,location:"ПОДВАЛ ЖЭКа",mood:"room",caption:"СЛУЖЕБНЫЙ ВХОД · 11:42",title:"Запах мокрой изоляции",text:"<p>Юрий долго ищет ключи, затем отдаёт один — без бирки. «Только ничего не включай, — говорит он. — Там линия давно мёртвая».</p><p>В подвале пахнет угольной пылью и мокрой резиной. На стене висит схема электропроводки. Линия дома №17 обведена красным карандашом, хотя на общей схеме её нет.</p><p>За металлической дверцей слышно тихое потрескивание.</p>",note:"Юрий пустил Павла в подвал ЖЭКа. На схеме сохранилась отдельная линия дома №17.",choices:[{id:"open-switchboard",label:"Открыть щитовую и сверить маркировку",next:"boiler-switchboard",primary:true},{id:"leave-boiler",label:"Не рисковать и вернуться к Юрию",next:"mechanic"}]},
+ "boiler-switchboard":{chapter:2,location:"ЭЛЕКТРОЩИТОВАЯ ЖЭКа",mood:"fire",caption:"ЩИТ №4 · СХЕМА ЛИНИЙ",title:"Ток, которого быть не должно",text:"<p>На дверце три рубильника. Под ними подписи: «4», «16» и «резерв». Внутри схемы тонкая линия уходит за стену и заканчивается цифрами 0217.</p><p>Павел вспоминает квитанцию: показания счётчика тоже заканчивались на 0217. Если отключить не ту линию, можно погасить весь квартал.</p><p>Нужно выбрать, какую линию проверить первой.</p>",choices:[{id:"switch-correct",label:"Проверить резервную линию с отметкой 0217",next:"boiler-record",primary:true},{id:"switch-wrong-4",label:"Отключить линию №4",effect:"wrong-switchboard"},{id:"switch-wrong-16",label:"Отключить линию №16",effect:"wrong-switchboard"}]},
+ "boiler-record":{chapter:2,location:"ЭЛЕКТРОЩИТОВАЯ ЖЭКа",mood:"fire",caption:"КАРТОЧКА · 02:17",title:"Линия оставалась включённой",text:"<p>За схемой приклеена карточка аварийного щита. В ней указано: линию дома №17 отключили в 01:50, но контрольный индикатор продолжал мигать до 02:17.</p><p>Последняя отметка сделана рукой Юрия Климова. На полях написано: «Не выключать повторно — там ещё люди».</p><p>Павел понимает: кто-то знал, что в доме оставались люди, и всё равно подписал отключение.</p>",evidence:["maintenanceCard"],note:"Аварийная карточка подтверждает: после официального отключения в доме №17 ещё оставались люди.",choices:[{id:"boiler-to-teacher",label:"Показать карточку Нине Андреевне",next:"teacher",primary:true},{id:"boiler-to-address",label:"Вернуться к сопоставлению адреса",next:"address"}]},
+ "school-attic":{chapter:2,location:"СТАРАЯ ШКОЛА · ЧЕРДАК",mood:"room",caption:"ЗАПЕРТЫЙ АРХИВ · 12:08",title:"Папка без названия",text:"<p>Лестница на чердак заканчивается дверью с тремя замками. На стене мелом написано: «Сначала вспомни год, потом номер класса».</p><p>В школьном альбоме дата на снимке не указана, но на обороте фотографии Павла и Елены есть след от штампа: 17 / 88.</p><p>На замках нанесены цифры 1–9. Код нужно восстановить по двум частям надписи.</p>",choices:[{id:"attic-code-right",label:"17 · 88 · 4",next:"school-projector",primary:true},{id:"attic-code-wrong",label:"18 · 87 · 4",effect:"wrong-attic-code"},{id:"attic-code-wrong-2",label:"17 · 96 · 2",effect:"wrong-attic-code"}]},
+ "school-projector":{chapter:2,location:"ШКОЛЬНЫЙ ЧЕРДАК",mood:"room",caption:"КИНОПЛЁНКА · 17 ЯНВАРЯ",title:"Тот, кто не вышел из кадра",text:"<p>В папке лежит киноплёнка школьного праздника. Павел запускает старый проектор. На экране дети выходят из актового зала, но один силуэт остаётся у двери.</p><p>Елена стоит рядом с проектором. Она смотрит прямо в объектив, словно знает, что запись будут пересматривать спустя годы.</p><p>Когда свет гаснет, силуэт не исчезает. Он поворачивает голову в сторону Павла.</p>",evidence:["classReel"],note:"Школьная плёнка показывает третью фигуру, оставшуюся в здании после эвакуации.",choices:[{id:"reel-teacher",label:"Спросить Нину Андреевну о третьей фигуре",next:"teacher",primary:true},{id:"reel-archive",label:"Вернуться к планам микрорайона",next:"archive"}]},
+ "hotel-laundry":{chapter:1,location:"ГОСТИНИЦА «СЕВЕР» · ПРАЧЕЧНАЯ",mood:"room",caption:"СЛУЖЕБНЫЙ КОРИДОР · 22:03",title:"Комплект на семнадцатую комнату",text:"<p>За дверью прачечной работает одна лампа. Машины отключены, но барабан одной из них медленно вращается.</p><p>На тележке лежит свежий комплект белья. На бирке написано «17». Администратор уверяла, что в гостинице всего шестнадцать комнат.</p><p>В журнале выдачи последняя строка заполнена сегодняшней датой. Рядом с подписью администратора стоит второй, более старый росчерк.</p>",choices:[{id:"laundry-ledger-open",label:"Сверить бирку с журналом выдачи",next:"laundry-ledger",primary:true},{id:"laundry-back",label:"Вернуться к книге регистрации",next:"hotel-record"}]},
+ "laundry-ledger":{chapter:1,location:"ГОСТИНИЦА «СЕВЕР» · ПРАЧЕЧНАЯ",mood:"fire",caption:"ЖУРНАЛ ВЫДАЧИ · КОМНАТА 17",title:"Две подписи одной рукой",text:"<p>В книге выдачи две записи на комнату 17. Одна датирована сегодняшним числом, другая — январём 1988 года. Обе подписи администратора совпадают, хотя между ними восемь лет.</p><p>На полях карандашом приписано: «Не менять бельё, пока гость не уйдёт». Под записью стоит время 02:17.</p><p>Павел слышит за стеной, как кто-то трижды стучит коротко и один раз длинно.</p>",evidence:["laundryTag"],note:"В гостинице обслуживают комнату №17, которой официально не существует. Записи повторяются с 1988 года.",choices:[{id:"laundry-to-phone",label:"Проверить телефонный ритм",next:"phone",primary:true},{id:"laundry-to-hotel",label:"Вернуться в комнату 12",next:"hotel"}]},
+ "confession":{chapter:5,location:"ПОДЪЕЗД ДОМА №17",mood:"house",caption:"ДВЕРЬ КВАРТИРЫ · БЕЗ НОМЕРА",title:"Имя на двери",text:"<p>Когда Павел произносит имя, в подъезде загорается свет. На табличке квартиры вместо номера появляется фамилия «Орлов».</p><p>Из-за двери слышится голос Елены: «Теперь можно открыть». Ручка медленно опускается сама, но дверь остаётся закрытой.</p><p>Павел понимает, что может войти — или уйти, пока дверь ещё держит форму.</p>",choices:[{id:"open-door",label:"Открыть дверь и остаться",next:"stay-ending",primary:true},{id:"walk-away",label:"Отойти от двери и уехать",next:"empty-ending"}]},
+  "truth-ending":{chapter:5,location:"КВАРТИРА №17 · 02:17",mood:"fire",caption:"ВОССТАНОВЛЕННАЯ ХРОНОЛОГИЯ",title:"Те, кто остался за дверью",ending:"truth",text:"<p>Павел раскладывает на полу все материалы: карточку аварийного щита, школьную плёнку, бирку прачечной, проявившуюся записку, расшифровку кассеты и запись из лифтовой шахты.</p><p>Теперь события складываются в одну последовательность. Электричество отключили, когда в доме ещё оставались люди. Юрий знал об этом. Павел удерживал дверь открытой, пока остальные выходили, а голос на кассете принадлежал ему самому — только из другого времени.</p><p>Елена не просит оправдать его. Она просит назвать тех, кого не внесли в список эвакуированных. Павел вписывает их имена в пустую строку. Впервые за много лет за дверью становится тихо.</p><blockquote>Дом исчез не потому, что о нём забыли. Он исчез потому, что никто не записал, кто из него вышел.</blockquote><p>Когда Павел поднимает голову, на столе лежит обычный ключ. На бирке больше нет номера 4/17.</p>"}
 };
 
 let state = freshState();
@@ -291,7 +315,7 @@ function playSceneCue(id){
 }
 
 function freshState(){
-  return {version:1,scene:"arrival",visited:[],evidence:[],choices:{},flags:{},notes:[],ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  return {version:2,scene:"arrival",visited:[],evidence:[],inventory:[],selectedItem:null,usedItems:[],choices:{},flags:{},notes:[],ending:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
 }
 function safeState(raw){
   if(!raw || typeof raw!=="object" || Array.isArray(raw)) return null;
@@ -301,8 +325,12 @@ function safeState(raw){
   const found = Array.isArray(raw.evidence) ? [...new Set(raw.evidence.filter(id=>validIds.has(id)))] : [];
   const choices = raw.choices && typeof raw.choices==="object" && !Array.isArray(raw.choices) ? raw.choices : {};
   const flags = raw.flags && typeof raw.flags==="object" && !Array.isArray(raw.flags) ? raw.flags : {};
-  const ending = ["morning","stay","empty"].includes(raw.ending) ? raw.ending : null;
-  return {version:1,scene:raw.scene,visited:[...new Set(visited)],evidence:found,choices,flags,notes:Array.isArray(raw.notes)?raw.notes.filter(x=>typeof x==="string").slice(-20):[],ending,createdAt:raw.createdAt||new Date().toISOString(),updatedAt:raw.updatedAt||new Date().toISOString()};
+  const ending = ["morning","stay","empty","truth"].includes(raw.ending) ? raw.ending : null;
+  const carry=["key17","matchbox","cassette","letters","negative","utilityBill","mailboxLetter"];
+  const inventory=Array.isArray(raw.inventory)?[...new Set(raw.inventory.filter(id=>carry.includes(id)&&found.includes(id)))]:found.filter(id=>carry.includes(id));
+  const selectedItem=inventory.includes(raw.selectedItem)?raw.selectedItem:null;
+  const usedItems=Array.isArray(raw.usedItems)?[...new Set(raw.usedItems.filter(x=>typeof x==="string"))]:[];
+  return {version:2,scene:raw.scene,visited:[...new Set(visited)],evidence:found,inventory,selectedItem,usedItems,choices,flags,notes:Array.isArray(raw.notes)?raw.notes.filter(x=>typeof x==="string").slice(-30):[],ending,createdAt:raw.createdAt||new Date().toISOString(),updatedAt:raw.updatedAt||new Date().toISOString()};
 }
 function readLocal(){
   try{
@@ -363,6 +391,25 @@ function playSfx(frequency=440,duration=.12,wave="sine"){
 }
 function addEvidence(id){
   if(evidence[id] && !state.evidence.includes(id)){state.evidence.push(id);tone(660,.2,"sine",.05);}
+  if(["key17","matchbox","cassette","letters","negative","utilityBill","mailboxLetter"].includes(id) && !state.inventory.includes(id)) state.inventory.push(id);
+}
+function renderInventory(){
+  const list=$("inventoryList"),status=$("inventoryStatus");if(!list)return;list.innerHTML="";
+  $("inventoryCount").textContent=String(state.inventory.length).padStart(2,"0");
+  if(!state.inventory.length) list.innerHTML="<div class=\"house-empty-evidence\">Важные предметы появятся по ходу расследования.</div>";
+  state.inventory.forEach(id=>{const item=evidence[id];if(!item)return;const button=document.createElement("button");button.type="button";button.className="house-inventory-item"+(state.selectedItem===id?" is-selected":"");button.textContent=item.symbol+" · "+item.title;button.addEventListener("click",()=>{state.selectedItem=state.selectedItem===id?null:id;persist(false);renderInventory();});list.appendChild(button);});
+  status.textContent=state.selectedItem?"Выбран предмет: "+evidence[state.selectedItem].title:"Выбери предмет для применения в сцене.";
+  $("useItemButton").disabled=!state.selectedItem;
+}
+function useSelectedItem(){
+  const item=state.selectedItem,scene=state.scene;if(!item)return;
+  if(item==="matchbox"&&scene==="wall"){state.flags.hiddenPassage=true;state.selectedItem=null;enterScene("hidden-passage");return;}
+  if(item==="key17"&&scene==="elevator"){state.flags.servicePanel=true;state.selectedItem=null;enterScene("service-shaft");return;}
+  else if(item==="matchbox"&&scene==="letters"){state.flags.letterRevealed=true;state.selectedItem=null;enterScene("burned-note");return;}
+  else if(item==="cassette"&&(scene==="fire-versions"||scene==="register")){state.flags.tapeCompared=true;state.selectedItem=null;enterScene("memory-room");return;}
+  else if(item==="key17"&&scene==="mailbox"){state.flags.mailboxLockOpened=true;addNote("Ключ 4/17 отодвинул внутреннюю защёлку почтового ящика.");state.selectedItem=null;}
+  else{setStatus("Этот предмет здесь не помогает. Попробуй в другой комнате.");return;}
+  persist();render();
 }
 function addNote(note){
   if(note && !state.notes.includes(note)) state.notes.push(note);
@@ -373,9 +420,7 @@ function enterScene(id,syncCloud=true){
   if(!state.visited.includes(id)) state.visited.push(id);
   const scene=scenes[id];
   (scene.evidence||[]).forEach(addEvidence);
-  if(id==="dawn-ending") state.ending="morning";
-  if(id==="stay-ending") state.ending="stay";
-  if(id==="empty-ending") state.ending="empty";
+  if(scene.ending) state.ending=scene.ending;
   if(scene.note) addNote(scene.note);
   persist(syncCloud);
   render();
@@ -437,6 +482,8 @@ function getChoices(id){
     const choices=[{id:"hang-up",label:"Положить трубку и уехать",note:"Не отвечать на вопрос Елены",next:"empty-ending",primary:true}];
     if(mayName) choices.push({id:"say-name",label:"Назвать имя: Юрий Климов",note:"Его подпись стоит рядом со штампом о закрытии двери 4-П",next:"confession"});
     else choices.push({id:"name-locked",label:"Назвать имя",note:"Нужны журнал заявок ЖЭКа и письмо Елены",effect:"locked-name"});
+    const fullTruth=["maintenanceCard","classReel","laundryTag","burnedNote","recordingLog","shaftLog"].every(id=>state.evidence.includes(id));
+    if(fullTruth) choices.push({id:"reveal-truth",label:"Рассказать Елене всё, что удалось восстановить",note:"Все три побочных дела и ключевые улики собраны — открыта полная версия событий",next:"truth-ending",primary:true});
     return choices;
   }
   return (scenes[id] && scenes[id].choices) || [];
@@ -448,11 +495,20 @@ function handleChoice(choice){
     if(choice.effect==="wrong-mailbox") state.flags.mailboxAttempts=(state.flags.mailboxAttempts||0)+1;
     if(choice.effect==="locked-register") state.flags.lockedRegisterTried=true;
     if(choice.effect==="locked-name") state.flags.lockedNameTried=true;
+    if(choice.effect==="wrong-switchboard") state.flags.switchboardAttempts=(state.flags.switchboardAttempts||0)+1;
+    if(choice.effect==="wrong-attic-code") state.flags.atticAttempts=(state.flags.atticAttempts||0)+1;
     state.flags.lastEffect=choice.effect;
     persist();render();return;
   }
   state.choices[state.scene]=choice.id;
   if(choice.set) Object.assign(state.flags,choice.set);
+  state.flags.lastDecision=choice.id;
+  state.flags.decisionCount=(state.flags.decisionCount||0)+1;
+  if(choice.id==="official") state.flags.trustedOfficialVersion=true;
+  if(choice.id==="trust-elena") state.flags.trustedElena=true;
+  if(choice.id==="say-name") state.flags.namedKlimov=true;
+  if(choice.id==="hang-up") state.flags.refusedFinalAnswer=true;
+  if(choice.id==="reveal-truth") state.flags.reconstructedTruth=true;
   if(choice.next) enterScene(choice.next);
 }
 function renderExtra(id){
@@ -498,6 +554,12 @@ function renderExtra(id){
   }
   if(state.flags.lastEffect==="locked-register" && id==="fire-versions") addInlineMessage(extra,"Журнал закрыт. Восстанови больше деталей той ночи: осмотри магнитофонную кассету, письма и фотонегатив.");
   if(state.flags.lastEffect==="locked-name" && id==="final-call") addInlineMessage(extra,"Голос ждёт. В твоих материалах пока недостаточно деталей, чтобы назвать имя.");
+  if(id==="wall" && state.inventory.includes("matchbox")) addInlineMessage(extra,"У котельной можно применить спичечный коробок: свет поможет заметить следы на стене.");
+  if(id==="elevator" && state.inventory.includes("key17")) addInlineMessage(extra,"На панели лифта есть технический замок. Бирка ключа указывает на четвёртый этаж.");
+  if(id==="letters" && state.inventory.includes("matchbox")) addInlineMessage(extra,"На обугленном краю письма видны почти невидимые строки. Попробуй применить спичку.");
+  if((id==="fire-versions"||id==="register") && state.inventory.includes("cassette")) addInlineMessage(extra,"Кассету можно прослушать повторно и сопоставить паузы с документами.");
+  if(id==="boiler-switchboard" && state.flags.switchboardAttempts) addInlineMessage(extra,"Рубильник щёлкнул, но нужная линия не изменилась. Сверь обозначение с квитанцией.");
+  if(id==="school-attic" && state.flags.atticAttempts) addInlineMessage(extra,"Замки не открылись. На фотографии ищи не только дату, но и номер класса.");
 }
 function addInlineMessage(parent,message){
   const div=document.createElement("div");div.className="house-inline-message";div.textContent=message;parent.appendChild(div);
@@ -592,6 +654,16 @@ function renderEvidence(){
     button.addEventListener("click",()=>openEvidence(id));list.appendChild(button);
   });
 }
+function renderSideCases(){
+  const el=$("sideCaseList");if(!el)return;
+  const cases=[
+    {title:"Подвал ЖЭКа",done:state.evidence.includes("maintenanceCard"),started:state.visited.some(id=>["boiler-basement","boiler-switchboard","boiler-record"].includes(id)),hint:"Поговори со слесарем Юрием Климовым."},
+    {title:"Школьный чердак",done:state.evidence.includes("classReel"),started:state.visited.some(id=>["school-attic","school-projector"].includes(id)),hint:"В школьном архиве есть закрытая дверь."},
+    {title:"Комната №17 в гостинице",done:state.evidence.includes("laundryTag"),started:state.visited.some(id=>["hotel-laundry","laundry-ledger"].includes(id)),hint:"Проверь служебный коридор гостиницы."}
+  ];
+  el.innerHTML="";
+  cases.forEach(item=>{const row=document.createElement("div");row.className="house-side-case"+(item.done?" is-done":item.started?" is-active":"");const mark=item.done?"✓":item.started?"…":"—";row.innerHTML="<span class='house-side-case-mark'>"+mark+"</span><span><b>"+escapeHtml(item.title)+"</b><small>"+escapeHtml(item.done?"Дополнительная улика найдена":item.started?"Расследование начато":item.hint)+"</small></span>";el.appendChild(row);});
+}
 function renderNotes(){
   const container=$("caseNotes");container.innerHTML="";
   const notes=state.notes.slice(-3).reverse();
@@ -604,10 +676,10 @@ function render(){
   $("sceneLocation").textContent=scene.location||"СЕВЕРОГОРСК";
   $("sceneTitle").textContent=scene.title;
   $("sceneText").innerHTML=scene.text;
-  renderArt(scene);renderExtra(state.scene);renderChoices(state.scene);renderEvidence();renderNotes();renderProgress();
+  renderArt(scene);renderExtra(state.scene);renderChoices(state.scene);renderEvidence();renderInventory();renderSideCases();renderNotes();renderProgress();
   $("continueButton").disabled=state.visited.length===0;
   if(scene.ending){
-    const endingLabels={morning:"ФИНАЛ 01 · УТРО",stay:"ФИНАЛ 02 · ОСТАТЬСЯ",empty:"ФИНАЛ 03 · ПУСТАЯ СТРОКА"};
+    const endingLabels={morning:"ФИНАЛ 01 · УТРО",stay:"ФИНАЛ 02 · ОСТАТЬСЯ",empty:"ФИНАЛ 03 · ПУСТАЯ СТРОКА",truth:"ФИНАЛ 04 · ПОЛНАЯ ПРАВДА"};
     const flag=$("progressLabel");flag.textContent="100% · "+endingLabels[scene.ending];
     $("saveDescription").textContent="Расследование завершено. Найдено улик: "+state.evidence.length+". Финал можно перечитать или начать новое прохождение.";
     $("sceneChoices").innerHTML="<div class='house-ending-actions'><a class='house-choice primary' href='archive.html'><span>Вернуться в архив</span><b>↗</b></a><button type='button' class='house-choice' id='replayEnding'><span>Пройти расследование заново</span><b>↻</b></button></div>";
@@ -700,6 +772,7 @@ $("soundToggle").addEventListener("click",toggleSound);
 readSoundLevels();syncSoundControls();
 $("ambienceVolume").addEventListener("input",event=>changeSoundLevel("ambience",event.target.value));
 $("effectsVolume").addEventListener("input",event=>changeSoundLevel("effects",event.target.value));
+$("useItemButton").addEventListener("click",useSelectedItem);
 document.querySelectorAll("[data-close-modal]").forEach(el=>el.addEventListener("click",closeModals));
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape"){closeModals();hideRestart();}

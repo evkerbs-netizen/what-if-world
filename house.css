@@ -221,3 +221,10 @@
  .house-inspection-list span{font-size:8px;padding:7px 5px}
 }
 @media(prefers-reduced-motion:reduce){.house-hotspot i{animation:none}}
+
+/* Inventory panel */
+.house-inventory-list{display:grid;gap:7px;margin:14px 0}.house-inventory-item{width:100%;padding:10px;border:1px solid #ffffff20;background:#0a1118;color:#c5cbd0;text-align:left;cursor:pointer;font-size:11px}.house-inventory-item.is-selected{border-color:#d5b779;background:#d5b77912;color:#f0dfbd}.house-inventory-status{font-size:10px!important;line-height:1.55;color:#aab7c0!important}.house-use-item{width:100%;padding:11px 13px;border:1px solid #b9975d88;background:#b9975d14;color:#e3c991;font:11px system-ui;cursor:pointer}.house-use-item:disabled{opacity:.42;cursor:not-allowed}.house-inventory-card{border-color:#b9975d44}
+
+
+/* Optional side investigations */
+.house-side-case-list{display:grid;gap:10px;margin-top:14px}.house-side-case{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:9px 10px;border:1px solid #ffffff16;background:#0a1118}.house-side-case-mark{display:grid;place-items:center;width:20px;height:20px;border:1px solid #65717a;color:#aab4bb;font-size:11px}.house-side-case b{display:block;color:#d4d9dc;font-size:10px;font-weight:600}.house-side-case small{display:block;margin-top:4px;color:#85929b;font-size:9px;line-height:1.45}.house-side-case.is-active{border-color:#b9975d55}.house-side-case.is-active .house-side-case-mark{border-color:#b9975d;color:#d7b777}.house-side-case.is-done{border-color:#718d7655}.house-side-case.is-done .house-side-case-mark{border-color:#718d76;color:#a5c1a8}
