@@ -168,3 +168,15 @@
 }
 .house-scene-art.mood-wall .house-art-building,
 .house-scene-art.mood-wall .house-art-glow{display:none}
+
+/* Compact independent sound controls */
+.house-sound-settings{position:relative}
+.house-sound-settings summary{list-style:none;cursor:pointer;border:1px solid #ffffff25;background:#ffffff08;padding:9px 12px;color:#aab7bf;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.house-sound-settings summary::-webkit-details-marker{display:none}
+.house-sound-settings[open] summary{border-color:#c6a57988;color:#e0c49d}
+.house-sound-panel{position:absolute;right:0;top:calc(100% + 9px);z-index:90;width:min(270px,calc(100vw - 32px));padding:16px;border:1px solid #c6a57966;background:#101820f5;box-shadow:0 18px 50px #000b;backdrop-filter:blur(14px)}
+.house-sound-panel label{display:flex;justify-content:space-between;gap:12px;margin:2px 0 8px;color:#cbd4d8;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.house-sound-panel output{color:var(--house-gold);font-variant-numeric:tabular-nums}
+.house-sound-panel input{width:100%;margin:0 0 15px;accent-color:#c6a579;touch-action:pan-y}
+.house-sound-panel input:last-child{margin-bottom:0}
+@media(max-width:650px){.house-top-actions{gap:7px}.house-sound-settings summary{padding:8px 9px;font-size:8px}}
