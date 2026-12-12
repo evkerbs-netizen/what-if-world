@@ -7,7 +7,7 @@
 <meta name="description" content="Дело №002 — Дом, которого нет. Мистическое расследование в северном городе, январь 1996 года.">
 <title>Дело №002 — Дом, которого нет | ЗА ГРАНЬЮ</title>
 <link rel="stylesheet" href="game.css?v=6">
-<link rel="stylesheet" href="house.css?v=3">
+<link rel="stylesheet" href="house.css?v=4">
 </head>
 <body class="house-page">
 <div class="house-grain" aria-hidden="true"></div>
@@ -49,6 +49,7 @@
     <section class="house-main-panel">
       <div class="house-scene-art mood-station" id="sceneArt" role="img" aria-label="Заснеженная улица северного города">
         <img id="scenePhoto" class="house-scene-photo" alt="" hidden>
+        <div id="inspectionLayer" class="house-inspection-layer" hidden aria-label="Объекты для осмотра"></div>
         <div class="house-art-snow"></div><div class="house-art-glow"></div><div class="house-art-building"></div><div class="house-art-caption" id="artCaption">СЕВЕРОГОРСК · 19:40</div>
         <span class="house-art-code" id="sceneCode">REC · 002/01</span>
       </div>
@@ -126,6 +127,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="cloud.js"></script>
-<script src="house.js?v=15"></script>
+<script src="house.js?v=16"></script>
 </body>
 </html>
