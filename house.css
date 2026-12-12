@@ -180,3 +180,44 @@
 .house-sound-panel input{width:100%;margin:0 0 15px;accent-color:#c6a579;touch-action:pan-y}
 .house-sound-panel input:last-child{margin-bottom:0}
 @media(max-width:650px){.house-top-actions{gap:7px}.house-sound-settings summary{padding:8px 9px;font-size:8px}}
+
+
+/* Interactive apartment investigation prototype */
+.house-scene-art.is-inspection{
+  background-image:url("assets/house/apartment.svg") !important;
+  background-size:100% 100% !important;
+  background-position:center !important;
+}
+.house-inspection-layer{position:absolute;inset:0;z-index:6;pointer-events:none}
+.house-hotspot{
+  position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;
+  min-width:74px;padding:0;border:0;background:transparent;color:#f0e5d1;pointer-events:auto;
+  text-shadow:0 2px 8px #000;font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+}
+.house-hotspot i{display:block;width:27px;height:27px;border:1px solid #e6c58e;border-radius:50%;background:#c6a57928;box-shadow:0 0 0 5px #c6a57916,0 0 22px #e3c18a88;animation:houseHotspotPulse 2.2s ease-in-out infinite}
+.house-hotspot span{padding:4px 7px;background:#080d12d9;border:1px solid #c6a57955;white-space:nowrap}
+.house-hotspot:hover i,.house-hotspot:focus-visible i{background:#c6a57988;box-shadow:0 0 0 7px #c6a57922,0 0 28px #e3c18aaa}
+.house-hotspot:focus-visible{outline:2px solid #e6c58e;outline-offset:7px}
+.house-hotspot.is-found{opacity:.62}
+.house-hotspot.is-found i{border-color:#9bb39e;background:#78977a55;box-shadow:none;animation:none}
+.house-hotspot.is-found span{border-color:#78977a55;color:#d0dfd0}
+.house-hotspot:disabled{cursor:default}
+.house-inspection-panel{padding:15px;border:1px solid #c6a57955;background:linear-gradient(145deg,#c6a5790d,#ffffff04);margin-bottom:12px}
+.house-inspection-head{display:flex;justify-content:space-between;align-items:center;color:#b9c4cb;font-size:9px;letter-spacing:.16em}
+.house-inspection-head b{font:12px ui-monospace,monospace;color:var(--house-gold)}
+.house-inspection-progress{height:3px;background:#ffffff16;margin:10px 0 12px}
+.house-inspection-progress i{display:block;height:100%;background:linear-gradient(90deg,#81968b,var(--house-gold));transition:width .25s ease}
+.house-inspection-detail{margin:0 0 12px;color:#d2d8d8;font-size:12px;line-height:1.75}
+.house-inspection-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.house-inspection-list span{padding:7px 8px;border:1px solid #ffffff16;color:#9eabb2;font-size:9px}
+.house-inspection-list span.found{border-color:#78977a55;color:#c5d5c6}
+@keyframes houseHotspotPulse{0%,100%{box-shadow:0 0 0 4px #c6a57918,0 0 14px #e3c18a66}50%{box-shadow:0 0 0 8px #c6a57908,0 0 24px #e3c18aaa}}
+@media(max-width:650px){
+ .house-hotspot{min-width:58px;font-size:7px;gap:3px}
+ .house-hotspot i{width:23px;height:23px}
+ .house-hotspot span{padding:3px 5px}
+ .house-inspection-panel{padding:12px}
+ .house-inspection-detail{font-size:11px}
+ .house-inspection-list span{font-size:8px;padding:7px 5px}
+}
+@media(prefers-reduced-motion:reduce){.house-hotspot i{animation:none}}
