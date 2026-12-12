@@ -248,9 +248,7 @@ function enterScene(id,syncCloud=true){
   if(!state.visited.includes(id)) state.visited.push(id);
   const scene=scenes[id];
   (scene.evidence||[]).forEach(addEvidence);
-  if(id==="dawn-ending") state.ending="morning";
-  if(id==="stay-ending") state.ending="stay";
-  if(id==="empty-ending") state.ending="empty";
+  if(scene.ending) state.ending=scene.ending;
   if(scene.note) addNote(scene.note);
   persist(syncCloud);
   render();
