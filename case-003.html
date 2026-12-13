@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дело №003 — «Последний тост» · ЗА ГРАНЬЮ</title>
+<style>
+:root{--bg:#14201e;--paper:#ddd5bd;--ink:#1c1a16;--red:#a63d2f;--brass:#c3a15a;--mut:#8fa39c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#263b35 0%,var(--bg) 58%);color:var(--paper);font:17px/1.6 Georgia,serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px;min-height:100vh}
+h1{font-size:28px;margin:8px 0 4px;letter-spacing:.5px}
+h2{font-size:20px;margin:24px 0 8px;color:var(--brass)}
+.sub{color:var(--mut);font-style:italic;margin:0 0 16px}
+.card{background:var(--paper);color:var(--ink);padding:14px 16px;border-left:5px solid var(--red);margin:12px 0;font-family:"Courier New",monospace;font-size:15px;line-height:1.5}
+.card b{display:block;font-family:Georgia,serif;font-size:16px;margin-bottom:4px}
+button{display:block;width:100%;text-align:left;background:transparent;color:var(--paper);border:1px solid var(--mut);padding:12px 14px;margin:8px 0;font:inherit;border-radius:2px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--brass);outline:2px solid var(--brass);outline-offset:1px}
+button.on{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+button.red{border-color:var(--red);color:#e8b3a9}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.nav button{width:auto;padding:8px 12px;margin:0;font-size:15px}
+.found{color:var(--brass);font-size:15px}
+.meter{height:5px;background:#34443e;margin:12px 0 20px;border-radius:8px;overflow:hidden}.meter span{display:block;height:100%;background:var(--brass);transition:width .25s}.muted{color:var(--mut);font-size:14px}.dialogue{border-left:2px solid var(--brass);padding:8px 14px;margin:12px 0;background:#ffffff08}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.topline button{width:auto;margin:0;padding:7px 10px;font-size:13px}.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);padding:2px 12px;transform:rotate(-4deg);font-weight:bold;margin:8px 0}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+const SAVE="zagranju_case_003_v1";
+
+/* ---------- УЛИКИ ---------- */
+const EV={
+ watch:{t:"Часы Вольского",d:"Стрелки встали на 22:40, стекло цело. Но заводная головка вытянута: время переведено вручную. Часы остановили не удар и не падение."},
+ thread:{t:"Капроновая нить",d:"Волокна на бородке ключа и тёмная потёртость на дверной раме. Ключ в замке изнутри повернули снаружи — за нить, продетую в щель."},
+ letter:{t:"Неотправленное письмо",d:"Черновик в министерство: «В аптеке санатория не сходятся списания барбитала. Ответственный — врач Исаев. Прошу проверку». Дата — сегодня."},
+ pharm:{t:"Аптечный журнал",d:"Сегодня списано три дозы барбитала по подписи Исаева. Пациента в списках нет. Вкус и запах барбитала легко скрыть в коньяке."},
+ temp:{t:"Слова практикантки Иры",d:"В 22:55 она взяла температуру тела: 31,8°. «За двадцать минут так не остывают. Часа три, не меньше». Исаев велел записать смерть в 22:40."},
+ ice:{t:"Поднос со льдом",d:"Официант оставил лёд у двери в 22:00. Он растаял в лужу и не тронут: внутрь его никто не забирал. Вольский не открывал дверь после десяти."},
+ spare:{t:"Запасной ключ Лидии",d:"Лидия носит ключ в сумочке. Пыль в замке нетронута, ключ чистый. Она им не пользовалась. Ссору в 21:00 слышали все, но на этом всё."},
+ snow:{t:"Следы на снегу",d:"Глеб катался на лыжах с 21:00 до 22:30. Лыжня идёт круг по лесу и не подходит к окнам кабинета. Он далеко от места."},
+ ash:{t:"Обгоревшие бумаги",d:"В котельной Маргарита сожгла подделанные отчёты о питании. Это мошенничество, но к убийству отношения не имеет: накладные датированы прошлым месяцем."}
+};
+const KEY=["watch","thread","letter","pharm","temp"];
+
+/* ---------- МЕСТА ---------- */
+const LOC={
+ study:{n:"Кабинет",t:"Кабинет директора. Радиатор раскалён. На столе графин с коньяком, рядом пустая рюмка. Дверь заперта изнутри, ключ торчит в замке. Вольский сидит в кресле, будто задремал.",o:[["watch","Осмотреть часы на руке"],["thread","Осмотреть замок и ключ"],["letter","Просмотреть бумаги на столе"]]},
+ lab:{n:"Лазарет",t:"Лазарет. Исаев молча подаёт журналы. Ира сидит в углу, бледная, с блокнотом.",o:[["pharm","Взять аптечный журнал"],["temp","Поговорить с Ирой"]]},
+ hall:{n:"Коридор",t:"Коридор перед кабинетом. Лужа у двери, на подносе стаканы без льда.",o:[["ice","Расспросить официанта про лёд"]]},
+ room:{n:"Комната Лидии",t:"Лидия сидит у окна, платок в руке. Говорит ровно, слишком ровно.",o:[["spare","Попросить показать запасной ключ"]]},
+ yard:{n:"Двор",t:"Ночь, мороз. Глеб стряхивает снег с лыж. В снегу видна лыжня.",o:[["snow","Проверить лыжню"]]},
+ boiler:{n:"Котельная",t:"Жар из топки. Маргарита держит в руке кочергу, глаза красные. В золе белеют недогоревшие листы.",o:[["ash","Разгрести золу"]]}
+};
+
+/* ---------- ПОДОЗРЕВАЕМЫЕ ---------- */
+const SUS={
+ lidia:{n:"Лидия Вольская, жена",d:"Ссорилась с мужем в 21:00. Наследница."},
+ marg:{n:"Маргарита Лунина, секретарь",d:"Мужа не любила, но и убивать его ей незачем. Скрывает что-то в котельной."},
+ gleb:{n:"Глеб Вольский, племянник",d:"Должен деньги. Весь вечер «на лыжах»."},
+ isaev:{n:"Ренат Исаев, врач",d:"Первым осмотрел тело и назвал время смерти. Его видели в столовой после 20:30 — это подтверждает лишь время после предполагаемого убийства."}
+};
+
+/* ---------- СОСТОЯНИЕ ---------- */
+let S={at:"intro",ev:[],sel:[],who:null,talk:[],notes:[],sound:false};
+try{const r=JSON.parse(localStorage.getItem(SAVE)||"null");if(r&&Array.isArray(r.ev))S={...S,...r,ev:r.ev.filter(k=>EV[k]),sel:Array.isArray(r.sel)?r.sel.filter(k=>EV[k]):[],talk:Array.isArray(r.talk)?r.talk.filter(k=>SUS[k]):[],notes:Array.isArray(r.notes)?r.notes.filter(k=>SUS[k]):[],sound:!!r.sound}}catch(_){}
+const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(_){}};
+const $=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const go=a=>{S.at=a;save();draw();window.scrollTo(0,0)};
+const take=k=>{if(!S.ev.includes(k))S.ev.push(k);save();draw()};
+
+function nav(){return '<div class="topline"><span class="muted">САНАТОРИЙ «ЕЛЬНИКИ» · 14.02.1978</span><button data-sound="1">Звук: '+(S.sound?'вкл':'выкл')+'</button></div><div class="meter"><span style="width:'+Math.round(S.ev.length/Object.keys(EV).length*100)+'%"></span></div><div class="nav">'+Object.keys(LOC).map(k=>`<button data-go="${k}">${LOC[k].n}</button>`).join("")+'<button data-go="board">Досье ('+S.ev.length+')</button><button data-go="interviews">Допросы</button></div>'}
+
+let audioCtx=null;function beep(freq,duration){if(!S.sound)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.035,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+function draw(){
+ let h="";
+ if(S.at==="intro"){
+  h=`<h1>Последний тост</h1><p class="sub">Дело №003 · санаторий «Ельники», 14 февраля 1978 года</p>
+  <p>Метель закрыла дорогу. В 22:40 директора санатория Аркадия Вольского нашли мёртвым в кабинете. Дверь заперта изнутри, ключ в замке, окна закрыты. Милиция доберётся только к утру. Следователь — вы.</p>
+  <p>Осмотрите шесть мест, соберите улики, поговорите с четырьмя подозреваемыми и восстановите ход событий. Не всякая ложь связана с убийством. Важны не только найденные предметы, но и то, как они складываются в единую версию.</p><p class="muted">Прогресс сохраняется автоматически на этом устройстве.</p>
+  <button data-go="study">Войти в кабинет</button>
+  ${S.ev.length?'<button class="red" data-reset="1">Начать заново</button>':''}`;
+ }else if(LOC[S.at]){
+  const L=LOC[S.at];
+  h=nav()+`<h2>${L.n}</h2><p>${L.t}</p>`+L.o.map(([k,txt])=>S.ev.includes(k)?
+   `<div class="card"><b>${EV[k].t}</b>${EV[k].d}</div>`:`<button data-take="${k}">${txt}</button>`).join("");
+ }else if(S.at==="board"){
+  h=nav()+`<h2>Улики</h2>`+(S.ev.map(k=>`<div class="card"><b>${EV[k].t}</b>${EV[k].d}</div>`).join("")||'<p class="sub">Пока ничего не найдено.</p>')+
+  `<h2>Подозреваемые</h2>`+Object.values(SUS).map(s=>`<p><b>${s.n}</b><br>${s.d}</p>`).join("")+`<p class="muted">Найдено улик: ${S.ev.length} из ${Object.keys(EV).length}. Опрошено: ${S.talk.length} из 4.</p>`+
+  `<button class="red" data-go="accuse">Назвать убийцу</button>`;
+ }else if(S.at==="interviews"){
+  const people=[
+   ["isaev","Ренат Исаев","«Я осмотрел тело и сообщил время. После 20:30 я был в столовой. В 22:40 меня видели свидетели».", "Врач слишком охотно повторяет про столовую. Если предъявить аптечный журнал, он отвечает: «Списание — не доказательство убийства».", "pharm"],
+   ["lidia","Лидия Вольская","«Мы поссорились. Он собирался уехать и оставить меня ни с чем. Но после девяти я его не видела».", "Увидев запасной ключ, Лидия признаётся: «Я держала его при себе. В кабинет не входила».", "spare"],
+   ["marg","Маргарита Лунина","«Я сжигала бумаги. Это отчёты, да. Вольский заставлял меня подписывать цифры, которых не было».", "Она подтверждает подлог, но накладные действительно прошлогодние по делу питания — к смерти это не ведёт.", "ash"],
+   ["gleb","Глеб Вольский","«Я катался на лыжах. Долги — мои проблемы. Дядя обещал помочь, потом передумал».", "Следы на снегу подтверждают маршрут: лыжня не подходит к окнам кабинета.", "snow"]
+  ];
+  h=nav()+'<h2>Допросная</h2><p>Сначала задайте вопросы. Затем предъявите найденную улику — реакция подозреваемого сохранится в протоколе.</p>'+people.map(([id,n,q,a,clue])=>`<section class="card"><b>${n}</b>${q}<p>${S.talk.includes(id)?a:'Пока подозреваемый не дал дополнительных показаний.'}</p><button data-talk="${id}">${S.talk.includes(id)?'Обновить показания':'Задать прямые вопросы'}</button>${S.talk.includes(id)&&S.ev.includes(clue)?`<button data-present="${id}">${S.notes.includes(id)?'Улика предъявлена: ':'Предъявить: '}${EV[clue].t}</button>`:''}${S.notes.includes(id)?`<p class="dialogue">${({isaev:'Исаев замолкает на секунду: «Журнал не доказывает, что я использовал препарат. Вы ничего не докажете».' ,lidia:'Лидия показывает ключ: «Он всё время был у меня. Я боялась, что он уедет, но в кабинет не входила».',marg:'Маргарита признаёт подлог в отчётах, но настаивает: «Это было в прошлом месяце. К смерти Вольского не относится».',gleb:'Глеб подтверждает маршрут лыжни: «К кабинету я не подходил. Можете проверить следы».'})[id]}</p>`:''}</section>`).join('');
+}else if(S.at==="accuse"){
+  h=nav()+`<h2>Обвинение</h2><p>Кто убил Вольского?</p>`+
+  Object.entries(SUS).map(([k,s])=>`<button class="${S.who===k?'on':''}" data-who="${k}">${s.n}</button>`).join("")+
+  `<p>Чем докажете? Выберите улики (${S.sel.length}).</p>`+
+  (S.ev.map(k=>`<button class="${S.sel.includes(k)?'on':''}" data-sel="${k}">${EV[k].t}</button>`).join("")||'<p class="sub">Улик нет.</p>')+
+  `<button class="red" data-go="verdict">Предъявить обвинение</button>`;
+ }else if(S.at==="verdict"){
+  const good=S.sel.filter(k=>KEY.includes(k)).length; const chain=[["watch","temp"],["thread"],["letter"],["pharm"]].every(group=>group.some(k=>S.sel.includes(k)));
+  if(!S.who){
+   h=nav()+`<span class="stamp">НЕТ ОБВИНЕНИЯ</span><h1>Вы не выбрали подозреваемого</h1><p>Сначала укажите, кого обвиняете, затем предъявите доказательства.</p><button data-go="accuse">Вернуться к обвинению</button>`;
+  }else if(S.who==="isaev"&&chain){
+   h=`<span class="stamp">ДЕЛО ЗАКРЫТО</span><h1>Правда</h1>
+   <p>Исаев убил Вольского примерно около восьми вечера, когда тот собирался отправить письмо о хищении барбитала. Он подмешал препарат в коньяк, запер кабинет снаружи на нитку и перевёл стрелки на 22:40, чтобы смерть пришлась на время, когда он сидел в столовой при двадцати свидетелях. Тело остыло слишком сильно, и Ира это заметила.</p>
+   <p>Лидия лгала о ссоре, Маргарита жгла отчёты, а Глеб просто бежал от долгов. Каждая ложь была мелкой, и каждая прикрывала чужую тайну. Исаев воспользовался этим.</p>`;
+  }else if(S.who==="isaev"&&good>=3&&!chain){
+   h=`<span class="stamp">ЦЕПОЧКА НЕ СОШЛАСЬ</span><h1>Версия не доказана</h1><p>Вы собрали несколько важных улик, но доказательная цепочка неполная. Нужны: время смерти (часы или слова Иры), способ запирания (нить), мотив (письмо) и подтверждение яда (аптечный журнал).</p>`;
+  }else if(S.who==="isaev"){
+   h=`<span class="stamp">НЕДОСТАТОЧНО УЛИК</span><h1>Он уйдёт</h1><p>Вы назвали верного человека, но доказательств слишком мало. Адвокат разобьёт ваши доводы. Вернитесь к уликам и соберите доказательства времени смерти, способа запирания, мотива и яда.</p>`;
+  }else{
+   h=`<span class="stamp">ОШИБКА</span><h1>Невиновный</h1><p>${SUS[S.who]?.n||"Никто не назван"} не убивал директора. Настоящий убийца наблюдал за вами из столовой и улыбался. К утру метель стихнет, а дело уйдёт в архив нераскрытым.</p>`;
+  }
+  h+=`<button data-go="accuse">Пересмотреть обвинение</button><button class="red" data-reset="1">Начать заново</button>`;
+ }
+ $.innerHTML=h;
+}
+
+$.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const d=b.dataset;
+ if(d.go)go(d.go);
+ else if(d.take)take(d.take);
+ else if(d.sound){S.sound=!S.sound;save();draw();if(S.sound)beep(440,.08)}
+ else if(d.talk){if(!S.talk.includes(d.talk))S.talk.push(d.talk);save();draw()}
+ else if(d.present){if(!S.notes.includes(d.present))S.notes.push(d.present);save();draw();beep(620,.12)}
+ else if(d.who){S.who=d.who;save();draw()}
+ else if(d.sel){const i=S.sel.indexOf(d.sel);i<0?S.sel.push(d.sel):S.sel.splice(i,1);save();draw()}
+ else if(d.reset){S={at:"intro",ev:[],sel:[],who:null,talk:[],notes:[],sound:false};save();draw()}
+});
+draw();
+</script>
+</body>
+</html>
