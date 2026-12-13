@@ -518,3 +518,11 @@
 .house-home-feature-art span{z-index:2;text-shadow:0 2px 12px #000}
 .house-archive-art{overflow:hidden;position:relative}
 .house-archive-art img{z-index:0}
+
+
+/* Дело №003 — «Последний тост» */
+.case003-art{background:radial-gradient(ellipse at 50% 32%,#8d6a3d55,transparent 42%),linear-gradient(145deg,#17211f,#3c3024 52%,#0b1110)!important}
+.case003-art:before,.case003-art:after{display:none!important}
+.case003-archive-art{position:relative;background:radial-gradient(ellipse at 50% 40%,#8d6a3d66,transparent 38%),linear-gradient(145deg,#17211f,#3c3024 52%,#0b1110)!important;display:flex;align-items:flex-end;padding:18px}
+.case003-archive-art span{color:#dec59f;font-size:10px;letter-spacing:.2em}
+@media(max-width:680px){.case003-home-feature .house-home-feature-copy{padding:26px 20px}.case003-archive-feature .archive-feature-grid{grid-template-columns:1fr}.case003-archive-art{min-height:130px}}
