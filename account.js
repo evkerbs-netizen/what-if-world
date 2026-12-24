@@ -12,34 +12,73 @@
     notice.classList.toggle("error", !!isError);
     notice.hidden = !text;
   }
+  function setVisible(element, visible, display = "block") {
+    if (!element) return;
+    element.hidden = !visible;
+    element.style.setProperty("display", visible ? display : "none", "important");
+    element.style.setProperty("visibility", visible ? "visible" : "hidden", "important");
+    element.style.setProperty("pointer-events", visible ? "auto" : "none", "important");
+  }
+  function setAuthDecoration(state) {
+    const card = document.querySelector(".account-card");
+    if (card) card.dataset.authMode = state;
+    const heading = $("authModeHeading");
+    const footer = $("authModeFooter");
+    if (heading) {
+      heading.textContent = state === "signup" ? "Регистрация" : state === "recovery" ? "Новый пароль" : "";
+      setVisible(heading, state === "signup" || state === "recovery", "grid");
+    }
+    if (footer) {
+      footer.textContent = state === "signup" ? "Уже есть аккаунт? Войти" : "";
+      setVisible(footer, state === "signup", "grid");
+    }
+  }
+  function resetPasswordVisibility() {
+    const input = $("password");
+    const toggle = $("togglePassword");
+    input.type = "password";
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", "false");
+      toggle.setAttribute("aria-label", "Показать пароль");
+      toggle.textContent = "Показать пароль";
+    }
+  }
   function enterRecoveryMode() {
     recoveryMode = true;
     $("authForms").hidden = false;
     $("signedIn").hidden = true;
-    $("emailField").hidden = true;
+    setVisible($("emailField"), false);
     $("email").required = false;
     $("password").value = "";
+    resetPasswordVisibility();
+    $("password").required = true;
     $("password").autocomplete = "new-password";
     $("password").placeholder = tr("Enter your new password");
-    $("forgotButton").hidden = true;
-    document.querySelector(".tabs").hidden = true;
-    $("nameField").hidden = true;
+    setVisible($("forgotButton"), false);
+    setVisible(document.querySelector(".tabs"), false);
+    setVisible($("nameField"), false);
     $("submitButton").textContent = tr("Update password ↗");
+    setAuthDecoration("recovery");
     message(tr("Email confirmed. Enter a new password to finish account recovery."));
   }
   function setMode(next) {
-    mode = next;
-    document.querySelectorAll("[data-tab]").forEach(button => button.classList.toggle("active", button.dataset.tab === mode));
-    // Set both the semantic hidden flag and inline display to defeat legacy/theme CSS overrides.
-    const nameField = $("nameField");
-    const showNameField = mode === "signup" && !recoveryMode;
-    nameField.hidden = !showNameField;
-    nameField.style.setProperty("display", showNameField ? "block" : "none", "important");
-    nameField.style.setProperty("visibility", showNameField ? "visible" : "hidden", "important");
-    nameField.style.setProperty("pointer-events", showNameField ? "auto" : "none", "important");
-    $("forgotButton").hidden = mode !== "signin";
+    mode = next === "signup" ? "signup" : "signin";
+    recoveryMode = false;
+    document.querySelectorAll("[data-tab]").forEach(button => {
+      const active = button.dataset.tab === mode;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    setVisible($("emailField"), true);
+    $("email").required = true;
+    setVisible($("nameField"), mode === "signup");
+    setVisible($("forgotButton"), mode === "signin");
+    setVisible(document.querySelector(".tabs"), true, "block");
+    $("password").required = true;
     $("password").autocomplete = mode === "signup" ? "new-password" : "current-password";
-    $("submitButton").textContent = recoveryMode ? tr("Update password ↗") : (mode === "signup" ? tr("Create account ↗") : tr("Sign in ↗"));
+    $("password").placeholder = "Не менее 8 символов";
+    setAuthDecoration(mode);
+    $("submitButton").textContent = mode === "signup" ? "Зарегистрироваться ↗" : "Войти ↗";
     message("");
   }
   async function ensureProfile(session) {
@@ -210,39 +249,57 @@
   document.querySelectorAll("[data-tab]").forEach(button => button.addEventListener("click", () => setMode(button.dataset.tab)));
   $("authForm").addEventListener("submit", async event => {
     event.preventDefault();
-    if (!supabaseClient) return;
+    if (!supabaseClient) return message(tr("Account service is not ready. Refresh the page and try again."), true);
+    const form = $("authForm");
+    if (!form.reportValidity()) return;
+
     const email = $("email").value.trim();
     const password = $("password").value;
-    if (recoveryMode) {
-      const { error } = await supabaseClient.auth.updateUser({ password });
-      if (error) { message(error.message, true); return; }
-      recoveryMode = false;
-      history.replaceState(null, "", location.pathname);
-      $("emailField").hidden = false;
-      $("email").required = true;
-      $("password").value = "";
-      document.querySelector(".tabs").hidden = false;
-      setMode("signin");
-      showSession(null);
-      message(tr("Password updated. You can now sign in with your new password."));
-      return;
-    }
     const button = $("submitButton");
     button.disabled = true;
-    message(mode === "signup" ? tr("Creating your account…") : tr("Signing in…"));
+
     try {
+      if (recoveryMode) {
+        message(tr("Updating your password…"));
+        const { error } = await supabaseClient.auth.updateUser({ password });
+        if (error) throw error;
+
+        recoveryMode = false;
+        history.replaceState(null, "", location.pathname);
+        $("email").value = "";
+        $("password").value = "";
+        $("email").required = true;
+        $("password").required = true;
+        $("password").placeholder = "Не менее 8 символов";
+        setVisible($("emailField"), true);
+        setVisible(document.querySelector(".tabs"), true, "block");
+        resetPasswordVisibility();
+        setMode("signin");
+        showSession(null);
+        message(tr("Password updated. You can now sign in with your new password."));
+        return;
+      }
+
+      message(mode === "signup" ? tr("Creating your account…") : tr("Signing in…"));
       if (mode === "signup") {
+        const displayName = $("displayName").value.trim();
         const { data, error } = await supabaseClient.auth.signUp({
-          email, password,
+          email,
+          password,
           options: {
             emailRedirectTo: location.origin + "/account.html",
-            data: { display_name: $("displayName").value.trim() }
+            data: { display_name: displayName }
           }
         });
         if (error) throw error;
         if (data.session) {
-          const user = data.user;
-          if (user) await supabaseClient.from("profiles").upsert({ id: user.id, display_name: $("displayName").value.trim() || null });
+          if (data.user) {
+            const { error: profileError } = await supabaseClient.from("profiles").upsert(
+              { id: data.user.id, display_name: displayName || null },
+              { onConflict: "id" }
+            );
+            if (profileError) console.warn("Profile creation deferred:", profileError.message);
+          }
           showSession(data.session);
           await ensureProfile(data.session);
           message(tr("Account created. You are signed in."));
@@ -264,23 +321,45 @@
   });
 
   $("forgotButton").addEventListener("click", async () => {
-    if (!supabaseClient) return;
-    const email = $("email").value.trim();
+    if (!supabaseClient) return message(tr("Account service is not ready. Refresh the page and try again."), true);
+    const emailInput = $("email");
+    const email = emailInput.value.trim();
     if (!email) return message(tr("Enter your email address first."), true);
+    if (!emailInput.checkValidity()) {
+      emailInput.reportValidity();
+      return;
+    }
+
+    const button = $("forgotButton");
+    button.disabled = true;
     try {
-      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/account.html" });
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: location.origin + "/account.html"
+      });
       if (error) throw error;
       message(tr("If this email is registered, a password reset link will be sent."));
     } catch (error) {
       message(error.message || tr("Could not request a password reset."), true);
+    } finally {
+      button.disabled = false;
     }
   });
 
   $("signOutButton").addEventListener("click", async () => {
     if (!supabaseClient) return;
-    const { error } = await supabaseClient.auth.signOut();
-    if (error) message(error.message, true);
-    else { showSession(null); message(tr("You have signed out.")); }
+    const button = $("signOutButton");
+    button.disabled = true;
+    try {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) throw error;
+      showSession(null);
+      setMode("signin");
+      message(tr("You have signed out."));
+    } catch (error) {
+      message(error.message || tr("Could not sign out. Please try again."), true);
+    } finally {
+      button.disabled = false;
+    }
   });
 
   const requestedMode = new URLSearchParams(location.search).get("mode");
