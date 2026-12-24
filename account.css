@@ -262,3 +262,23 @@ body:has(#authForms:not([hidden])) #notice{z-index:8}
 .account-card:has(#authForms:not([hidden])) .password-toggle:focus{
   background:transparent;box-shadow:none;outline:2px solid #d8b47755;outline-offset:-3px;
 }
+
+/* Critical tap fix: full-screen positioned wrappers were intercepting touch events. */
+.account-card:has(#authForms:not([hidden])) #authForms,
+.account-card:has(#authForms:not([hidden])) #authForm,
+.account-card:has(#authForms:not([hidden])) .tabs{
+  pointer-events:none!important;
+}
+.account-card:has(#authForms:not([hidden])) #email,
+.account-card:has(#authForms:not([hidden])) #password,
+.account-card:has(#authForms:not([hidden])) #displayName,
+.account-card:has(#authForms:not([hidden])) #submitButton,
+.account-card:has(#authForms:not([hidden])) #forgotButton,
+.account-card:has(#authForms:not([hidden])) #togglePassword,
+.account-card:has(#authForms:not([hidden])) [data-tab]{
+  pointer-events:auto!important;touch-action:manipulation;cursor:pointer;
+}
+.account-card:has(#authForms:not([hidden])) #submitButton{z-index:10}
+.account-card:has(#authForms:not([hidden])) #togglePassword{z-index:11}
+.account-card:has(#authForms:not([hidden])) #forgotButton{z-index:10}
+.account-card:has(#authForms:not([hidden])) [data-tab]{z-index:10}
