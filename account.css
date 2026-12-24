@@ -282,3 +282,109 @@ body:has(#authForms:not([hidden])) #notice{z-index:8}
 .account-card:has(#authForms:not([hidden])) #togglePassword{z-index:11}
 .account-card:has(#authForms:not([hidden])) #forgotButton{z-index:10}
 .account-card:has(#authForms:not([hidden])) [data-tab]{z-index:10}
+
+
+/* Auth state and interaction fixes: final overrides intentionally win over legacy rules. */
+.account-card:has(#authForms:not([hidden])) #nameField[hidden],
+.account-card:has(#authForms:not([hidden])) #emailField[hidden],
+.account-card:has(#authForms:not([hidden])) #forgotButton[hidden],
+.account-card:has(#authForms:not([hidden])) .tabs[hidden],
+.account-card:has(#authForms:not([hidden])) #authModeHeading[hidden],
+.account-card:has(#authForms:not([hidden])) #authModeFooter[hidden] {
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+.account-card[data-auth-mode="signin"] #nameField,
+.account-card[data-auth-mode="recovery"] #nameField {
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+.account-card[data-auth-mode="signup"] #nameField:not([hidden]) {
+  display:block!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+.auth-mode-heading,
+.auth-mode-footer {
+  position:absolute;
+  z-index:12;
+  left:10%;
+  width:80%;
+  pointer-events:none;
+  place-items:center;
+  text-align:center;
+  color:#f4ead9;
+  background:rgba(5,8,13,.96);
+  text-shadow:0 2px 8px #000;
+}
+.auth-mode-heading {
+  top:39.7%;
+  height:7.3%;
+  font:clamp(25px,7vw,36px)/1 Georgia,serif;
+  border-block:1px solid #d8b47755;
+}
+.auth-mode-footer {
+  top:77.1%;
+  height:5.2%;
+  font:clamp(11px,3.1vw,15px)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.account-card[data-auth-mode="signup"] #submitButton,
+.account-card[data-auth-mode="recovery"] #submitButton {
+  z-index:13;
+  display:grid;
+  place-items:center;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font:clamp(14px,3.8vw,19px)/1.1 Georgia,serif!important;
+  letter-spacing:.01em!important;
+  text-shadow:0 2px 5px #000!important;
+  background:linear-gradient(110deg,#360508 0%,#8f1018 48%,#350508 100%)!important;
+  border:2px solid #f52b35!important;
+  border-radius:8px!important;
+  box-shadow:0 0 20px #ed172c99,inset 0 0 18px #ff343422!important;
+}
+.account-card[data-auth-mode="signup"] #submitButton:disabled,
+.account-card[data-auth-mode="recovery"] #submitButton:disabled {
+  opacity:.65;
+}
+.account-card[data-auth-mode="signup"]::after {
+  content:"";
+  display:block!important;
+  position:absolute;
+  z-index:2;
+  left:57%;
+  top:61.5%;
+  width:33%;
+  height:3.8%;
+  background:#080b12;
+  pointer-events:none;
+}
+.account-card[data-auth-mode="signup"] #nameField:not([hidden]) {
+  z-index:4;
+}
+.account-card[data-auth-mode="signup"] #authModeHeading,
+.account-card[data-auth-mode="signup"] #authModeFooter,
+.account-card[data-auth-mode="recovery"] #authModeHeading {
+  display:grid!important;
+  visibility:visible!important;
+}
+.account-card[data-auth-mode="signup"] #authModeFooter[hidden],
+.account-card[data-auth-mode="recovery"] #authModeFooter {
+  display:none!important;
+}
+.account-card:has(#authForms:not([hidden])) button:disabled {
+  cursor:wait;
+  opacity:.65;
+}
+.account-card:has(#authForms:not([hidden])) #email,
+.account-card:has(#authForms:not([hidden])) #password,
+.account-card:has(#authForms:not([hidden])) #displayName,
+.account-card:has(#authForms:not([hidden])) #submitButton,
+.account-card:has(#authForms:not([hidden])) #forgotButton,
+.account-card:has(#authForms:not([hidden])) #togglePassword,
+.account-card:has(#authForms:not([hidden])) [data-tab] {
+  pointer-events:auto!important;
+  touch-action:manipulation;
+}
