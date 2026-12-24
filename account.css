@@ -101,3 +101,70 @@
  .auth-coordinates{font-size:7px;letter-spacing:.1em}
 }
 @media(prefers-reduced-motion:reduce){.auth-seal i{animation:none}.account-card:has(#authForms:not([hidden])) .primary{transition:none}}
+
+
+/* Immersive image-based sign-in screen. Form controls remain real Supabase inputs. */
+.account-card:has(#authForms:not([hidden])){
+  width:min(100%,420px);
+  aspect-ratio:865 / 1536;
+  padding:0;
+  position:relative;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background:#080b12 url("assets/images/login-screen.jpg") center / 100% 100% no-repeat;
+  box-shadow:0 24px 80px #0009;
+}
+.account-card:has(#authForms:not([hidden])):before,
+.account-card:has(#authForms:not([hidden])):after{display:none}
+.account-card:has(#authForms:not([hidden])) .auth-hero{display:none}
+.account-card:has(#authForms:not([hidden])) #authForms{position:absolute;inset:0}
+.account-card:has(#authForms:not([hidden])) .tabs{
+  position:absolute;inset:0;margin:0;padding:0;border:0;background:transparent;z-index:4;display:block;
+}
+.account-card:has(#authForms:not([hidden])) .tab[data-tab="signin"]{display:none}
+.account-card:has(#authForms:not([hidden])) .tab[data-tab="signup"]{
+  position:absolute;left:44%;top:77.8%;width:45%;height:4.4%;min-height:0;padding:0;
+  border:0;border-radius:0;background:transparent;color:#ff4248;
+  font:inherit;font-size:clamp(10px,3.2vw,15px);text-decoration:underline;
+  box-shadow:none;letter-spacing:0;
+}
+.account-card:has(#authForms:not([hidden])) #authForm{position:absolute;inset:0}
+.account-card:has(#authForms:not([hidden])) #emailField{
+  position:absolute;left:12%;top:49.1%;width:76.5%;height:5.9%;
+}
+.account-card:has(#authForms:not([hidden])) #emailField label,
+.account-card:has(#authForms:not([hidden])) #authForm>label[for="password"],
+.account-card:has(#authForms:not([hidden])) #nameField label{display:none}
+.account-card:has(#authForms:not([hidden])) #email,
+.account-card:has(#authForms:not([hidden])) #password{
+  position:absolute;width:100%;height:100%;min-height:0;padding:0 18%;
+  border:0;border-radius:0;background:transparent;color:#fff;
+  font-size:clamp(12px,3.6vw,17px);box-shadow:none;
+}
+.account-card:has(#authForms:not([hidden])) #email::placeholder,
+.account-card:has(#authForms:not([hidden])) #password::placeholder{color:transparent}
+.account-card:has(#authForms:not([hidden])) #authForm>label[for="password"]{position:absolute}
+.account-card:has(#authForms:not([hidden])) #password{
+  left:12%;top:56.5%;width:76.5%;height:5.8%;padding:0 18%;
+}
+.account-card:has(#authForms:not([hidden])) #nameField{position:absolute;left:12%;top:63%;width:76.5%}
+.account-card:has(#authForms:not([hidden])) #nameField input{position:relative;height:44px;background:#090f16;border:1px solid #344653}
+.account-card:has(#authForms:not([hidden])) .primary{
+  position:absolute;left:14%;top:68.6%;width:72%;height:6.6%;min-height:0;margin:0;padding:0;
+  border:0;border-radius:0;background:transparent;box-shadow:none;color:transparent;
+  font-size:0;transform:none;
+}
+.account-card:has(#authForms:not([hidden])) .primary:hover{filter:none;transform:none}
+.account-card:has(#authForms:not([hidden])) .text-button{
+  position:absolute;left:60%;top:62.7%;width:28%;height:3.5%;margin:0;padding:0;
+  background:transparent;border:0;color:transparent;font-size:0;
+}
+.account-card:has(#authForms:not([hidden])) .security-note{display:none}
+.account-card:has(#authForms:not([hidden])) #notice{
+  position:absolute;left:9%;top:84%;width:82%;z-index:5;margin:0;padding:8px;
+  font-size:10px;background:#080b12ed;color:#fff;
+}
+@media(max-width:520px){
+ .account-card:has(#authForms:not([hidden])){padding:0;width:min(100%,420px)}
+}
