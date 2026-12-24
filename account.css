@@ -235,3 +235,9 @@ body:has(#authForms:not([hidden])) #notice{z-index:8}
   color:#d8b477!important;font-size:11px!important;text-align:right;
   left:58%;top:62.1%;width:30%;height:2.6%;background:transparent;
 }
+
+/* Artwork already contains the password-recovery caption: preserve the button hit-area, hide its duplicate label. */
+.account-card:has(#authForms:not([hidden])) #forgotButton:not([hidden]){
+  color:transparent!important;font-size:0!important;text-shadow:none!important;
+  left:58%;top:62.1%;width:30%;height:2.6%;background:transparent!important;
+}
