@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b12"><meta name="description" content="Личный профиль игрока проекта ЗА ГРАНЬЮ.">
 <title>Личный профиль — ЗА ГРАНЬЮ</title>
-<link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="account.css?v=8">
 <script>try{localStorage.setItem("wiw_language_v1","ru")}catch(e){}</script>
 </head>
 <body>
@@ -21,6 +21,8 @@
 </div>
 <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 <div id="authForms">
+<div id="authModeHeading" class="auth-mode-heading" hidden aria-live="polite"></div>
+<div id="authModeFooter" class="auth-mode-footer" hidden></div>
 <div class="tabs" role="tablist" aria-label="Действия с аккаунтом">
 <button class="tab active" type="button" data-tab="signin">Войти</button>
 <button class="tab" type="button" data-tab="signup">Регистрация</button>
@@ -62,6 +64,6 @@
 <footer>ЗА ГРАНЬЮ · АРХИВ НЕИЗВЕСТНОГО</footer>
 <script src="i18n.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="account.js?v=7"></script>
+<script src="account.js?v=8"></script>
 <script src="analytics.js"></script>
 </body></html>
