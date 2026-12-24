@@ -251,3 +251,14 @@ body:has(#authForms:not([hidden])) #notice{z-index:8}
   -webkit-text-fill-color:transparent!important;color:transparent!important;
   text-shadow:none!important;font-size:0!important;line-height:0!important;
 }
+
+/* Transparent tap target over the eye glyph baked into the login artwork. */
+.account-card:has(#authForms:not([hidden])) .password-toggle{
+  position:absolute;left:77%;top:56.5%;width:11%;height:5.8%;z-index:6;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;
+  color:transparent;font-size:0;box-shadow:none;cursor:pointer;
+}
+.account-card:has(#authForms:not([hidden])) .password-toggle:hover,
+.account-card:has(#authForms:not([hidden])) .password-toggle:focus{
+  background:transparent;box-shadow:none;outline:2px solid #d8b47755;outline-offset:-3px;
+}
