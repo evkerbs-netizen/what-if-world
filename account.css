@@ -211,3 +211,27 @@ body:has(#authForms:not([hidden])) #notice{z-index:8}
   top:70.2%;height:6.2%;
 }
 .account-card:has(#authForms:not([hidden])):has(.tab[data-tab="signup"].active) .text-button{display:none}
+
+/* Overlay controls must never render duplicate text over the lettering baked into the artwork. */
+.account-card:has(#authForms:not([hidden])) #nameField[hidden],
+.account-card:has(#authForms:not([hidden])) #emailField[hidden],
+.account-card:has(#authForms:not([hidden])) #forgotButton[hidden],
+.account-card:has(#authForms:not([hidden])) .tabs[hidden]{display:none!important}
+.account-card:has(#authForms:not([hidden])) .tab[data-tab="signup"],
+.account-card:has(#authForms:not([hidden])) .tab[data-tab="signin"]{
+  color:transparent!important;text-shadow:none!important;
+}
+.account-card:has(#authForms:not([hidden])):has(.tab[data-tab="signin"].active) .tab[data-tab="signup"]{
+  left:44%;top:77.8%;width:45%;height:4.4%;
+}
+.account-card:has(#authForms:not([hidden])):has(.tab[data-tab="signup"].active) .tab[data-tab="signin"]{
+  left:12%;top:77.8%;width:30%;height:4.4%;color:transparent!important;
+}
+/* The optional player-name field is only shown in signup mode, never on sign-in. */
+.account-card:has(#authForms:not([hidden])) #nameField[hidden]{visibility:hidden;display:none!important}
+.account-card:has(#authForms:not([hidden])) #nameField:not([hidden]){visibility:visible}
+/* Keep password recovery readable and clear of the optional name input. */
+.account-card:has(#authForms:not([hidden])) #forgotButton:not([hidden]){
+  color:#d8b477!important;font-size:11px!important;text-align:right;
+  left:58%;top:62.1%;width:30%;height:2.6%;background:transparent;
+}
