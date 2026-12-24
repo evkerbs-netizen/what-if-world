@@ -28,6 +28,7 @@
 <form id="authForm">
 <div id="emailField"><label for="email">Электронная почта</label><input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
 <label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Не менее 8 символов">
+<button id="togglePassword" class="password-toggle" type="button" aria-label="Показать пароль" aria-pressed="false">Показать пароль</button>
 <div id="nameField" hidden><label for="displayName">Имя игрока (необязательно)</label><input id="displayName" type="text" maxlength="60" autocomplete="name" placeholder="Как к тебе обращаться"></div>
 <button class="primary" id="submitButton" type="submit">Войти ↗</button>
 </form>
