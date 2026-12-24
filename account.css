@@ -168,3 +168,11 @@
 @media(max-width:520px){
  .account-card:has(#authForms:not([hidden])){padding:0;width:min(100%,420px)}
 }
+
+/* In registration mode, expose a compact return-to-sign-in control as well. */
+.account-card:has(#authForms:not([hidden])):has(.tab[data-tab="signup"].active) .tab[data-tab="signin"]{
+  display:block;position:absolute;left:12%;top:77.8%;width:30%;height:4.4%;min-height:0;padding:0;
+  border:0;border-radius:0;background:transparent;color:#eee;
+  font:inherit;font-size:clamp(10px,3.2vw,15px);text-decoration:underline;
+  box-shadow:none;letter-spacing:0;
+}
