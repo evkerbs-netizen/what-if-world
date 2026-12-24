@@ -194,6 +194,19 @@
     }
   }
 
+
+  const togglePassword = $("togglePassword");
+  if (togglePassword) {
+    togglePassword.addEventListener("click", () => {
+      const passwordInput = $("password");
+      const showPassword = passwordInput.type === "password";
+      passwordInput.type = showPassword ? "text" : "password";
+      togglePassword.setAttribute("aria-pressed", String(showPassword));
+      togglePassword.setAttribute("aria-label", showPassword ? "Скрыть пароль" : "Показать пароль");
+      togglePassword.textContent = showPassword ? "Скрыть пароль" : "Показать пароль";
+    });
+  }
+
   document.querySelectorAll("[data-tab]").forEach(button => button.addEventListener("click", () => setMode(button.dataset.tab)));
   $("authForm").addEventListener("submit", async event => {
     event.preventDefault();
