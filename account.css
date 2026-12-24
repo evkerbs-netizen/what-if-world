@@ -176,3 +176,38 @@
   font:inherit;font-size:clamp(10px,3.2vw,15px);text-decoration:underline;
   box-shadow:none;letter-spacing:0;
 }
+
+/* Mobile auth page cleanup: let the artwork be the whole screen, not a card below site chrome. */
+body:has(#authForms:not([hidden])){min-height:100svh;background:#080b12}
+body:has(#authForms:not([hidden]))>.stars,
+body:has(#authForms:not([hidden]))>.account-header,
+body:has(#authForms:not([hidden]))>header,
+body:has(#authForms:not([hidden]))>footer{display:none!important}
+body:has(#authForms:not([hidden])) main{
+  display:block;min-height:100svh;height:auto;padding:0;margin:0;
+}
+body:has(#authForms:not([hidden])) .account-card:has(#authForms:not([hidden])){
+  width:min(100vw,420px);max-width:100vw;aspect-ratio:865 / 1536;
+  margin:0 auto;padding:0;border:0;border-radius:0;
+}
+body:has(#authForms:not([hidden])) .account-card:has(#authForms:not([hidden])) .security-note{display:none}
+body:has(#authForms:not([hidden])) #authForms{position:absolute;inset:0}
+body:has(#authForms:not([hidden])) #notice{z-index:8}
+@media(max-width:520px){
+ body:has(#authForms:not([hidden])) main{min-height:100svh}
+ body:has(#authForms:not([hidden])) .account-card:has(#authForms:not([hidden])){width:100vw}
+}
+/* Signup's optional player name should not overlay the painted sign-in button.
+   Keep it in a dedicated compact slot, and move the submit control below it. */
+.account-card:has(#authForms:not([hidden])) #nameField[hidden]{display:none!important}
+.account-card:has(#authForms:not([hidden])) #nameField:not([hidden]){
+  display:block;position:absolute;left:12%;top:63.2%;width:76.5%;height:5.5%;z-index:3;
+}
+.account-card:has(#authForms:not([hidden])) #nameField:not([hidden]) input{
+  width:100%;height:100%;min-height:0;padding:0 12px;background:#080e16eF;
+  color:#fff;border:1px solid #425361;border-radius:5px;font-size:13px;
+}
+.account-card:has(#authForms:not([hidden])):has(#nameField:not([hidden])) .primary{
+  top:70.2%;height:6.2%;
+}
+.account-card:has(#authForms:not([hidden])):has(.tab[data-tab="signup"].active) .text-button{display:none}
