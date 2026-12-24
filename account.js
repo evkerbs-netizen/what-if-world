@@ -30,7 +30,13 @@
   function setMode(next) {
     mode = next;
     document.querySelectorAll("[data-tab]").forEach(button => button.classList.toggle("active", button.dataset.tab === mode));
-    $("nameField").hidden = mode !== "signup";
+    // Set both the semantic hidden flag and inline display to defeat legacy/theme CSS overrides.
+    const nameField = $("nameField");
+    const showNameField = mode === "signup" && !recoveryMode;
+    nameField.hidden = !showNameField;
+    nameField.style.setProperty("display", showNameField ? "block" : "none", "important");
+    nameField.style.setProperty("visibility", showNameField ? "visible" : "hidden", "important");
+    nameField.style.setProperty("pointer-events", showNameField ? "auto" : "none", "important");
     $("forgotButton").hidden = mode !== "signin";
     $("password").autocomplete = mode === "signup" ? "new-password" : "current-password";
     $("submitButton").textContent = recoveryMode ? tr("Update password ↗") : (mode === "signup" ? tr("Create account ↗") : tr("Sign in ↗"));
